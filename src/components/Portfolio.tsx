@@ -1,4 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import GsapButton from "@/components/ui/GsapButton";
 
 interface ProjectItem {
   id: string;
@@ -32,7 +35,7 @@ export default function Portfolio() {
     <section id="portfolio" className="relative w-full bg-white text-zinc-950 px-0 sm:px-6 lg:px-8 overflow-hidden font-sans">
       {/* Framed Container: Edge-to-edge on mobile, bordered frame on tablet/desktop */}
       <div className="relative max-w-7xl mx-auto bg-white border-b border-zinc-200 sm:border-l sm:border-r">
-        
+
         {/* Section Header */}
         <div className="relative z-10 px-5 sm:px-12 lg:px-20 py-10 sm:py-16 md:py-20 border-b border-zinc-200">
           <div className="max-w-3xl">
@@ -63,9 +66,6 @@ export default function Portfolio() {
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover object-top"
                   />
-                  {/* Left & Right Subtle White Blurry Overlays */}
-                  <div className="pointer-events-none absolute inset-y-0 left-0 w-6 sm:w-8 md:w-10 bg-gradient-to-r from-white/70 via-white/30 to-transparent backdrop-blur-[1px] z-10" />
-                  <div className="pointer-events-none absolute inset-y-0 right-0 w-6 sm:w-8 md:w-10 bg-gradient-to-l from-white/70 via-white/30 to-transparent backdrop-blur-[1px] z-10" />
                 </div>
 
                 {/* 2. Heading (H3) */}
@@ -79,6 +79,31 @@ export default function Portfolio() {
                 </p>
               </div>
             ))}
+          </div>
+        </div>
+
+        {/* Bottom CTA Card (matching /blog reference style) */}
+        <div className="border-t border-zinc-200 bg-zinc-950 text-white p-6 sm:p-10 lg:p-14">
+          <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="max-w-xl">
+              <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+                Looking for Specialized Domain Architectures?
+              </h3>
+              <p className="mt-2 text-xs sm:text-sm text-zinc-400 font-normal leading-relaxed">
+                Explore our full portfolio covering AI agent observability, high-frequency FinTech ledgers, and multi-cloud meshes engineered for scale.
+              </p>
+            </div>
+
+            <div className="w-full md:w-auto shrink-0">
+              <GsapButton
+                href="/portfolio"
+                variant="brand"
+                className="w-full md:w-auto px-6 h-12 text-xs font-bold uppercase tracking-wider hover:!bg-[#323cb5]"
+              >
+                <span>Explore Full Portfolio</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </GsapButton>
+            </div>
           </div>
         </div>
 

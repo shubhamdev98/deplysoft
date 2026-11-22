@@ -30,7 +30,7 @@ const COMPANY_LINKS = [
   { label: "About Deplysoft", href: "/#about" },
   { label: "Engineering Philosophy", href: "/#philosophy" },
   { label: "Modern Tech Stack", href: "/#technologies" },
-  { label: "Enterprise Case Studies", href: "/#portfolio" },
+  { label: "Enterprise Case Studies", href: "/portfolio" },
   { label: "Careers", href: "/#careers" },
   { label: "Tech Insights & Blog", href: "/blog" },
   { label: "FAQs & Engagement", href: "/#faq" },

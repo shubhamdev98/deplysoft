@@ -40,7 +40,7 @@ const MEGA_MENUS: Record<string, MegaMenuData> = {
     exploreLinks: [
       { label: "About Us", href: "/#about" },
       { label: "Solutions", href: "/#solutions" },
-      { label: "Portfolio", href: "/#portfolio" },
+      { label: "Portfolio", href: "/portfolio" },
       { label: "Careers", href: "/#careers" },
       { label: "Blog", href: "/blog" },
       { label: "Become A Partner", href: "/#partner" },
@@ -292,7 +292,7 @@ const MEGA_MENUS: Record<string, MegaMenuData> = {
     badge: "#ScaleWithDeplysoft",
     exploreTitle: "READY TO EXPLORE?",
     exploreLinks: [
-      { label: "Our Work", href: "#portfolio" },
+      { label: "Our Work", href: "/portfolio" },
       { label: "Engineering Standards", href: "#standards" },
       { label: "Tech Stack", href: "#tech-stack" },
       { label: "Client Testimonials", href: "#testimonials" },
@@ -551,7 +551,7 @@ interface SimpleNavItem {
 }
 
 const REGULAR_NAV_ITEMS: SimpleNavItem[] = [
-  { label: "Portfolio", href: "/#portfolio" },
+  { label: "Portfolio", href: "/portfolio" },
   { label: "Solutions", href: "/#solutions" },
   { label: "Blog", href: "/blog" },
   { label: "About Us", href: "/#about" },

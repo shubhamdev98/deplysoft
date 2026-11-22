@@ -46,7 +46,7 @@ export default function Hero() {
             playsInline
             preload="auto"
             className="block md:hidden absolute inset-0 w-full h-full object-cover"
-            src="/video/16754685_2160_3840_58fps.mp4"
+            src="/video/6561562-uhd_3840_2160_25fps.mp4"
           />
 
           {/* Desktop Video (landscape 16:9) */}
@@ -62,7 +62,7 @@ export default function Hero() {
           />
 
           {/* Frosted Legibility Scrim Overlay to keep typography crisp */}
-          <div className="absolute inset-0 bg-white/65 sm:bg-white/10 backdrop-blur-[0.2px]" />
+          <div className="absolute inset-0 bg-white/10 sm:bg-white/10 backdrop-blur-[0.2px]" />
           {/* Soft Radial Center Scrim for optimal text contrast */}
           <div className="absolute inset-0" />
         </div>

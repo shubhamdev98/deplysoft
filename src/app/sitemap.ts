@@ -27,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...blogUrls,
     {
-      url: `${baseUrl}#portfolio`,
+      url: `${baseUrl}/portfolio`,
       lastModified,
       changeFrequency: "weekly",
       priority: 0.9,
