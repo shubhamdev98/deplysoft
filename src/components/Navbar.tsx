@@ -38,8 +38,8 @@ const MEGA_MENUS: Record<string, MegaMenuData> = {
     badge: "#BuildYourNextWithUs",
     exploreTitle: "READY TO EXPLORE?",
     exploreLinks: [
-      { label: "About Us", href: "/#about" },
-      { label: "Solutions", href: "/#solutions" },
+      { label: "About Us", href: "/about" },
+      { label: "Solutions", href: "/solutions" },
       { label: "Portfolio", href: "/portfolio" },
       { label: "Careers", href: "/#careers" },
       { label: "Blog", href: "/blog" },
@@ -552,9 +552,9 @@ interface SimpleNavItem {
 
 const REGULAR_NAV_ITEMS: SimpleNavItem[] = [
   { label: "Portfolio", href: "/portfolio" },
-  { label: "Solutions", href: "/#solutions" },
+  { label: "Solutions", href: "/solutions" },
   { label: "Blog", href: "/blog" },
-  { label: "About Us", href: "/#about" },
+  { label: "About Us", href: "/about" },
 ];
 
 export default function Navbar() {

@@ -45,7 +45,7 @@ export default function PortfolioListClient({ projects }: PortfolioListClientPro
           {projects.map((project) => (
             <div
               key={project.id}
-              className="group relative p-5 sm:p-8 lg:p-10 bg-white transition-all duration-300 flex flex-col justify-between hover:bg-zinc-50/50"
+              className="group relative p-4 sm:p-7 lg:p-9 bg-white transition-all duration-300 flex flex-col justify-between hover:bg-zinc-50/50"
             >
               <div>
                 {/* Project Image */}
@@ -63,37 +63,37 @@ export default function PortfolioListClient({ projects }: PortfolioListClientPro
                 </div>
 
                 {/* Heading & Meta */}
-                <div className="mt-5 sm:mt-6">
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#3A46CA]">
+                <div className="mt-4 sm:mt-6">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold uppercase tracking-wider text-[#3A46CA]">
                     <span>{project.category}</span>
                     <span className="text-zinc-300">•</span>
                     <span className="text-zinc-500 font-normal">{project.client}</span>
                   </div>
                   <h3
                     onClick={() => setActiveModalProject(project)}
-                    className="text-lg sm:text-2xl font-bold text-zinc-950 mt-1 leading-snug group-hover:text-[#3A46CA] transition-colors cursor-pointer"
+                    className="text-sm sm:text-lg lg:text-2xl font-bold text-zinc-950 mt-1.5 sm:mt-2 leading-snug sm:leading-tight break-words group-hover:text-[#3A46CA] transition-colors cursor-pointer"
                   >
                     {project.title}
                   </h3>
                 </div>
 
                 {/* Summary */}
-                <p className="mt-2.5 text-sm sm:text-base text-zinc-600 leading-relaxed font-normal">
+                <p className="mt-2.5 text-xs sm:text-sm md:text-base text-zinc-600 leading-relaxed font-normal break-words">
                   {project.summary}
                 </p>
               </div>
 
-              {/* Bottom Action Button */}
-              <div className="mt-6 pt-5 border-t border-zinc-200 flex items-center justify-between">
+              {/* Bottom Action Row */}
+              <div className="mt-5 sm:mt-6 pt-4 sm:pt-5 border-t border-zinc-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
                 <button
                   type="button"
                   onClick={() => setActiveModalProject(project)}
-                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#3A46CA] hover:text-[#2c36a6] transition-colors cursor-pointer group/link"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#3A46CA] hover:text-[#2c36a6] transition-colors cursor-pointer group/link self-start"
                 >
                   <span>Explore Technical Case Study</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-1" />
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-1 shrink-0" />
                 </button>
-                <span className="text-[11px] text-zinc-400 font-mono">{project.industry}</span>
+                <span className="text-[11px] text-zinc-400 font-mono self-start sm:self-auto break-words">{project.industry}</span>
               </div>
             </div>
           ))}
@@ -101,13 +101,13 @@ export default function PortfolioListClient({ projects }: PortfolioListClientPro
       </div>
 
       {/* Bottom Architectural Consultation CTA Card (matching /blog style) */}
-      <div className="border-t border-zinc-200 bg-zinc-950 text-white p-6 sm:p-10 lg:p-14">
-        <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div className="border-t border-zinc-200 bg-zinc-950 text-white p-5 sm:p-10 lg:p-14">
+        <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-5 sm:gap-6">
           <div className="max-w-xl">
-            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+            <h3 className="text-sm sm:text-xl lg:text-2xl font-bold tracking-tight text-white leading-snug break-words">
               Ready to Architect Your Next Enterprise Platform?
             </h3>
-            <p className="mt-2 text-xs sm:text-sm text-zinc-400 font-normal leading-relaxed">
+            <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-zinc-400 font-normal leading-relaxed break-words">
               Have a high-concurrency architecture, mission-critical distributed system, or custom generative AI solution to build? Let&apos;s discuss your engineering roadmap.
             </p>
           </div>
@@ -116,9 +116,9 @@ export default function PortfolioListClient({ projects }: PortfolioListClientPro
             <GsapButton
               href="/#contact"
               variant="brand"
-              className="w-full md:w-auto px-6 h-12 text-xs font-bold uppercase tracking-wider hover:!bg-[#323cb5]"
+              className="w-full md:w-auto px-5 sm:px-6 h-11 sm:h-12 text-xs font-bold uppercase tracking-wider hover:!bg-[#323cb5]"
             >
-              <span>Schedule Architecture Consultation</span>
+              <span>Schedule Consultation</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </GsapButton>
           </div>
@@ -130,29 +130,29 @@ export default function PortfolioListClient({ projects }: PortfolioListClientPro
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
+          className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-6"
           onClick={() => setActiveModalProject(null)}
         >
           <div
-            className="relative w-full max-w-4xl bg-white border border-zinc-300 shadow-2xl max-h-[90vh] overflow-y-auto text-zinc-950 font-sans"
+            className="relative w-full max-w-4xl bg-white border border-zinc-300 shadow-2xl max-h-[92vh] sm:max-h-[90vh] overflow-y-auto text-zinc-950 font-sans mx-auto"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="sticky top-0 z-20 bg-white border-b border-zinc-200 px-5 sm:px-8 py-4 flex items-center justify-between">
-              <div>
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#3A46CA]">
+            <div className="sticky top-0 z-20 bg-white border-b border-zinc-200 px-4 sm:px-8 py-3.5 sm:py-4 flex items-start justify-between gap-3">
+              <div className="flex-1 min-w-0 pr-1">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#3A46CA]">
                   <span>{activeModalProject.category}</span>
                   <span className="text-zinc-300">•</span>
-                  <span className="text-zinc-500 font-normal">{activeModalProject.client}</span>
+                  <span className="text-zinc-500 font-normal truncate max-w-[200px] sm:max-w-none">{activeModalProject.client}</span>
                 </div>
-                <h2 className="text-lg sm:text-xl font-bold text-zinc-950 mt-0.5 leading-snug">
+                <h2 className="text-base sm:text-xl font-bold text-zinc-950 mt-1 leading-snug break-words">
                   {activeModalProject.title}
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setActiveModalProject(null)}
-                className="p-1.5 text-zinc-400 hover:text-zinc-950 hover:bg-zinc-100 transition-colors cursor-pointer"
+                className="p-1.5 -mr-1 -mt-0.5 text-zinc-400 hover:text-zinc-950 hover:bg-zinc-100 transition-colors cursor-pointer shrink-0 rounded-sm"
                 aria-label="Close dialog"
               >
                 <X className="w-5 h-5" />
@@ -160,7 +160,7 @@ export default function PortfolioListClient({ projects }: PortfolioListClientPro
             </div>
 
             {/* Modal Body */}
-            <div className="p-5 sm:p-8 space-y-8">
+            <div className="p-4 sm:p-8 space-y-6 sm:space-y-8">
               
               {/* Project Hero Banner */}
               <div className="relative w-full aspect-[16/9] bg-zinc-100 overflow-hidden border border-zinc-200">
@@ -175,20 +175,20 @@ export default function PortfolioListClient({ projects }: PortfolioListClientPro
 
               {/* 4 Metric Badges */}
               <div>
-                <h4 className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-3">
+                <h4 className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2.5 sm:mb-3">
                   Production Impact & Measured Outcomes
                 </h4>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
                   {activeModalProject.impact.map((metric, i) => (
-                    <div key={i} className="p-3.5 bg-zinc-50 border border-zinc-200">
-                      <div className="text-2xl font-bold text-zinc-950 tracking-tight">
+                    <div key={i} className="p-3 sm:p-3.5 bg-zinc-50 border border-zinc-200">
+                      <div className="text-xl sm:text-2xl font-bold text-zinc-950 tracking-tight leading-none">
                         {metric.value}
                       </div>
-                      <div className="text-xs font-semibold text-zinc-800 mt-1">
+                      <div className="text-xs font-semibold text-zinc-800 mt-1.5 leading-snug break-words">
                         {metric.label}
                       </div>
                       {metric.sublabel && (
-                        <div className="text-[11px] text-zinc-500 mt-0.5">
+                        <div className="text-[10px] sm:text-[11px] text-zinc-500 mt-0.5 leading-normal break-words">
                           {metric.sublabel}
                         </div>
                       )}

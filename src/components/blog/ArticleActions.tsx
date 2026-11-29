@@ -54,7 +54,7 @@ export function ShareButtons({ title }: ArticleActionsProps) {
   };
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2">
       <button
         type="button"
         onClick={handleCopy}
@@ -63,12 +63,12 @@ export function ShareButtons({ title }: ArticleActionsProps) {
       >
         {copied ? (
           <>
-            <Check className="w-3.5 h-3.5 text-emerald-600" />
+            <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
             <span className="text-emerald-700 font-semibold">Copied!</span>
           </>
         ) : (
           <>
-            <Copy className="w-3.5 h-3.5 text-zinc-500" />
+            <Copy className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
             <span>Copy Link</span>
           </>
         )}
@@ -78,7 +78,7 @@ export function ShareButtons({ title }: ArticleActionsProps) {
         type="button"
         onClick={handleTwitterShare}
         title="Share on X / Twitter"
-        className="p-2 text-zinc-600 hover:text-zinc-950 bg-white border border-zinc-200 hover:border-zinc-400 transition-colors cursor-pointer"
+        className="p-2 text-zinc-600 hover:text-zinc-950 bg-white border border-zinc-200 hover:border-zinc-400 transition-colors cursor-pointer shrink-0"
         aria-label="Share on X"
       >
         <TwitterXIcon className="w-3.5 h-3.5" />
@@ -88,7 +88,7 @@ export function ShareButtons({ title }: ArticleActionsProps) {
         type="button"
         onClick={handleLinkedinShare}
         title="Share on LinkedIn"
-        className="p-2 text-zinc-600 hover:text-zinc-950 bg-white border border-zinc-200 hover:border-zinc-400 transition-colors cursor-pointer"
+        className="p-2 text-zinc-600 hover:text-zinc-950 bg-white border border-zinc-200 hover:border-zinc-400 transition-colors cursor-pointer shrink-0"
         aria-label="Share on LinkedIn"
       >
         <LinkedinIcon className="w-3.5 h-3.5" />
@@ -107,13 +107,13 @@ export function CodeBlock({ code, language, caption }: { code: string; language:
   };
 
   return (
-    <div className="my-6 border border-zinc-800 bg-[#0c0c0e] text-zinc-100 overflow-hidden shadow-sm">
-      <div className="flex items-center justify-between px-4 py-2 border-b border-zinc-800 bg-zinc-900/80 text-xs text-zinc-400 font-mono">
-        <span>{caption || language}</span>
+    <div className="my-6 border border-zinc-800 bg-[#0c0c0e] text-zinc-100 overflow-hidden shadow-sm max-w-full">
+      <div className="flex items-center justify-between px-3.5 sm:px-4 py-2 border-b border-zinc-800 bg-zinc-900/80 text-xs text-zinc-400 font-mono">
+        <span className="truncate max-w-[200px] sm:max-w-none">{caption || language}</span>
         <button
           type="button"
           onClick={handleCopyCode}
-          className="inline-flex items-center gap-1 text-[11px] hover:text-white transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1 text-[11px] hover:text-white transition-colors cursor-pointer shrink-0"
         >
           {copied ? (
             <>
@@ -128,7 +128,7 @@ export function CodeBlock({ code, language, caption }: { code: string; language:
           )}
         </button>
       </div>
-      <pre className="p-4 overflow-x-auto text-xs sm:text-sm font-mono text-zinc-200 leading-relaxed">
+      <pre className="p-3.5 sm:p-4 overflow-x-auto text-xs sm:text-sm font-mono text-zinc-200 leading-relaxed max-w-full">
         <code>{code}</code>
       </pre>
     </div>

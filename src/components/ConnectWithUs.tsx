@@ -45,14 +45,14 @@ export default function ConnectWithUs() {
         <div className="grid grid-cols-1 lg:grid-cols-2">
           
           {/* Left Column: Form Content */}
-          <div className="px-5 sm:px-10 lg:px-16 py-10 sm:py-14 md:py-20 flex flex-col justify-center">
+          <div className="px-4 xs:px-5 sm:px-10 lg:px-16 py-8 sm:py-14 md:py-20 flex flex-col justify-center">
             <div className="w-full max-w-xl mx-auto lg:mx-0">
               {/* Section Header */}
               <div className="mb-6 sm:mb-8">
-                <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-zinc-950 leading-[1.15]">
+                <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-zinc-950 leading-tight sm:leading-[1.15] break-words">
                   Connect with Us
                 </h2>
-                <p className="mt-2.5 sm:mt-3 text-sm sm:text-base md:text-lg text-zinc-600 leading-relaxed font-normal">
+                <p className="mt-2.5 sm:mt-3 text-xs sm:text-base md:text-lg text-zinc-600 leading-relaxed font-normal break-words">
                   Send us a message and our team will get back to you shortly.
                 </p>
               </div>

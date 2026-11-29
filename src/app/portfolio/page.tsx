@@ -60,22 +60,22 @@ export default function PortfolioPage() {
         <div className="relative max-w-7xl mx-auto bg-white border-b border-zinc-200 sm:border-l sm:border-r">
           
           {/* Section Hero Header */}
-          <div className="px-5 sm:px-12 lg:px-20 pt-10 sm:pt-14 pb-8 sm:pb-12 border-b border-zinc-200 bg-white">
+          <div className="px-4 xs:px-5 sm:px-12 lg:px-20 pt-8 sm:pt-14 pb-6 sm:pb-12 border-b border-zinc-200 bg-white">
             {/* Breadcrumb Navigation */}
-            <nav className="flex items-center gap-1.5 text-xs text-zinc-500 font-medium mb-4 sm:mb-6">
+            <nav className="flex items-center gap-1.5 text-xs text-zinc-500 font-medium mb-3 sm:mb-6">
               <Link href="/" className="hover:text-zinc-950 transition-colors">
                 Home
               </Link>
-              <ChevronRight className="w-3.5 h-3.5 text-zinc-400" />
+              <ChevronRight className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
               <span className="text-zinc-950 font-semibold">Portfolio</span>
             </nav>
 
             <div className="max-w-3xl">
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-950 leading-[1.15]">
+              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-950 leading-tight sm:leading-[1.15] break-words">
                 Engineered for Scale, <br className="hidden sm:inline" />
                 Proven in Production
               </h1>
-              <p className="mt-3 sm:mt-4 text-sm sm:text-base md:text-lg text-zinc-600 font-normal leading-relaxed">
+              <p className="mt-2.5 sm:mt-4 text-xs sm:text-base md:text-lg text-zinc-600 font-normal leading-relaxed break-words">
                 A selection of mission-critical platforms, high-velocity financial architectures, and modern software systems engineered for ambitious enterprises.
               </p>
             </div>

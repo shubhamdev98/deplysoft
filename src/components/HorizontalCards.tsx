@@ -124,7 +124,7 @@ export default function HorizontalCards() {
         scrollTrigger: {
           trigger: section,
           start: () => `top ${getNavbarHeight()}px`,
-          end: () => `+=${Math.max(1200, getScrollDistance())}`,
+          end: () => `+=${getScrollDistance()}`,
           pin: true,
           scrub: 1, // Smooth scrub momentum on both mobile and desktop
           invalidateOnRefresh: true,
@@ -189,17 +189,17 @@ export default function HorizontalCards() {
       className="relative w-full bg-white text-zinc-900 overflow-hidden font-sans px-0 sm:px-6 lg:px-8"
     >
       {/* Framed Outer Container: Edge-to-edge on mobile, bordered frame on tablet/desktop */}
-      <div className="relative max-w-7xl mx-auto bg-white border-b border-zinc-200 sm:border-l sm:border-r min-h-[calc(100vh-4rem)] min-h-[calc(100dvh-4rem)] md:min-h-[calc(100vh-5rem)] flex flex-col">
+      <div className="relative max-w-7xl mx-auto bg-white border-b border-zinc-200 sm:border-l sm:border-r">
         
         {/* Header with Centered Top and Bottom Spacing */}
-        <div className="relative z-10 px-5 sm:px-12 lg:px-20 py-4 sm:py-6 md:py-7 border-b border-zinc-200">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
+        <div className="relative z-10 px-4 xs:px-5 sm:px-12 lg:px-20 py-8 sm:py-16 md:py-20 border-b border-zinc-200">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 md:gap-8">
             <div className="flex flex-col max-w-3xl">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-zinc-950 leading-[1.15]">
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-950 leading-tight sm:leading-[1.15] break-words">
                 Engineered for Scale, <br className="hidden sm:inline" />
                 Speed & Precision
               </h2>
-              <p className="mt-2 sm:mt-2.5 text-xs sm:text-sm text-zinc-600 leading-relaxed max-w-2xl">
+              <p className="mt-2.5 sm:mt-4 text-xs sm:text-base md:text-lg text-zinc-600 leading-relaxed font-normal break-words max-w-2xl">
                 Explore our specialized engineering disciplines, high-performance architectures, and mission-critical software capabilities.
               </p>
             </div>
@@ -238,8 +238,8 @@ export default function HorizontalCards() {
           </div>
         </div>
 
-        {/* Horizontal Cards Slider Track with Top Border AND Bottom Border */}
-        <div className="relative w-full border-b border-zinc-200 bg-white overflow-hidden">
+        {/* Horizontal Cards Slider Track */}
+        <div className="relative w-full bg-white overflow-hidden">
 
           <div
             ref={trackRef}
@@ -293,32 +293,6 @@ export default function HorizontalCards() {
             );
           })}
           </div>
-        </div>
-
-        {/* Flow-Line Strip touching the cards track and filling the entire bottom space */}
-        <div className="relative w-full flex-1 min-h-[36px] sm:min-h-[48px] bg-zinc-50/40 overflow-hidden">
-          <svg
-            aria-hidden="true"
-            className="absolute inset-0 w-full h-full pointer-events-none opacity-80"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <defs>
-              <pattern
-                id="horizontal-cards-flow-lines"
-                width="12"
-                height="12"
-                patternUnits="userSpaceOnUse"
-              >
-                <path
-                  d="M-1,1 l2,-2 M0,12 l12,-12 M11,13 l2,-2"
-                  stroke="#e4e4e7"
-                  strokeWidth="1.2"
-                  strokeLinecap="square"
-                />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#horizontal-cards-flow-lines)" />
-          </svg>
         </div>
 
       </div>

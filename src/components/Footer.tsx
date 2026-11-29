@@ -27,7 +27,8 @@ const HIRE_LINKS = [
 ];
 
 const COMPANY_LINKS = [
-  { label: "About Deplysoft", href: "/#about" },
+  { label: "About Deplysoft", href: "/about" },
+  { label: "Enterprise Solutions", href: "/solutions" },
   { label: "Engineering Philosophy", href: "/#philosophy" },
   { label: "Modern Tech Stack", href: "/#technologies" },
   { label: "Enterprise Case Studies", href: "/portfolio" },
