@@ -73,10 +73,10 @@ export default function ConnectWithUs() {
                       type="button"
                       onClick={handleReset}
                       variant="primary"
-                      className="px-6 h-11 text-xs font-semibold tracking-wider uppercase hover:!bg-[#3A46CA] hover:!border-[#3A46CA] transition-colors duration-200"
+                      size="md"
                     >
                       <span>Send Another Message</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <ArrowRight className="w-4 h-4" />
                     </GsapButton>
                   </div>
                 </div>
@@ -141,7 +141,7 @@ export default function ConnectWithUs() {
                       type="submit"
                       disabled={formState === "submitting"}
                       variant="primary"
-                      className="w-full h-12 text-sm font-semibold tracking-wide hover:!bg-[#3A46CA] hover:!border-[#3A46CA] transition-colors duration-200"
+                      size="md"
                     >
                       <span>{formState === "submitting" ? "Sending Message..." : "Send Message"}</span>
                       {formState === "submitting" ? (

@@ -630,15 +630,15 @@ export default function Navbar() {
                     onClick={() =>
                       setActiveDropdown(isOpen ? null : label)
                     }
-                    className={`inline-flex items-center gap-1 px-3 py-2 text-sm font-medium transition-colors duration-150 cursor-pointer ${
+                    className={`inline-flex items-center gap-1 px-3 py-2 text-sm font-medium cursor-pointer ${
                       isOpen
-                        ? "text-[#3A46CA] font-semibold"
+                        ? "text-[#3A46CA]"
                         : "text-zinc-800 hover:text-[#3A46CA]"
                     }`}
                   >
                     <span>{label}</span>
                     <ChevronDown
-                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                      className={`w-3.5 h-3.5 ${
                         isOpen ? "rotate-180 text-[#3A46CA]" : "text-zinc-500"
                       }`}
                     />
@@ -665,10 +665,10 @@ export default function Navbar() {
               <GsapButton
                 href="/#contact"
                 variant="primary"
-                className="min-w-[140px] h-10 px-5 hover:!bg-[#3A46CA] hover:!border-[#3A46CA] transition-colors duration-200"
+                size="sm"
               >
                 <span>Contact Us</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </GsapButton>
             </div>
 
@@ -694,7 +694,7 @@ export default function Navbar() {
       {/* Full-Width Desktop Mega Menu Dropdown */}
       {activeDropdown && currentMegaData && currentCategory && (
         <div
-          className="hidden md:block absolute top-full left-0 w-full bg-white border-t border-b border-zinc-200 shadow-lg shadow-black/5 z-50 animate-in fade-in slide-in-from-top-1 duration-150"
+          className="hidden md:block absolute top-full left-0 w-full bg-white border-t border-b border-zinc-200 shadow-lg shadow-black/5 z-50"
           onMouseEnter={handleMegaMouseEnter}
           onMouseLeave={handleMouseLeave}
         >
@@ -712,15 +712,15 @@ export default function Navbar() {
                       key={cat.id}
                       type="button"
                       onMouseEnter={() => setActiveCategoryIndex(idx)}
-                      className={`group w-full flex items-center justify-between px-4 py-3 text-sm font-medium transition-all duration-150 cursor-pointer shadow-none ${
+                      className={`group w-full flex items-center justify-between px-4 py-3 text-sm font-medium cursor-pointer shadow-none ${
                         isSelected
-                          ? "bg-[#3A46CA] text-white font-semibold"
+                          ? "bg-[#3A46CA] text-white"
                           : "text-zinc-700 hover:bg-[#3A46CA] hover:text-white"
                       }`}
                     >
                       <span>{cat.title}</span>
                       <ArrowUpRight
-                        className={`w-4 h-4 transition-transform duration-150 ${
+                        className={`w-4 h-4 ${
                           isSelected ? "text-white" : "text-zinc-400 group-hover:text-white"
                         }`}
                       />
@@ -842,8 +842,9 @@ export default function Navbar() {
               <GsapButton
                 href="/#contact"
                 variant="primary"
+                size="md"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-3 hover:!bg-[#3A46CA] hover:!border-[#3A46CA] transition-colors duration-200"
+                className="w-full"
               >
                 <span>Contact Us</span>
                 <ArrowRight className="w-4 h-4" />

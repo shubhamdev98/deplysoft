@@ -372,7 +372,8 @@ export default async function BlogPostPage({ params }: PageProps) {
                         <GsapButton
                           href="#contact"
                           variant="brand"
-                          className="w-full h-9 text-xs font-semibold hover:!bg-[#323cb5]"
+                          size="sm"
+                          className="w-full"
                         >
                           <span>Start a Conversation</span>
                           <ArrowRight className="w-3.5 h-3.5" />

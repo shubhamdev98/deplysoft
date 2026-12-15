@@ -229,10 +229,11 @@ export default function SolutionsClient({ solutions }: SolutionsClientProps) {
             <GsapButton
               href="#contact"
               variant="brand"
-              className="w-full md:w-auto px-6 h-12 text-xs font-bold uppercase tracking-wider hover:!bg-[#323cb5]"
+              size="md"
+              className="w-full md:w-auto"
             >
               <span>Consult with Lead Engineer</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-4 h-4" />
             </GsapButton>
           </div>
         </div>

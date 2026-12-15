@@ -11,14 +11,24 @@ export type ProjectCategory =
   | "FinTech"
   | "Hospitality"
   | "Cloud & Systems"
-  | "Healthcare & AI";
+  | "Healthcare & AI"
+  | "SaaS & CRM"
+  | "Mobile & On-Demand";
 
 export interface Project {
   id: string;
   title: string;
   client: string;
   industry: string;
-  category: "E-Commerce" | "Generative AI" | "FinTech" | "Hospitality" | "Cloud & Systems" | "Healthcare & AI";
+  category:
+    | "E-Commerce"
+    | "Generative AI"
+    | "FinTech"
+    | "Hospitality"
+    | "Cloud & Systems"
+    | "Healthcare & AI"
+    | "SaaS & CRM"
+    | "Mobile & On-Demand";
   year: string;
   summary: string;
   description: string;
@@ -254,5 +264,79 @@ export const PORTFOLIO_PROJECTS: Project[] = [
       "Multi-Tenant Lab Workspace",
     ],
     image: "/projects/synapse-genomics-platform.png",
+  },
+  {
+    id: "enterprise-crm-platform",
+    title: "Smarter CRM & Revenue Workflow Suite",
+    client: "NexaForce Enterprise SaaS",
+    industry: "B2B SaaS & Sales Intelligence",
+    category: "SaaS & CRM",
+    year: "2026",
+    featured: true,
+    summary:
+      "An intelligent enterprise CRM and pipeline automation platform empowering sales teams with real-time revenue telemetry, lead scoring, and automated deal workflows.",
+    description:
+      "A comprehensive multi-tenant CRM workspace engineered for high-velocity revenue teams, unifying lead capture, deal stage automation, and real-time conversion analytics.",
+    challenge:
+      "Growing B2B revenue teams were slowed down by fragmented spreadsheets, delayed lead assignment, and clunky legacy CRMs that lacked real-time pipeline forecasting and automated follow-up triggers.",
+    solution:
+      "Architected a reactive Next.js and TypeScript workspace backed by event-driven Node.js workflow engines and PostgreSQL, delivering instant deal stage transitions, automated email/calendar sync, and live cohort revenue dashboards.",
+    architectureHighlights: [
+      "Real-time WebSocket pipeline synchronization updating deal boards across distributed sales teams",
+      "Visual no-code workflow automation builder triggering instant lead routing and task assignment",
+      "Role-based multi-tenant workspace isolation with granular field-level audit logs",
+      "Predictive revenue growth analytics powered by time-series aggregation queries",
+    ],
+    impact: [
+      { label: "Happy Clients", value: "10K+", sublabel: "Active enterprise organizations" },
+      { label: "Growth Boost", value: "300%", sublabel: "Accelerated pipeline velocity" },
+      { label: "Conversion Rate", value: "43%", sublabel: "Qualified deal close ratio" },
+      { label: "Support SLA", value: "24/7", sublabel: "Dedicated enterprise reliability" },
+    ],
+    technologies: ["Next.js", "TypeScript", "React", "PostgreSQL", "Redis", "Tailwind CSS", "Node.js"],
+    deliverables: [
+      "Multi-Tenant CRM Web Workspace",
+      "Automated Workflow & Lead Routing Engine",
+      "Real-Time Revenue Analytics Dashboard",
+      "Bi-Directional Calendar & Email Sync",
+    ],
+    image: "/projects/enterprise-crm-platform.jpg",
+  },
+  {
+    id: "foodfast-delivery-app",
+    title: "FoodFast On-Demand Delivery Platform",
+    client: "FoodFast Mobility Pvt. Ltd.",
+    industry: "FoodTech & Hyperlocal Logistics",
+    category: "Mobile & On-Demand",
+    year: "2026",
+    featured: true,
+    summary:
+      "A high-velocity hyperlocal food delivery mobile platform across iOS and Android featuring instant restaurant discovery, live courier GPS tracking, and seamless checkout.",
+    description:
+      "A cross-platform consumer food ordering app, merchant dispatch console, and real-time rider routing system serving thousands of concurrent hyperlocal orders per minute.",
+    challenge:
+      "Peak dinner surges overwhelmed legacy dispatch APIs, resulting in stale restaurant availability, inaccurate courier ETA predictions, and payment timeouts during high-concurrency flash promotions.",
+    solution:
+      "Built native-feel React Native mobile apps paired with a geospatial Redis GeoHash dispatch service, WebSocket live rider tracking, and idempotent multi-gateway payment orchestration supporting UPI, Apple Pay, and cards.",
+    architectureHighlights: [
+      "Sub-second geospatial restaurant indexing and category discovery backed by Redis GeoHash",
+      "Live courier GPS telemetry streaming over WebSockets for accurate minute-by-minute ETAs",
+      "Idempotent checkout pipeline with instant wallet, UPI, Apple Pay, and card fallback",
+      "Unified merchant tablet app syncing kitchen prep times directly with rider dispatch",
+    ],
+    impact: [
+      { label: "Order Checkout", value: "< 1.2s", sublabel: "End-to-end payment confirmation" },
+      { label: "GPS Accuracy", value: "99.8%", sublabel: "Real-time live courier tracking" },
+      { label: "Peak Load", value: "12K/min", sublabel: "Concurrent peak dinner orders" },
+      { label: "App Rating", value: "4.9 / 5", sublabel: "Across App Store & Google Play" },
+    ],
+    technologies: ["React Native", "TypeScript", "Node.js", "PostgreSQL", "Redis", "WebSockets", "Stripe API"],
+    deliverables: [
+      "iOS & Android Consumer Ordering Apps",
+      "Real-Time Courier Dispatch & GPS Engine",
+      "Merchant Kitchen Management Tablet App",
+      "Multi-Gateway Secure Payment Hub",
+    ],
+    image: "/projects/foodfast-delivery-app.jpg",
   },
 ];

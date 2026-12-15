@@ -2,8 +2,16 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Star } from "lucide-react";
 import GsapButton from "@/components/ui/GsapButton";
+
+const CLIENT_AVATARS = [
+  { src: "/team/ceo.jpg", alt: "Enterprise engineering client" },
+  { src: "/Testimonials/client-portrait.jpg", alt: "Product leadership client" },
+  { src: "/team/cto.jpg", alt: "Systems architecture client" },
+  { src: "/Testimonials/testimonial-heading.jpg", alt: "Tech founder client" },
+];
 
 const BRANDS = [
   { name: "Amplitude", src: "/brands/Amplitude_idPo7J6YFZ_1.png" },
@@ -82,23 +90,47 @@ export default function Hero() {
               and scalable cloud infrastructure designed for your growth.
             </p>
 
-            {/* CTA Buttons */}
-            <div className="mt-7 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full max-w-xs sm:max-w-none sm:w-auto relative z-30">
-              <GsapButton
-                href="#contact"
-                variant="primary"
-                className="w-full sm:w-56 h-12 sm:h-14 text-sm sm:text-base shadow-sm hover:!bg-[#3A46CA] hover:!border-[#3A46CA] transition-colors duration-200"
-              >
-                <span>Get Started Today</span>
+            {/* Single Get Started CTA + Client Review Block (matching reference design) */}
+            <div className="mt-7 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-7 relative z-30">
+              <GsapButton href="#contact" variant="primary" size="lg">
+                <span>Get Started</span>
                 <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
               </GsapButton>
-              <GsapButton
-                href="#services"
-                variant="secondary"
-                className="w-full sm:w-56 h-12 sm:h-14 text-sm sm:text-base bg-white/80 hover:!bg-[#3A46CA] hover:!text-white hover:!border-[#3A46CA] text-zinc-950 border-zinc-300 backdrop-blur-sm transition-colors duration-200"
+
+              <Link
+                href="#testimonials"
+                className="group flex items-center gap-3.5 text-left transition-opacity duration-200 hover:opacity-90"
               >
-                <span>Explore Services</span>
-              </GsapButton>
+                {/* Overlapping Client Avatars */}
+                <div className="flex items-center -space-x-2.5 shrink-0">
+                  {CLIENT_AVATARS.map((avatar, idx) => (
+                    <div
+                      key={idx}
+                      className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full border-2 border-white overflow-hidden bg-zinc-200 shrink-0"
+                    >
+                      <Image
+                        src={avatar.src}
+                        alt={avatar.alt}
+                        fill
+                        sizes="36px"
+                        className="object-cover object-top"
+                      />
+                    </div>
+                  ))}
+                </div>
+
+                {/* 5-Star Rating & Trusted Label */}
+                <div className="flex flex-col justify-center">
+                  <div className="flex items-center gap-0.5 text-amber-400">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" />
+                    ))}
+                  </div>
+                  <span className="mt-0.5 text-xs sm:text-[13px] font-medium text-white/95 leading-tight">
+                    Trusted by 1000+ clients
+                  </span>
+                </div>
+              </Link>
             </div>
           </div>
         </div>

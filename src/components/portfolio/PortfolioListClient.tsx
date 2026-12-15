@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { X, ArrowRight, CheckCircle2 } from "lucide-react";
 import { Project } from "@/data/portfolioData";
 import GsapButton from "@/components/ui/GsapButton";
@@ -116,10 +115,11 @@ export default function PortfolioListClient({ projects }: PortfolioListClientPro
             <GsapButton
               href="/#contact"
               variant="brand"
-              className="w-full md:w-auto px-5 sm:px-6 h-11 sm:h-12 text-xs font-bold uppercase tracking-wider hover:!bg-[#323cb5]"
+              size="md"
+              className="w-full md:w-auto"
             >
               <span>Schedule Consultation</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-4 h-4" />
             </GsapButton>
           </div>
         </div>
@@ -291,14 +291,16 @@ export default function PortfolioListClient({ projects }: PortfolioListClientPro
                   </div>
 
                   <div className="pt-2">
-                    <Link
+                    <GsapButton
                       href="/#contact"
+                      variant="brand"
+                      size="sm"
                       onClick={() => setActiveModalProject(null)}
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#3A46CA] hover:bg-[#323cb5] text-white text-xs font-semibold transition-colors cursor-pointer"
+                      className="w-full"
                     >
                       <span>Architect a Similar Solution</span>
                       <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
+                    </GsapButton>
                   </div>
                 </div>
 

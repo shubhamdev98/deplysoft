@@ -197,10 +197,11 @@ export default function Faq() {
               <GsapButton
                 href="#contact"
                 variant="brand"
-                className="w-full sm:w-auto px-6 h-11 text-xs font-bold uppercase tracking-wider hover:!bg-[#323cb5]"
+                size="md"
+                className="w-full sm:w-auto"
               >
                 <span>Talk to Engineering</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" />
               </GsapButton>
             </div>
           </div>

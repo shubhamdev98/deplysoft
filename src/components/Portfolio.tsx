@@ -28,6 +28,22 @@ const PROJECTS: ProjectItem[] = [
       "An immersive digital dining and reservation platform featuring dynamic real-time table management, curated interactive menus, and seamless POS backend synchronization.",
     image: "/projects/restorent_restaurant_website_i_want_to_add_in_postfoio_w-0.jpg",
   },
+  {
+    id: "enterprise-crm-platform",
+    title: "Smarter CRM & Revenue Workflow Suite",
+    category: "SaaS & Enterprise CRM",
+    description:
+      "An intelligent customer relationship and pipeline automation platform featuring real-time deal tracking, lead conversion analytics, and automated sales workflows.",
+    image: "/projects/enterprise-crm-platform.jpg",
+  },
+  {
+    id: "foodfast-delivery-app",
+    title: "FoodFast On-Demand Delivery Platform",
+    category: "Mobile & On-Demand Logistics",
+    description:
+      "A high-velocity hyperlocal food delivery application across iOS and Android featuring instant restaurant discovery, live courier GPS tracking, and seamless checkout.",
+    image: "/projects/foodfast-delivery-app.jpg",
+  },
 ];
 
 export default function Portfolio() {
@@ -100,10 +116,11 @@ export default function Portfolio() {
               <GsapButton
                 href="/portfolio"
                 variant="brand"
-                className="w-full md:w-auto px-5 sm:px-6 h-11 sm:h-12 text-xs font-bold uppercase tracking-wider hover:!bg-[#323cb5]"
+                size="md"
+                className="w-full md:w-auto"
               >
                 <span>Explore Full Portfolio</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" />
               </GsapButton>
             </div>
           </div>
