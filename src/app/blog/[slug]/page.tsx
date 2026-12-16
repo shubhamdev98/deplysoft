@@ -373,7 +373,6 @@ export default async function BlogPostPage({ params }: PageProps) {
                           href="#contact"
                           variant="brand"
                           size="sm"
-                          className="w-full"
                         >
                           <span>Start a Conversation</span>
                           <ArrowRight className="w-3.5 h-3.5" />

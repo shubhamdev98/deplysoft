@@ -102,22 +102,22 @@ export default function Faq() {
       <div className="relative max-w-7xl mx-auto bg-white border-b border-zinc-200 sm:border-l sm:border-r">
         
         {/* Centered Section Header (No Chip, No Filters) */}
-        <div className="px-5 sm:px-12 lg:px-20 py-12 sm:py-16 md:py-20 text-center border-b border-zinc-200 bg-white">
+        <div className="px-4 xs:px-5 sm:px-12 lg:px-20 py-10 sm:py-16 md:py-20 text-center border-b border-zinc-200 bg-white">
           <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
             {/* Title */}
-            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-950 leading-[1.15]">
+            <h2 className="text-xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-950 leading-tight sm:leading-[1.15]">
               Frequently Asked Questions
             </h2>
 
             {/* Subtitle */}
-            <p className="mt-3 sm:mt-4 text-sm sm:text-base md:text-lg text-zinc-600 font-normal leading-relaxed max-w-2xl">
+            <p className="mt-2 sm:mt-4 text-xs sm:text-base md:text-lg text-zinc-600 font-normal leading-relaxed max-w-2xl">
               Direct insights on how Deplysoft partners with enterprises to build, deploy, and scale high-performance digital systems.
             </p>
           </div>
         </div>
 
         {/* Centered Questions Accordion (No borders on questions) */}
-        <div className="px-4 sm:px-8 lg:px-16 py-10 sm:py-14 md:py-16 bg-white">
+        <div className="px-3 xs:px-4 sm:px-8 lg:px-16 py-8 sm:py-14 md:py-16 bg-white">
           <div className="max-w-4xl mx-auto space-y-2">
             {FAQ_DATA.map((faq, index) => {
               const isOpen = openId === faq.id;
@@ -134,9 +134,9 @@ export default function Faq() {
                     type="button"
                     onClick={() => toggleItem(faq.id)}
                     aria-expanded={isOpen}
-                    className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none"
+                    className="w-full p-4 sm:p-6 text-left flex items-center justify-between gap-3 sm:gap-4 cursor-pointer focus:outline-none"
                   >
-                    <div className="flex items-center gap-3.5 sm:gap-4 flex-1 min-w-0">
+                    <div className="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
                       {/* Numeric Index */}
                       <span className="font-mono text-xs font-semibold text-black shrink-0 select-none">
                         {formattedIndex}
@@ -144,7 +144,7 @@ export default function Faq() {
 
                       {/* Question Text */}
                       <span
-                        className={`text-base sm:text-lg font-bold tracking-tight transition-colors leading-snug ${
+                        className={`text-xs sm:text-lg font-normal tracking-tight transition-colors leading-snug ${
                           isOpen ? "text-[#3A46CA]" : "text-zinc-950"
                         }`}
                       >
@@ -170,9 +170,9 @@ export default function Faq() {
 
                   {/* Expandable Answer (border-free) */}
                   {isOpen && (
-                    <div className="px-5 sm:px-6 pb-6 pt-0 animate-in fade-in duration-200">
-                      <div className="pl-7 sm:pl-8">
-                        <p className="text-sm sm:text-base text-zinc-600 leading-relaxed font-normal">
+                    <div className="px-4 sm:px-6 pb-5 sm:pb-6 pt-0 animate-in fade-in duration-200">
+                      <div className="pl-6 sm:pl-8">
+                        <p className="text-xs sm:text-base text-zinc-600 leading-relaxed font-normal">
                           {faq.answer}
                         </p>
                       </div>
@@ -184,21 +184,20 @@ export default function Faq() {
           </div>
 
           {/* Centered Bottom Help Card */}
-          <div className="max-w-4xl mx-auto mt-10 sm:mt-12 p-6 sm:p-8 bg-zinc-50  flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
+          <div className="max-w-4xl mx-auto mt-8 sm:mt-12 p-5 sm:p-8 bg-zinc-50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-5 text-left">
             <div>
-              <h3 className="text-base sm:text-lg font-bold text-zinc-950">
+              <h3 className="text-sm sm:text-lg font-bold text-zinc-950">
                 Still have questions about your architecture or project?
               </h3>
               <p className="mt-1 text-xs sm:text-sm text-zinc-600 font-normal">
                 Our core engineering leadership is available to review your technical requirements.
               </p>
             </div>
-            <div className="shrink-0 w-full sm:w-auto">
+            <div className="shrink-0">
               <GsapButton
                 href="#contact"
                 variant="brand"
                 size="md"
-                className="w-full sm:w-auto"
               >
                 <span>Talk to Engineering</span>
                 <ArrowRight className="w-4 h-4" />

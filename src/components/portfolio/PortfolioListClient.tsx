@@ -111,12 +111,11 @@ export default function PortfolioListClient({ projects }: PortfolioListClientPro
             </p>
           </div>
 
-          <div className="w-full md:w-auto shrink-0">
+          <div className="shrink-0">
             <GsapButton
               href="/#contact"
               variant="brand"
               size="md"
-              className="w-full md:w-auto"
             >
               <span>Schedule Consultation</span>
               <ArrowRight className="w-4 h-4" />
@@ -296,7 +295,6 @@ export default function PortfolioListClient({ projects }: PortfolioListClientPro
                       variant="brand"
                       size="sm"
                       onClick={() => setActiveModalProject(null)}
-                      className="w-full"
                     >
                       <span>Architect a Similar Solution</span>
                       <ArrowRight className="w-3.5 h-3.5" />

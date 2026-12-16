@@ -49,7 +49,7 @@ export default function ConnectWithUs() {
             <div className="w-full max-w-xl mx-auto lg:mx-0">
               {/* Section Header */}
               <div className="mb-6 sm:mb-8">
-                <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-zinc-950 leading-tight sm:leading-[1.15] break-words">
+                <h2 className="text-xl sm:text-4xl md:text-5xl font-bold tracking-tight text-zinc-950 leading-tight sm:leading-[1.15] break-words">
                   Connect with Us
                 </h2>
                 <p className="mt-2.5 sm:mt-3 text-xs sm:text-base md:text-lg text-zinc-600 leading-relaxed font-normal break-words">
@@ -81,10 +81,10 @@ export default function ConnectWithUs() {
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+                <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-5">
                   {/* Name */}
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-700 mb-2">
+                    <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-zinc-700 mb-1.5 sm:mb-2">
                       Name
                     </label>
                     <div className="relative">
@@ -95,14 +95,14 @@ export default function ConnectWithUs() {
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="Your Name"
-                        className="w-full pl-5 pr-4 py-3 bg-white border border-zinc-200 focus:border-[#3A46CA] focus:ring-1 focus:ring-[#3A46CA] text-base md:text-sm text-zinc-950 placeholder:text-zinc-400 outline-none transition-colors"
+                        className="w-full pl-3.5 sm:pl-5 pr-3 sm:pr-4 py-2 sm:py-3 bg-white border border-zinc-200 focus:border-[#3A46CA] focus:ring-1 focus:ring-[#3A46CA] text-sm text-zinc-950 placeholder:text-zinc-400 outline-none transition-colors"
                       />
                     </div>
                   </div>
 
                   {/* Email */}
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-700 mb-2">
+                    <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-zinc-700 mb-1.5 sm:mb-2">
                       Email
                     </label>
                     <div className="relative">
@@ -112,25 +112,25 @@ export default function ConnectWithUs() {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="Your Email"
-                        className="w-full pl-5 pr-4 py-3 bg-white border border-zinc-200 focus:border-[#3A46CA] focus:ring-1 focus:ring-[#3A46CA] text-base md:text-sm text-zinc-950 placeholder:text-zinc-400 outline-none transition-colors"
+                        className="w-full pl-3.5 sm:pl-5 pr-3 sm:pr-4 py-2 sm:py-3 bg-white border border-zinc-200 focus:border-[#3A46CA] focus:ring-1 focus:ring-[#3A46CA] text-sm text-zinc-950 placeholder:text-zinc-400 outline-none transition-colors"
                       />
                     </div>
                   </div>
 
                   {/* Message */}
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-700 mb-2">
+                    <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-zinc-700 mb-1.5 sm:mb-2">
                       Message
                     </label>
                     <div className="relative">
                     
                       <textarea
                         required
-                        rows={4}
+                        rows={3}
                         value={formData.msg}
                         onChange={(e) => setFormData({ ...formData, msg: e.target.value })}
                         placeholder="Your Message..."
-                        className="w-full pl-5 pr-4 py-3 bg-white border border-zinc-200 focus:border-[#3A46CA] focus:ring-1 focus:ring-[#3A46CA] text-base md:text-sm text-zinc-950 placeholder:text-zinc-400 outline-none transition-colors resize-y"
+                        className="w-full pl-3.5 sm:pl-5 pr-3 sm:pr-4 py-2 sm:py-3 bg-white border border-zinc-200 focus:border-[#3A46CA] focus:ring-1 focus:ring-[#3A46CA] text-sm text-zinc-950 placeholder:text-zinc-400 outline-none transition-colors resize-y sm:min-h-[112px]"
                       />
                     </div>
                   </div>
@@ -157,7 +157,7 @@ export default function ConnectWithUs() {
           </div>
 
           {/* Right Column: Visual Image */}
-          <div className="relative w-full border-t lg:border-t-0 lg:border-l border-zinc-200 bg-zinc-100 overflow-hidden min-h-[340px] sm:min-h-[440px] lg:min-h-full">
+          <div className="relative w-full border-t lg:border-t-0 lg:border-l border-zinc-200 bg-zinc-100 overflow-hidden min-h-[240px] sm:min-h-[380px] lg:min-h-full">
             <Image
               src="/contact/connect.jpg"
               alt="Connect with Deplysoft"

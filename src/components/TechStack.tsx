@@ -188,12 +188,12 @@ export default function TechStack() {
         {/* Section Header */}
         <div className="relative z-10 px-5 sm:px-12 lg:px-20 py-10 sm:py-16 md:py-20 overflow-hidden">
           <div className="relative z-10 flex flex-col max-w-3xl">
-            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-950 leading-[1.15]">
+            <h2 className="text-xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-950 leading-[1.15]">
               Engineered with <br className="hidden sm:inline" /> 
               Modern Technologies
             </h2>
 
-            <p className="mt-3 sm:mt-4 text-sm sm:text-lg text-zinc-600 leading-relaxed font-normal">
+            <p className="mt-2.5 sm:mt-4 text-xs sm:text-lg text-zinc-600 leading-relaxed font-normal">
               We leverage battle-tested languages, high-performance database engines, and distributed caching systems to build resilient digital infrastructure.
             </p>
           </div>

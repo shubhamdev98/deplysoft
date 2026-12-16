@@ -759,7 +759,7 @@ export default function Navbar() {
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-t border-b border-zinc-200 max-h-[calc(100dvh-4rem)] overflow-y-auto">
+        <div className="md:hidden absolute top-full left-0 w-full z-50 bg-white border-t border-b border-zinc-200 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain shadow-lg shadow-black/5">
           <div className="px-4 pt-3 pb-6 space-y-1">
             {(["Services", "AI/ML", "Hire Developers"] as const).map((label) => {
               const mega = MEGA_MENUS[label];
@@ -844,7 +844,6 @@ export default function Navbar() {
                 variant="primary"
                 size="md"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full"
               >
                 <span>Contact Us</span>
                 <ArrowRight className="w-4 h-4" />

@@ -38,6 +38,43 @@ export default function Hero() {
     });
   }, []);
 
+  const reviewBadge = (
+    <Link
+      href="#testimonials"
+      className="group flex items-center gap-3 sm:gap-3.5 text-left transition-opacity duration-200 hover:opacity-90"
+    >
+      {/* Overlapping Client Avatars */}
+      <div className="flex items-center -space-x-2.5 shrink-0">
+        {CLIENT_AVATARS.map((avatar, idx) => (
+          <div
+            key={idx}
+            className="relative w-7 h-7 sm:w-9 sm:h-9 rounded-full border-2 border-white overflow-hidden bg-zinc-200 shrink-0"
+          >
+            <Image
+              src={avatar.src}
+              alt={avatar.alt}
+              fill
+              sizes="36px"
+              className="object-cover object-top"
+            />
+          </div>
+        ))}
+      </div>
+
+      {/* 5-Star Rating & Trusted Label */}
+      <div className="flex flex-col justify-center">
+        <div className="flex items-center gap-0.5 text-amber-400">
+          {[...Array(5)].map((_, i) => (
+            <Star key={i} className="w-3 h-3 sm:w-4 sm:h-4 fill-current" />
+          ))}
+        </div>
+        <span className="mt-0.5 text-[11px] sm:text-[13px] font-medium text-white/95 leading-tight">
+          Trusted by 1000+ clients
+        </span>
+      </div>
+    </Link>
+  );
+
   return (
     <section className="relative w-full bg-white px-0 sm:px-6 lg:px-8 overflow-hidden font-sans min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)] min-h-[calc(100dvh-4rem)] sm:min-h-[calc(100dvh-5rem)] flex flex-col">
       {/* Framed Container: Edge-to-edge on mobile, bordered frame on tablet/desktop */}
@@ -69,68 +106,40 @@ export default function Hero() {
             src="/video/6561562-uhd_3840_2160_25fps.mp4"
           />
 
-          {/* Frosted Legibility Scrim Overlay to keep typography crisp */}
-          <div className="absolute inset-0 bg-white/10 sm:bg-white/10 backdrop-blur-[0.2px]" />
-          {/* Soft Radial Center Scrim for optimal text contrast */}
-          <div className="absolute inset-0" />
+          {/* Neutral Legibility Scrim Overlay to keep natural video crisp and typography legible */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/20 to-black/45" />
         </div>
 
         {/* Hero Content with Centered Flex Spacing */}
-        <div className="relative z-10 px-5 sm:px-12 lg:px-20 py-8 sm:py-14 md:pt-24 md:pb-24 flex-1 flex flex-col justify-center">
-          <div className="flex flex-col items-center text-center max-w-4xl mx-auto py-2 sm:py-4 w-full">
+        <div className="relative z-10 px-4 xs:px-5 sm:px-12 lg:px-20 py-8 sm:py-14 md:pt-24 md:pb-24 flex-1 flex flex-col justify-center">
+          <div className="flex flex-col items-center text-center max-w-4xl mx-auto py-1 sm:py-4 w-full">
+            {/* Mobile Top Client Review Block */}
+            <div className="flex sm:hidden justify-center mb-4 relative z-30">
+              {reviewBadge}
+            </div>
+
             {/* Heading */}
-            <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.15] max-w-3xl">
+            <h1 className="text-2xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.15] max-w-3xl">
               <span className="text-white">Build, Deploy & Scale</span> <br />
               <span className="text-white">Digital Experiences</span>
             </h1>
 
             {/* Subtitle */}
-            <p className="mt-4 sm:mt-6 text-sm sm:text-base md:text-xl text-zinc-100 max-w-2xl font-normal leading-relaxed">
+            <p className="mt-3 sm:mt-6 text-xs sm:text-base md:text-xl text-zinc-100 max-w-2xl font-normal leading-relaxed">
               We engineer high-performance web applications, modern software systems,
               and scalable cloud infrastructure designed for your growth.
             </p>
 
-            {/* Single Get Started CTA + Client Review Block (matching reference design) */}
-            <div className="mt-7 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-7 relative z-30">
+            {/* Single Get Started CTA + Desktop Client Review Block */}
+            <div className="mt-6 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-7 relative z-30">
               <GsapButton href="#contact" variant="primary" size="lg">
                 <span>Get Started</span>
                 <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
               </GsapButton>
 
-              <Link
-                href="#testimonials"
-                className="group flex items-center gap-3.5 text-left transition-opacity duration-200 hover:opacity-90"
-              >
-                {/* Overlapping Client Avatars */}
-                <div className="flex items-center -space-x-2.5 shrink-0">
-                  {CLIENT_AVATARS.map((avatar, idx) => (
-                    <div
-                      key={idx}
-                      className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full border-2 border-white overflow-hidden bg-zinc-200 shrink-0"
-                    >
-                      <Image
-                        src={avatar.src}
-                        alt={avatar.alt}
-                        fill
-                        sizes="36px"
-                        className="object-cover object-top"
-                      />
-                    </div>
-                  ))}
-                </div>
-
-                {/* 5-Star Rating & Trusted Label */}
-                <div className="flex flex-col justify-center">
-                  <div className="flex items-center gap-0.5 text-amber-400">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" />
-                    ))}
-                  </div>
-                  <span className="mt-0.5 text-xs sm:text-[13px] font-medium text-white/95 leading-tight">
-                    Trusted by 1000+ clients
-                  </span>
-                </div>
-              </Link>
+              <div className="hidden sm:flex">
+                {reviewBadge}
+              </div>
             </div>
           </div>
         </div>

@@ -69,15 +69,15 @@ export default function GsapButton({
   };
 
   const sizeStyles = {
-    sm: "pl-4 pr-1.5 py-1.5 gap-3 text-xs sm:text-sm",
-    md: "pl-5 pr-1.5 py-1.5 gap-3.5 sm:gap-4 text-xs sm:text-sm",
-    lg: "pl-6 pr-2 py-2 gap-4 text-sm sm:text-base",
+    sm: "pl-3 sm:pl-4 pr-1 sm:pr-1.5 py-1 sm:py-1.5 gap-2 sm:gap-3 text-[11px] sm:text-sm",
+    md: "pl-3.5 sm:pl-5 pr-1 sm:pr-1.5 py-1 sm:py-1.5 gap-2.5 sm:gap-4 text-xs sm:text-sm",
+    lg: "pl-4 sm:pl-6 pr-1 sm:pr-2 py-1 sm:py-2 gap-2.5 sm:gap-4 text-xs sm:text-base",
   }[size];
 
   const circleSizeStyles = {
-    sm: "w-7 h-7 sm:w-8 sm:h-8",
-    md: "w-8 h-8 sm:w-9 sm:h-9",
-    lg: "w-9 h-9 sm:w-10 sm:h-10",
+    sm: "w-6 h-6 sm:w-8 sm:h-8",
+    md: "w-6 h-6 sm:w-9 sm:h-9",
+    lg: "w-7 h-7 sm:w-10 sm:h-10",
   }[size];
 
   const baseStyles =

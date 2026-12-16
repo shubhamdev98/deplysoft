@@ -37,12 +37,12 @@ export default function Philosophy() {
       <div className="relative max-w-7xl mx-auto bg-white border-b border-zinc-200 sm:border-l sm:border-r">
 
         {/* Centered Heading Content with Clean Responsive Padding */}
-        <div className="relative z-10 px-5 sm:px-12 lg:px-20 py-12 sm:py-16 md:py-20 font-sans">
+        <div className="relative z-10 px-4 xs:px-5 sm:px-12 lg:px-20 py-10 sm:py-16 md:py-20 font-sans">
           <div className="flex flex-col items-center text-center max-w-4xl mx-auto">
-            <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight text-zinc-950 leading-tight mb-3 sm:mb-4">
+            <h2 className="text-xl sm:text-3xl md:text-5xl font-bold tracking-tight text-zinc-950 leading-tight mb-2.5 sm:mb-4">
               Designed for Velocity, Reliability & Precision
             </h2>
-            <p className="text-sm sm:text-base md:text-lg text-zinc-600 max-w-3xl font-normal leading-relaxed font-sans">
+            <p className="text-xs sm:text-base md:text-lg text-zinc-600 max-w-3xl font-normal leading-relaxed font-sans">
               We eliminate unnecessary bloat and technical debt. Every microservice, UI component, and database query is designed for maximum throughput and ultra-low latency.
             </p>
           </div>
@@ -56,23 +56,23 @@ export default function Philosophy() {
               return (
                 <div
                   key={item.title}
-                  className="group relative p-6 sm:p-8 lg:p-12 bg-white flex flex-col justify-between"
+                  className="group relative p-5 sm:p-8 lg:p-12 bg-white flex flex-col justify-between"
                 >
                   <div>
-                    <div className="w-11 h-11 bg-zinc-100 border border-zinc-200 flex items-center justify-center text-zinc-950 mb-6 group-hover:scale-105 transition-transform duration-200">
+                    <div className="w-10 h-10 sm:w-11 sm:h-11 bg-zinc-100 border border-zinc-200 flex items-center justify-center text-zinc-950 mb-4 sm:mb-6 group-hover:scale-105 transition-transform duration-200">
                       <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-zinc-950" />
                     </div>
-                    <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-zinc-950 tracking-tight">
+                    <h3 className="text-sm sm:text-xl md:text-2xl font-bold text-zinc-950 tracking-tight">
                       {item.title}
                     </h3>
-                    <p className="mt-2.5 text-sm text-zinc-600 leading-relaxed font-normal">
+                    <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-zinc-600 leading-relaxed font-normal">
                       {item.description}
                     </p>
                   </div>
 
-                  <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-zinc-100 flex items-baseline justify-between">
+                  <div className="mt-5 sm:mt-8 pt-4 sm:pt-6 border-t border-zinc-100 flex items-baseline justify-between">
                     <div>
-                      <span className="text-2xl sm:text-3xl font-bold text-zinc-950 tracking-tight">
+                      <span className="text-xl sm:text-3xl font-bold text-zinc-950 tracking-tight">
                         {item.stat}
                       </span>
                       <span className="ml-2 text-xs font-medium text-zinc-500">

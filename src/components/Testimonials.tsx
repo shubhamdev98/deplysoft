@@ -46,13 +46,13 @@ export default function Testimonials() {
       <div className="relative max-w-7xl mx-auto bg-white border-b border-zinc-200 sm:border-l sm:border-r">
 
         {/* Section Header */}
-        <div className="relative z-10 px-5 sm:px-12 lg:px-20 py-10 sm:py-16 md:py-20 border-b border-zinc-200">
+        <div className="relative z-10 px-4 xs:px-5 sm:px-12 lg:px-20 py-9 sm:py-16 md:py-20 border-b border-zinc-200">
           <div className="flex flex-col max-w-3xl">
-            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-950 leading-[1.15]">
+            <h2 className="text-xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-950 leading-tight sm:leading-[1.15]">
               Trusted by Engineering <br className="hidden sm:inline" />
               Leaders at Scale
             </h2>
-            <p className="mt-3 sm:mt-4 text-sm sm:text-lg text-zinc-600 leading-relaxed font-normal">
+            <p className="mt-2 sm:mt-4 text-xs sm:text-lg text-zinc-600 leading-relaxed font-normal">
               What founders, CTOs, and enterprise engineering executives say about architecting mission-critical platforms with Deplysoft.
             </p>
           </div>
@@ -64,14 +64,14 @@ export default function Testimonials() {
             {TESTIMONIALS.map((item) => (
               <div
                 key={item.id}
-                className="group relative p-6 sm:p-8 lg:p-11 bg-white hover:bg-[#3A46CA] transition-all duration-300 flex flex-col justify-between cursor-pointer"
+                className="group relative p-5 sm:p-8 lg:p-11 bg-white hover:bg-[#3A46CA] transition-all duration-300 flex flex-col justify-between cursor-pointer"
               >
                 <div>
                   {/* Rating Stars & Highlight Tag */}
-                  <div className="flex items-center justify-between mb-4 sm:mb-6">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4 sm:mb-6">
                     <div className="flex items-center gap-1 text-[#3A46CA] group-hover:text-white transition-colors duration-300">
                       {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="w-4 h-4 fill-current" />
+                        <Star key={i} className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" />
                       ))}
                     </div>
                     <span className="text-[11px] font-medium text-zinc-500 group-hover:text-white/80 uppercase tracking-wider transition-colors duration-300">
@@ -80,15 +80,15 @@ export default function Testimonials() {
                   </div>
 
                   {/* Quote */}
-                  <blockquote className="text-sm sm:text-base text-zinc-600 group-hover:text-white leading-relaxed font-normal transition-colors duration-300">
+                  <blockquote className="text-xs sm:text-base text-zinc-600 group-hover:text-white leading-relaxed font-normal transition-colors duration-300">
                     &ldquo;{item.quote}&rdquo;
                   </blockquote>
                 </div>
 
                 {/* Author Info */}
-                <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-zinc-100 group-hover:border-white/20 flex items-center justify-between transition-colors duration-300">
+                <div className="mt-5 sm:mt-8 pt-4 sm:pt-6 border-t border-zinc-100 group-hover:border-white/20 flex items-center justify-between transition-colors duration-300">
                   <div>
-                    <h3 className="text-sm sm:text-base font-bold text-zinc-950 group-hover:text-white leading-tight transition-colors duration-300">
+                    <h3 className="text-xs sm:text-base font-bold text-zinc-950 group-hover:text-white leading-tight transition-colors duration-300">
                       {item.author}
                     </h3>
                     <p className="mt-1 text-xs text-zinc-500 group-hover:text-white/80 font-normal leading-tight transition-colors duration-300">

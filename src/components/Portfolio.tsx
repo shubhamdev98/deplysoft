@@ -55,7 +55,7 @@ export default function Portfolio() {
         {/* Section Header */}
         <div className="relative z-10 px-4 xs:px-5 sm:px-12 lg:px-20 py-8 sm:py-16 md:py-20 border-b border-zinc-200">
           <div className="max-w-3xl">
-            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-950 leading-tight sm:leading-[1.15] break-words">
+            <h2 className="text-xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-950 leading-tight sm:leading-[1.15] break-words">
               Engineered for Scale, <br className="hidden sm:inline" />
               Built for Impact
             </h2>
@@ -112,12 +112,11 @@ export default function Portfolio() {
               </p>
             </div>
 
-            <div className="w-full md:w-auto shrink-0">
+            <div className="shrink-0">
               <GsapButton
                 href="/portfolio"
                 variant="brand"
                 size="md"
-                className="w-full md:w-auto"
               >
                 <span>Explore Full Portfolio</span>
                 <ArrowRight className="w-4 h-4" />

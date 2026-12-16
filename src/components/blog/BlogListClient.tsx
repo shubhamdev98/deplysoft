@@ -307,12 +307,11 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
             </p>
           </div>
 
-          <div className="w-full md:w-auto shrink-0">
+          <div className="shrink-0">
             <GsapButton
               href="#contact"
               variant="brand"
               size="md"
-              className="w-full md:w-auto"
             >
               <span>Get in Touch with Engineering</span>
               <ArrowRight className="w-4 h-4" />

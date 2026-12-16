@@ -66,7 +66,7 @@ export default function Footer() {
       <div className="w-full border-b border-zinc-800 bg-[#0d0d0f] px-5 py-8 sm:px-10 sm:py-12 lg:px-14">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 max-w-7xl mx-auto">
           <div className="max-w-xl">
-            <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+            <h3 className="text-base sm:text-2xl font-bold text-white tracking-tight">
               Architecting Enterprise Digital Experiences
             </h3>
             <p className="mt-1.5 text-xs sm:text-sm text-zinc-400 font-normal leading-relaxed">
@@ -82,11 +82,11 @@ export default function Footer() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your enterprise email..."
                 required
-                className="w-full bg-transparent text-white placeholder:text-zinc-500 text-xs sm:text-sm px-4 py-3 sm:py-3.5 focus:outline-none"
+                className="w-full bg-transparent text-white placeholder:text-zinc-500 text-xs sm:text-sm px-3 sm:px-4 py-2 sm:py-3.5 focus:outline-none"
               />
               <button
                 type="submit"
-                className="bg-[#3A46CA] hover:bg-[#323cb5] text-white text-xs sm:text-sm font-semibold px-4 sm:px-6 flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 self-stretch"
+                className="bg-[#3A46CA] hover:bg-[#323cb5] text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-6 flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 self-stretch"
               >
                 <span>Subscribe</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -148,12 +148,12 @@ export default function Footer() {
           </div>
 
           {/* Column 3: COMPANY */}
-          <div className="bg-[#0d0d0f] p-5 sm:p-7 lg:p-9 flex flex-col justify-between">
+          <div className="col-span-2 lg:col-span-1 bg-[#0d0d0f] p-5 sm:p-7 lg:p-9 flex flex-col justify-between">
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-4 sm:mb-6">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-3.5 sm:mb-6">
                 Company
               </h3>
-              <ul className="space-y-2 sm:space-y-2.5">
+              <ul className="grid grid-cols-2 lg:grid-cols-1 gap-x-4 gap-y-2 sm:gap-y-2.5">
                 {COMPANY_LINKS.map((item) => (
                   <li key={item.label}>
                     <Link
@@ -169,39 +169,41 @@ export default function Footer() {
           </div>
 
           {/* Column 4: CONTACT & LOCATIONS */}
-          <div className="bg-[#0d0d0f] p-5 sm:p-7 lg:p-9 flex flex-col justify-between">
+          <div className="col-span-2 lg:col-span-1 bg-[#0d0d0f] p-5 sm:p-7 lg:p-9 flex flex-col justify-between">
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-4 sm:mb-6">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-3.5 sm:mb-6">
                 Contact
               </h3>
 
-              {/* Direct Email */}
-              <div className="space-y-2">
-                <a
-                  href="mailto:info@deplysoft.com"
-                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-zinc-300 hover:text-white transition-colors break-all"
-                >
-                  <Mail className="w-3.5 h-3.5 shrink-0" />
-                  <span>info@deplysoft.com</span>
-                </a>
-                <Link
-                  href="#contact"
-                  className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-white hover:text-[#3A46CA] transition-colors"
-                >
-                  <span>Schedule Consultation</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-
-              {/* Offices */}
-              <div className="mt-5 sm:mt-6 pt-4 border-t border-zinc-800/80 space-y-1.5">
-                <div className="flex items-center gap-1.5 text-xs text-zinc-400">
-                  <MapPin className="w-3 h-3 text-zinc-500 shrink-0" />
-                  <span>San Francisco, CA (HQ)</span>
+              <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-1 gap-5 lg:gap-0">
+                {/* Direct Email */}
+                <div className="space-y-2">
+                  <a
+                    href="mailto:info@deplysoft.com"
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-zinc-300 hover:text-white transition-colors break-all"
+                  >
+                    <Mail className="w-3.5 h-3.5 shrink-0" />
+                    <span>info@deplysoft.com</span>
+                  </a>
+                  <Link
+                    href="#contact"
+                    className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-white hover:text-[#3A46CA] transition-colors"
+                  >
+                    <span>Schedule Consultation</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </Link>
                 </div>
-                <div className="flex items-center gap-1.5 text-xs text-zinc-400">
-                  <MapPin className="w-3 h-3 text-zinc-500 shrink-0" />
-                  <span>Bengaluru, India (R&D)</span>
+
+                {/* Offices */}
+                <div className="xs:mt-0 lg:mt-6 lg:pt-4 lg:border-t lg:border-zinc-800/80 space-y-1.5">
+                  <div className="flex items-center gap-1.5 text-xs text-zinc-400">
+                    <MapPin className="w-3 h-3 text-zinc-500 shrink-0" />
+                    <span>San Francisco, CA (HQ)</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-xs text-zinc-400">
+                    <MapPin className="w-3 h-3 text-zinc-500 shrink-0" />
+                    <span>Bengaluru, India (R&D)</span>
+                  </div>
                 </div>
               </div>
 
