@@ -61,17 +61,17 @@ const LEADERS: LeaderItem[] = [
 
 export default function Leadership() {
   return (
-    <section id="leadership" className="relative w-full bg-white text-zinc-950 px-0 sm:px-6 lg:px-8 overflow-hidden font-sans">
+    <section id="leadership" className="relative w-full bg-[#050507] text-[#F4F4F5] px-0 sm:px-6 lg:px-8 overflow-hidden font-sans">
       {/* Framed Container: Edge-to-edge on mobile, bordered frame on tablet/desktop */}
-      <div className="relative max-w-7xl mx-auto border-b border-zinc-200 sm:border-l sm:border-r">
+      <div className="relative max-w-7xl mx-auto bg-[#0a0a0a] border-b border-white/10 sm:border-l sm:border-r">
         
         {/* Section Header */}
-        <div className="relative z-10 px-4 xs:px-5 sm:px-12 lg:px-20 py-8 sm:py-16 md:py-20 border-b border-zinc-200">
+        <div className="relative z-10 px-4 xs:px-5 sm:px-12 lg:px-20 py-8 sm:py-16 md:py-20 border-b border-white/10">
           <div className="flex flex-col max-w-3xl">
-            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-950 leading-tight sm:leading-[1.15] break-words">
-              Executive Leadership & Vision
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-[#F2F2F2] leading-tight sm:leading-[1.15] break-words">
+              Executive Leadership &amp; Vision
             </h2>
-            <p className="mt-2.5 sm:mt-4 text-xs sm:text-base md:text-lg text-zinc-600 leading-relaxed font-normal break-words">
+            <p className="mt-2.5 sm:mt-4 text-xs sm:text-base md:text-lg text-zinc-400 leading-relaxed font-normal break-words">
               Meet the founders driving Deplysoft&apos;s commitment to engineering craftsmanship, architectural integrity, and relentless execution.
             </p>
           </div>
@@ -79,17 +79,17 @@ export default function Leadership() {
 
         {/* 2-Column Connected Grid with Dividing Borders */}
         <div className="relative w-full">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-zinc-200">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/10">
             {LEADERS.map((leader) => (
               <div
                 key={leader.id}
-                className="group relative p-4 xs:p-5 sm:p-9 lg:p-12 bg-white transition-all duration-300 flex flex-col justify-between"
+                className="group relative p-4 xs:p-5 sm:p-9 lg:p-12 bg-[#111111]/95 hover:bg-[#16115E]/35 transition-colors duration-300 flex flex-col justify-between"
               >
                 <div>
                   {/* Leader Header: Left Image (Square), Right Info (Name, Role, Focus) */}
                   <div className="flex items-center gap-4 sm:gap-6">
-                    {/* Leader Image (Square) */}
-                    <div className="relative w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 aspect-square rounded-none border border-zinc-200 bg-zinc-100 overflow-hidden shrink-0 group-hover:border-zinc-400 group-hover:shadow-md transition-all duration-300">
+                    {/* Leader Image */}
+                    <div className="relative w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 aspect-square rounded-2xl border border-white/10 bg-[#141414] overflow-hidden shrink-0 group-hover:border-[#024CAA]/60 transition-all duration-300">
                       <Image
                         src={leader.image}
                         alt={`${leader.name} - ${leader.role} at Deplysoft`}
@@ -101,40 +101,40 @@ export default function Leadership() {
 
                     {/* Name, Role & Focus on Right Side */}
                     <div className="flex-1 min-w-0">
-                      <span className="text-[11px] sm:text-xs font-semibold text-zinc-950 uppercase tracking-wider block">
+                      <span className="text-[11px] sm:text-xs font-semibold text-[#024CAA] uppercase tracking-wider block">
                         {leader.role}
                       </span>
-                      <h3 className="text-base sm:text-xl lg:text-2xl font-bold text-zinc-950 mt-0.5 sm:mt-1 leading-snug break-words">
+                      <h3 className="text-base sm:text-xl lg:text-2xl font-bold tracking-[-0.02em] text-[#F2F2F2] mt-0.5 sm:mt-1 leading-snug break-words">
                         {leader.name}
                       </h3>
-                      <p className="mt-1 text-xs text-zinc-950 font-medium tracking-wide break-words">
+                      <p className="mt-1 text-xs text-zinc-400 font-medium tracking-wide break-words">
                         {leader.focus}
                       </p>
                     </div>
                   </div>
 
                   {/* Bio Paragraph */}
-                  <p className="mt-5 sm:mt-6 text-xs sm:text-base text-zinc-600 leading-relaxed font-normal break-words">
+                  <p className="mt-5 sm:mt-6 text-xs sm:text-base text-zinc-400 leading-relaxed font-normal break-words">
                     {leader.bio}
                   </p>
                 </div>
 
                 {/* Social & Contact Bar */}
-                <div className="mt-6 sm:mt-8 pt-4 sm:pt-5 border-t border-zinc-100 flex items-center justify-between">
+                <div className="mt-6 sm:mt-8 pt-4 sm:pt-5 border-t border-white/10 flex items-center justify-between">
                   <div className="flex items-center gap-2.5 sm:gap-3">
                     <Link
                       href={leader.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${leader.name} on LinkedIn`}
-                      className="w-8 h-8 rounded-none border border-zinc-200 hover:border-zinc-400 bg-white hover:bg-zinc-50 flex items-center justify-center text-zinc-600 hover:text-zinc-950 transition-colors"
+                      className="w-8 h-8 rounded-full border border-white/15 hover:border-[#024CAA] bg-white/5 hover:bg-[#024CAA] flex items-center justify-center text-zinc-300 hover:text-white transition-colors"
                     >
                       <LinkedinIcon className="w-3.5 h-3.5" />
                     </Link>
                     <a
                       href={leader.email}
                       aria-label={`Email ${leader.name}`}
-                      className="w-8 h-8 rounded-none border border-zinc-200 hover:border-zinc-400 bg-white hover:bg-zinc-50 flex items-center justify-center text-zinc-600 hover:text-zinc-950 transition-colors"
+                      className="w-8 h-8 rounded-full border border-white/15 hover:border-[#024CAA] bg-white/5 hover:bg-[#024CAA] flex items-center justify-center text-zinc-300 hover:text-white transition-colors"
                     >
                       <Mail className="w-3.5 h-3.5" />
                     </a>
@@ -144,7 +144,7 @@ export default function Leadership() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${leader.name} on GitHub`}
-                        className="w-8 h-8 rounded-none border border-zinc-200 hover:border-zinc-400 bg-white hover:bg-zinc-50 flex items-center justify-center text-zinc-600 hover:text-zinc-950 transition-colors"
+                        className="w-8 h-8 rounded-full border border-white/15 hover:border-[#024CAA] bg-white/5 hover:bg-[#024CAA] flex items-center justify-center text-zinc-300 hover:text-white transition-colors"
                       >
                         <GithubIcon className="w-3.5 h-3.5" />
                       </Link>
@@ -153,10 +153,10 @@ export default function Leadership() {
 
                   <Link
                     href="#contact"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-950 hover:text-black transition-colors group/link"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-200 hover:text-[#024CAA] transition-colors group/link"
                   >
                     <span>Connect</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 text-zinc-950 group-hover/link:text-black" />
+                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 text-zinc-400 group-hover/link:text-[#024CAA]" />
                   </Link>
                 </div>
               </div>

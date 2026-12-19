@@ -1,31 +1,32 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: var(--font-geist-mono), monospace;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+  --font-display: var(--font-plus-jakarta), var(--font-inter), sans-serif;
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #050507;
+  --foreground: #f4f4f5;
+  --surface: #111111;
+  --surface-elevated: #141414;
+  --accent: #024CAA;
+  --accent-indigo: #16115e;
 }
 
 .bg-side-stripes {
-  background-color: #ffffff;
-}
-
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  background-color: #050507;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-plus-jakarta), var(--font-inter), sans-serif;
 }
 
 /* Infinite Right to Left Marquee */
@@ -134,27 +135,27 @@ body {
   height: 115px !important;
 }
 
-/* Navbar logo: Dark black by default, blue on hover */
+/* Navbar logo: Crisp white on dark obsidian, coral tint on hover */
 .navbar-brand-logo {
-  filter: brightness(0);
-  transition: filter 0.25s ease;
+  filter: brightness(0) invert(1);
+  transition: filter 0.25s ease, opacity 0.25s ease;
 }
 
 .group:hover .navbar-brand-logo,
 .navbar-brand-logo:hover {
-  filter: none;
+  opacity: 0.85;
 }
 
-/* Horizontal Cards Outlined Numbers: Clean outline without internal contour overlaps */
+/* Horizontal Cards Outlined Numbers: Clean outline on dark surface */
 .card-outline-number {
-  color: #ffffff;
-  -webkit-text-stroke: 2.5px #3A46CA;
+  color: #111111;
+  -webkit-text-stroke: 2px #024CAA;
   paint-order: stroke fill;
   transition: all 0.3s ease;
 }
 
 .group:hover .card-outline-number {
-  color: #3A46CA;
-  -webkit-text-stroke: 2.5px #ffffff;
+  color: #024CAA;
+  -webkit-text-stroke: 2px #ffffff;
 }
 

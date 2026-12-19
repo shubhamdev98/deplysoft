@@ -81,14 +81,17 @@ export default function GsapButton({
   }[size];
 
   const baseStyles =
-    "group relative inline-flex items-center justify-between rounded-full font-medium transition-colors duration-200 border cursor-pointer select-none shadow-none";
+    "group relative inline-flex items-center justify-between rounded-full font-bold tracking-[-0.01em] transition-colors duration-200 border cursor-pointer select-none shadow-none";
 
   const variantStyles = {
-    primary: "bg-zinc-950 text-white border-zinc-950 hover:bg-[#3A46CA] hover:border-[#3A46CA]",
+    primary:
+      "bg-[#024CAA] text-white border-[#024CAA] hover:bg-[#0360D6] hover:border-[#0360D6] shadow-[0_8px_24px_rgba(2,76,170,0.3)]",
     secondary:
-      "bg-zinc-100 text-zinc-950 border-zinc-200 hover:bg-[#3A46CA] hover:text-white hover:border-[#3A46CA]",
-    outline: "bg-transparent text-zinc-900 border-zinc-950 hover:bg-zinc-950 hover:text-white",
-    brand: "bg-[#3A46CA] text-white border-[#3A46CA] hover:bg-[#323cb5] hover:border-[#323cb5]",
+      "bg-[#060771] text-white border-[#060771] hover:bg-[#0b0da3] hover:border-[#0b0da3] shadow-[0_8px_24px_rgba(6,7,113,0.35)]",
+    outline:
+      "bg-transparent text-white border-white/20 hover:bg-[#024CAA] hover:text-white hover:border-[#024CAA]",
+    brand:
+      "bg-[#024CAA] text-white border-[#024CAA] hover:bg-[#0360D6] hover:border-[#0360D6] shadow-[0_8px_24px_rgba(2,76,170,0.3)]",
   }[variant];
 
   const content = (

@@ -596,7 +596,7 @@ export default function Navbar() {
       : null;
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white border-b border-zinc-200">
+    <header className="sticky top-0 z-50 w-full bg-[#0a0a0a] border-b border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20">
           {/* Left: Logo */}
@@ -630,16 +630,16 @@ export default function Navbar() {
                     onClick={() =>
                       setActiveDropdown(isOpen ? null : label)
                     }
-                    className={`inline-flex items-center gap-1 px-3 py-2 text-sm font-medium cursor-pointer ${
+                    className={`inline-flex items-center gap-1 px-3 py-2 text-sm font-medium cursor-pointer transition-colors ${
                       isOpen
-                        ? "text-[#3A46CA]"
-                        : "text-zinc-800 hover:text-[#3A46CA]"
+                        ? "text-[#024CAA]"
+                        : "text-zinc-300 hover:text-white"
                     }`}
                   >
                     <span>{label}</span>
                     <ChevronDown
-                      className={`w-3.5 h-3.5 ${
-                        isOpen ? "rotate-180 text-[#3A46CA]" : "text-zinc-500"
+                      className={`w-3.5 h-3.5 transition-transform ${
+                        isOpen ? "rotate-180 text-[#024CAA]" : "text-zinc-500"
                       }`}
                     />
                   </button>
@@ -652,7 +652,7 @@ export default function Navbar() {
               <Link
                 key={item.label}
                 href={item.href}
-                className="px-3 py-2 text-sm font-medium text-zinc-800 hover:text-[#3A46CA] transition-colors duration-150"
+                className="px-3 py-2 text-sm font-medium text-zinc-300 hover:text-white transition-colors duration-150"
               >
                 {item.label}
               </Link>
@@ -677,7 +677,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2.5 text-zinc-700 hover:text-[#3A46CA] hover:border-[#3A46CA] focus:outline-none border border-zinc-200 transition-colors duration-150"
+                className="p-2.5 rounded-full text-zinc-300 hover:text-white hover:border-[#024CAA] focus:outline-none border border-white/15 bg-white/5 transition-colors duration-150"
                 aria-label="Toggle Navigation Menu"
               >
                 {mobileMenuOpen ? (
@@ -694,14 +694,14 @@ export default function Navbar() {
       {/* Full-Width Desktop Mega Menu Dropdown */}
       {activeDropdown && currentMegaData && currentCategory && (
         <div
-          className="hidden md:block absolute top-full left-0 w-full bg-white border-t border-b border-zinc-200 shadow-lg shadow-black/5 z-50"
+          className="hidden md:block absolute top-full left-0 w-full bg-[#121212] border-t border-b border-white/10 shadow-[0_24px_64px_rgba(0,0,0,0.65)] z-50"
           onMouseEnter={handleMegaMouseEnter}
           onMouseLeave={handleMouseLeave}
         >
           <div className="w-full flex min-h-[420px]">
             {/* Column 1: Categories with ↗ tabs */}
-            <div className="w-80 shrink-0 p-8 border-r border-zinc-100 bg-zinc-100 flex flex-col">
-              <h4 className="text-xs sm:text-sm font-bold text-zinc-950 tracking-wider uppercase mb-4 shrink-0">
+            <div className="w-80 shrink-0 p-8 border-r border-white/10 bg-[#141414] flex flex-col">
+              <h4 className="text-xs sm:text-sm font-bold text-zinc-400 tracking-wider uppercase mb-4 shrink-0">
                 {currentMegaData.categoriesTitle}
               </h4>
               <div className="space-y-1.5">
@@ -712,16 +712,16 @@ export default function Navbar() {
                       key={cat.id}
                       type="button"
                       onMouseEnter={() => setActiveCategoryIndex(idx)}
-                      className={`group w-full flex items-center justify-between px-4 py-3 text-sm font-medium cursor-pointer shadow-none ${
+                      className={`group w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium cursor-pointer shadow-none transition-colors ${
                         isSelected
-                          ? "bg-[#3A46CA] text-white"
-                          : "text-zinc-700 hover:bg-[#3A46CA] hover:text-white"
+                          ? "bg-[#024CAA] text-white"
+                          : "text-zinc-300 hover:bg-white/10 hover:text-white"
                       }`}
                     >
                       <span>{cat.title}</span>
                       <ArrowUpRight
                         className={`w-4 h-4 ${
-                          isSelected ? "text-white" : "text-zinc-400 group-hover:text-white"
+                          isSelected ? "text-white" : "text-zinc-500 group-hover:text-white"
                         }`}
                       />
                     </button>
@@ -731,8 +731,8 @@ export default function Navbar() {
             </div>
 
             {/* Column 2: Right Detailed 2-Column Grid */}
-            <div className="flex-1 p-8 bg-white flex flex-col">
-              <h4 className="text-sm sm:text-base font-bold text-zinc-950 tracking-wider uppercase mb-5 shrink-0">
+            <div className="flex-1 p-8 bg-[#121212] flex flex-col">
+              <h4 className="text-sm sm:text-base font-bold text-[#F2F2F2] tracking-wider uppercase mb-5 shrink-0">
                 {currentCategory.title}
               </h4>
               <div className="grid grid-cols-2 gap-x-10 gap-y-6">
@@ -741,12 +741,12 @@ export default function Navbar() {
                     key={item.name}
                     href={item.href}
                     onClick={() => setActiveDropdown(null)}
-                    className="group block"
+                    className="group block rounded-xl border border-transparent p-2.5 -m-2.5 transition-colors hover:border-white/10 hover:bg-white/[0.03]"
                   >
-                    <div className="text-sm sm:text-[15px] font-semibold text-zinc-950 group-hover:text-[#3A46CA] transition-colors leading-snug">
+                    <div className="text-sm sm:text-[15px] font-semibold text-[#F2F2F2] group-hover:text-[#024CAA] transition-colors leading-snug">
                       {item.name}
                     </div>
-                    <p className="text-xs sm:text-[13px] text-zinc-500 mt-1 leading-relaxed line-clamp-2">
+                    <p className="text-xs sm:text-[13px] text-zinc-400 mt-1 leading-relaxed line-clamp-2">
                       {item.desc}
                     </p>
                   </Link>
@@ -759,26 +759,26 @@ export default function Navbar() {
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 w-full z-50 bg-white border-t border-b border-zinc-200 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain shadow-lg shadow-black/5">
+        <div className="md:hidden absolute top-full left-0 w-full z-50 bg-[#111111] border-t border-b border-white/10 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain shadow-[0_24px_64px_rgba(0,0,0,0.65)]">
           <div className="px-4 pt-3 pb-6 space-y-1">
             {(["Services", "AI/ML", "Hire Developers"] as const).map((label) => {
               const mega = MEGA_MENUS[label];
               const isExpanded = mobileExpandedDropdown === label;
 
               return (
-                <div key={label} className="border-b border-zinc-100 py-1">
+                <div key={label} className="border-b border-white/10 py-1">
                   <button
                     type="button"
                     onClick={() =>
                       setMobileExpandedDropdown(isExpanded ? null : label)
                     }
-                    className="w-full flex items-center justify-between px-3 py-2 text-base font-medium text-zinc-800"
+                    className="w-full flex items-center justify-between px-3 py-2 text-base font-medium text-zinc-200"
                   >
-                    <span className={isExpanded ? "text-[#3A46CA] font-semibold" : "text-zinc-800"}>
+                    <span className={isExpanded ? "text-[#024CAA] font-semibold" : "text-zinc-200"}>
                       {label}
                     </span>
                     <ChevronDown
-                      className={`w-4 h-4 text-zinc-500 transition-transform duration-200 ${
+                      className={`w-4 h-4 text-zinc-400 transition-transform duration-200 ${
                         isExpanded ? "rotate-180" : ""
                       }`}
                     />
@@ -789,13 +789,13 @@ export default function Navbar() {
                       {mega.categories.map((cat) => {
                         const isCatOpen = mobileExpandedCategory === cat.id;
                         return (
-                          <div key={cat.id} className="border-l-2 border-[#3A46CA]/20 pl-2">
+                          <div key={cat.id} className="border-l-2 border-[#024CAA]/40 pl-2">
                             <button
                               type="button"
                               onClick={() =>
                                 setMobileExpandedCategory(isCatOpen ? null : cat.id)
                               }
-                              className="w-full flex items-center justify-between py-1.5 text-sm font-semibold text-zinc-800"
+                              className="w-full flex items-center justify-between py-1.5 text-sm font-semibold text-zinc-200"
                             >
                               <span>{cat.title}</span>
                               <ChevronDown
@@ -811,7 +811,7 @@ export default function Navbar() {
                                     key={sub.name}
                                     href={sub.href}
                                     onClick={() => setMobileMenuOpen(false)}
-                                    className="block text-sm text-zinc-600 hover:text-[#3A46CA] py-1"
+                                    className="block text-sm text-zinc-400 hover:text-[#024CAA] py-1"
                                   >
                                     {sub.name}
                                   </Link>
@@ -832,13 +832,13 @@ export default function Navbar() {
                 key={item.label}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2.5 text-base font-medium text-zinc-800 hover:text-[#3A46CA] transition-colors"
+                className="block px-3 py-2.5 text-base font-medium text-zinc-200 hover:text-[#024CAA] transition-colors"
               >
                 {item.label}
               </Link>
             ))}
 
-            <div className="pt-4 mt-2 border-t border-zinc-100">
+            <div className="pt-4 mt-2 border-t border-white/10">
               <GsapButton
                 href="/#contact"
                 variant="primary"

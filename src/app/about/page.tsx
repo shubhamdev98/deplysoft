@@ -100,7 +100,7 @@ export default function AboutPage() {
   };
 
   return (
-    <main className="min-h-screen bg-white font-sans text-zinc-950">
+    <main className="min-h-screen bg-[#050507] font-sans text-[#F4F4F5]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -108,43 +108,43 @@ export default function AboutPage() {
 
       <Navbar />
 
-      <section className="relative w-full bg-white px-0 sm:px-6 lg:px-8 overflow-hidden font-sans">
+      <section className="relative w-full bg-[#050507] px-0 sm:px-6 lg:px-8 overflow-hidden font-sans">
         {/* Outer Framed Container matching site-wide aesthetic */}
-        <div className="relative max-w-7xl mx-auto bg-white border-b border-zinc-200 sm:border-l sm:border-r">
+        <div className="relative max-w-7xl mx-auto bg-[#0a0a0a] border-b border-white/10 sm:border-l sm:border-r">
           
-          {/* Section Hero Header (matching /blog style) */}
-          <div className="px-4 xs:px-5 sm:px-12 lg:px-20 pt-8 sm:pt-14 pb-6 sm:pb-12 border-b border-zinc-200 bg-white">
+          {/* Section Hero Header */}
+          <div className="px-4 xs:px-5 sm:px-12 lg:px-20 pt-8 sm:pt-14 pb-6 sm:pb-12 border-b border-white/10 bg-[#0a0a0a]">
             {/* Breadcrumb Navigation */}
-            <nav className="flex items-center gap-1.5 text-xs text-zinc-500 font-medium mb-3 sm:mb-6">
-              <Link href="/" className="hover:text-zinc-950 transition-colors">
+            <nav className="flex items-center gap-1.5 text-xs text-zinc-400 font-medium mb-3 sm:mb-6">
+              <Link href="/" className="hover:text-white transition-colors">
                 Home
               </Link>
-              <ChevronRight className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
-              <span className="text-zinc-950 font-semibold">About Us</span>
+              <ChevronRight className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
+              <span className="text-[#024CAA] font-semibold">About Us</span>
             </nav>
 
             <div className="max-w-3xl">
-              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-950 leading-tight sm:leading-[1.15] break-words">
+              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-[#F2F2F2] leading-tight sm:leading-[1.15] break-words">
                 Engineering Craftsmanship, <br className="hidden sm:inline" />
                 Architectural Rigor
               </h1>
-              <p className="mt-2.5 sm:mt-4 text-xs sm:text-base md:text-lg text-zinc-600 font-normal leading-relaxed break-words">
+              <p className="mt-2.5 sm:mt-4 text-xs sm:text-base md:text-lg text-zinc-400 font-normal leading-relaxed break-words">
                 The story, technical leadership, and engineering principles behind Deplysoft&apos;s mission-critical enterprise systems studio.
               </p>
             </div>
           </div>
 
           {/* Founding Narrative / Story Section */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-zinc-200">
-            <div className="lg:col-span-7 p-6 sm:p-10 lg:p-16 border-b lg:border-b-0 lg:border-r border-zinc-200 bg-white flex flex-col justify-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-white/10">
+            <div className="lg:col-span-7 p-6 sm:p-10 lg:p-16 border-b lg:border-b-0 lg:border-r border-white/10 bg-[#0a0a0a] flex flex-col justify-center">
               <div>
-                <div className="text-xs font-semibold uppercase tracking-wider text-[#3A46CA] mb-2">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#024CAA] mb-2">
                   Our Origin &amp; Purpose
                 </div>
-                <h2 className="text-xl sm:text-3xl font-bold text-zinc-950 leading-snug break-words">
+                <h2 className="text-xl sm:text-3xl font-bold tracking-[-0.02em] text-[#F2F2F2] leading-snug break-words">
                   Built to eliminate bloat and engineer software that lasts.
                 </h2>
-                <div className="mt-5 space-y-4 text-xs sm:text-base text-zinc-700 leading-relaxed font-normal break-words">
+                <div className="mt-5 space-y-4 text-xs sm:text-base text-zinc-400 leading-relaxed font-normal break-words">
                   <p>
                     Deplysoft was founded by engineers frustrated by the traditional software consulting model: layers of non-technical account managers, brittle codebases held together by patches, and slow release cycles that handicap growing enterprises.
                   </p>
@@ -159,16 +159,16 @@ export default function AboutPage() {
             </div>
 
             {/* The Deplysoft Standard Image Column on Right */}
-            <div className="relative lg:col-span-5 min-h-[300px] sm:min-h-[400px] lg:min-h-full bg-zinc-100 overflow-hidden">
+            <div className="relative lg:col-span-5 min-h-[300px] sm:min-h-[400px] lg:min-h-full bg-[#141414] overflow-hidden">
               <Image
                 src="/contact/connect.jpg"
                 alt="The Deplysoft Standard - Engineering Craftsmanship & Architectural Rigor"
                 fill
                 sizes="(max-width: 1024px) 100vw, 42vw"
-                className="object-cover object-center"
+                className="object-cover object-center opacity-85"
               />
               <div className="absolute top-4 left-4 z-10">
-                <span className="bg-zinc-950 text-white text-[10px] sm:text-[11px] font-bold tracking-wider uppercase px-2.5 sm:px-3 py-1 shadow-xs">
+                <span className="rounded-full bg-[#0a0a0a]/85 border border-white/15 backdrop-blur-md text-white text-[10px] sm:text-[11px] font-bold tracking-wider uppercase px-3 py-1">
                   The Deplysoft Standard
                 </span>
               </div>
@@ -176,17 +176,17 @@ export default function AboutPage() {
           </div>
 
           {/* Operational Impact Stats Strip */}
-          <div className="border-b border-zinc-200 bg-white">
-            <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-zinc-200">
+          <div className="border-b border-white/10 bg-[#111111]/95">
+            <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-white/10">
               {STATS.map((stat, i) => (
                 <div key={i} className="p-6 sm:p-8 text-center sm:text-left">
-                  <div className="text-2xl sm:text-3xl font-bold text-zinc-950 tracking-tight leading-none">
+                  <div className="text-2xl sm:text-3xl font-bold text-white tracking-tight leading-none">
                     {stat.value}
                   </div>
-                  <div className="text-xs font-semibold text-zinc-900 mt-2 break-words">
+                  <div className="text-xs font-semibold text-[#024CAA] mt-2 break-words">
                     {stat.label}
                   </div>
-                  <div className="text-[11px] text-zinc-500 mt-0.5 break-words">
+                  <div className="text-[11px] text-zinc-400 mt-0.5 break-words">
                     {stat.sublabel}
                   </div>
                 </div>
@@ -195,15 +195,15 @@ export default function AboutPage() {
           </div>
 
           {/* 4 Core Pillars Section - clean numbers, NO icons */}
-          <div className="px-4 xs:px-5 sm:px-12 lg:px-20 py-10 sm:py-16 border-b border-zinc-200 bg-white">
+          <div className="px-4 xs:px-5 sm:px-12 lg:px-20 py-10 sm:py-16 border-b border-white/10 bg-[#0a0a0a]">
             <div className="max-w-3xl mb-8 sm:mb-12">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#3A46CA] mb-1">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#024CAA] mb-1">
                 Our Foundation
               </div>
-              <h2 className="text-xl sm:text-3xl lg:text-4xl font-bold text-zinc-950 leading-tight break-words">
+              <h2 className="text-xl sm:text-3xl lg:text-4xl font-bold tracking-[-0.03em] text-[#F2F2F2] leading-tight break-words">
                 Four Pillars of Technical Excellence
               </h2>
-              <p className="mt-2 text-xs sm:text-base text-zinc-600 leading-relaxed font-normal break-words">
+              <p className="mt-2 text-xs sm:text-base text-zinc-400 leading-relaxed font-normal break-words">
                 Every line of code and infrastructure configuration is governed by four core commitments.
               </p>
             </div>
@@ -212,16 +212,16 @@ export default function AboutPage() {
               {PILLARS.map((pillar, idx) => (
                 <div
                   key={idx}
-                  className="p-6 sm:p-8 bg-zinc-50 border border-zinc-200 flex flex-col justify-between"
+                  className="p-6 sm:p-8 rounded-2xl bg-[#111111]/95 border border-white/10 hover:border-[#024CAA]/50 hover:bg-[#16115E]/35 transition-colors flex flex-col justify-between"
                 >
                   <div>
-                    <div className="text-xs font-mono font-bold text-[#3A46CA] mb-3">
+                    <div className="text-xs font-mono font-bold text-[#024CAA] mb-3">
                       PILLAR {pillar.number}
                     </div>
-                    <h3 className="text-base sm:text-lg font-bold text-zinc-950 leading-snug break-words">
+                    <h3 className="text-base sm:text-lg font-bold text-[#F2F2F2] leading-snug break-words">
                       {pillar.title}
                     </h3>
-                    <p className="mt-2.5 text-xs sm:text-sm text-zinc-600 leading-relaxed font-normal break-words">
+                    <p className="mt-2.5 text-xs sm:text-sm text-zinc-400 leading-relaxed font-normal break-words">
                       {pillar.desc}
                     </p>
                   </div>
@@ -230,16 +230,16 @@ export default function AboutPage() {
             </div>
           </div>
 
-          {/* Executive Leadership Section (Square Portraits) */}
-          <div className="px-4 xs:px-5 sm:px-12 lg:px-20 py-10 sm:py-16 border-b border-zinc-200 bg-white">
+          {/* Executive Leadership Section */}
+          <div className="px-4 xs:px-5 sm:px-12 lg:px-20 py-10 sm:py-16 border-b border-white/10 bg-[#0a0a0a]">
             <div className="max-w-3xl mb-8 sm:mb-12">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#3A46CA] mb-1">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#024CAA] mb-1">
                 Leadership
               </div>
-              <h2 className="text-xl sm:text-3xl lg:text-4xl font-bold text-zinc-950 leading-tight break-words">
+              <h2 className="text-xl sm:text-3xl lg:text-4xl font-bold tracking-[-0.03em] text-[#F2F2F2] leading-tight break-words">
                 Executive Leadership &amp; Vision
               </h2>
-              <p className="mt-2 text-xs sm:text-base text-zinc-600 leading-relaxed font-normal break-words">
+              <p className="mt-2 text-xs sm:text-base text-zinc-400 leading-relaxed font-normal break-words">
                 Meet the founders driving Deplysoft&apos;s commitment to engineering craftsmanship, architectural integrity, and relentless execution.
               </p>
             </div>
@@ -248,13 +248,12 @@ export default function AboutPage() {
               {LEADERS.map((leader) => (
                 <div
                   key={leader.id}
-                  className="group relative p-5 sm:p-8 bg-white border border-zinc-200 flex flex-col justify-between hover:border-zinc-400 transition-colors"
+                  className="group relative p-5 sm:p-8 rounded-2xl bg-[#111111]/95 border border-white/10 flex flex-col justify-between hover:border-[#024CAA]/50 hover:bg-[#16115E]/35 transition-colors"
                 >
                   <div>
-                    {/* Square Image & Bio Header */}
+                    {/* Image & Bio Header */}
                     <div className="flex items-center gap-4 sm:gap-6">
-                      {/* Leader Image (Square Frame - rounded-none) */}
-                      <div className="relative w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 aspect-square rounded-none border border-zinc-200 bg-zinc-100 overflow-hidden shrink-0 group-hover:border-zinc-400 transition-all duration-300">
+                      <div className="relative w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 aspect-square rounded-2xl border border-white/10 bg-[#141414] overflow-hidden shrink-0 group-hover:border-[#024CAA]/60 transition-all duration-300">
                         <Image
                           src={leader.image}
                           alt={`${leader.name} - ${leader.role} at Deplysoft`}
@@ -266,38 +265,38 @@ export default function AboutPage() {
 
                       {/* Info on Right */}
                       <div className="flex-1 min-w-0">
-                        <span className="text-[11px] sm:text-xs font-semibold text-zinc-950 uppercase tracking-wider block">
+                        <span className="text-[11px] sm:text-xs font-semibold text-[#024CAA] uppercase tracking-wider block">
                           {leader.role}
                         </span>
-                        <h3 className="text-base sm:text-xl lg:text-2xl font-bold text-zinc-950 mt-0.5 sm:mt-1 leading-snug break-words">
+                        <h3 className="text-base sm:text-xl lg:text-2xl font-bold tracking-[-0.02em] text-[#F2F2F2] mt-0.5 sm:mt-1 leading-snug break-words">
                           {leader.name}
                         </h3>
-                        <p className="mt-1 text-xs text-zinc-950 font-medium tracking-wide break-words">
+                        <p className="mt-1 text-xs text-zinc-400 font-medium tracking-wide break-words">
                           {leader.focus}
                         </p>
                       </div>
                     </div>
 
-                    <p className="mt-5 sm:mt-6 text-xs sm:text-base text-zinc-600 leading-relaxed font-normal break-words">
+                    <p className="mt-5 sm:mt-6 text-xs sm:text-base text-zinc-400 leading-relaxed font-normal break-words">
                       {leader.bio}
                     </p>
                   </div>
 
                   {/* Clean text action row */}
-                  <div className="mt-6 pt-4 border-t border-zinc-100 flex items-center justify-between text-xs">
-                    <div className="flex items-center gap-3 text-zinc-600">
+                  <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+                    <div className="flex items-center gap-3 text-zinc-400">
                       <Link
                         href={leader.linkedin}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="hover:text-zinc-950 font-medium transition-colors"
+                        className="hover:text-white font-medium transition-colors"
                       >
                         LinkedIn
                       </Link>
                       <span>•</span>
                       <a
                         href={leader.email}
-                        className="hover:text-zinc-950 font-medium transition-colors"
+                        className="hover:text-white font-medium transition-colors"
                       >
                         Email
                       </a>
@@ -308,7 +307,7 @@ export default function AboutPage() {
                             href={leader.github}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="hover:text-zinc-950 font-medium transition-colors"
+                            className="hover:text-white font-medium transition-colors"
                           >
                             GitHub
                           </Link>
@@ -318,7 +317,7 @@ export default function AboutPage() {
 
                     <Link
                       href="#contact"
-                      className="font-semibold text-zinc-950 hover:text-[#3A46CA] transition-colors"
+                      className="font-semibold text-zinc-200 hover:text-[#024CAA] transition-colors"
                     >
                       Connect &rarr;
                     </Link>
@@ -328,11 +327,11 @@ export default function AboutPage() {
             </div>
           </div>
 
-          {/* Bottom Consultation Banner (matching /blog style) */}
-          <div className="bg-zinc-950 text-white px-4 py-8 sm:p-10 lg:p-14">
+          {/* Bottom Consultation Banner */}
+          <div className="bg-[#141414] text-white px-4 py-8 sm:p-10 lg:p-14">
             <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div className="max-w-xl">
-                <h3 className="text-lg xs:text-xl sm:text-2xl font-bold tracking-tight text-white leading-snug break-words">
+                <h3 className="text-lg xs:text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#F2F2F2] leading-snug break-words">
                   Collaborate with Deplysoft Engineering
                 </h3>
                 <p className="mt-2 text-xs sm:text-sm text-zinc-400 font-normal leading-relaxed break-words">

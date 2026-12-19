@@ -59,16 +59,16 @@ export function ShareButtons({ title }: ArticleActionsProps) {
         type="button"
         onClick={handleCopy}
         title="Copy article link"
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-zinc-700 bg-white border border-zinc-200 hover:border-zinc-400 hover:text-zinc-950 transition-colors cursor-pointer"
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-zinc-300 bg-white/5 border border-white/15 hover:border-[#024CAA] hover:text-white transition-colors cursor-pointer"
       >
         {copied ? (
           <>
-            <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-            <span className="text-emerald-700 font-semibold">Copied!</span>
+            <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+            <span className="text-emerald-400 font-semibold">Copied!</span>
           </>
         ) : (
           <>
-            <Copy className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
+            <Copy className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
             <span>Copy Link</span>
           </>
         )}
@@ -78,7 +78,7 @@ export function ShareButtons({ title }: ArticleActionsProps) {
         type="button"
         onClick={handleTwitterShare}
         title="Share on X / Twitter"
-        className="p-2 text-zinc-600 hover:text-zinc-950 bg-white border border-zinc-200 hover:border-zinc-400 transition-colors cursor-pointer shrink-0"
+        className="p-2 rounded-full text-zinc-300 hover:text-white bg-white/5 border border-white/15 hover:border-[#024CAA] transition-colors cursor-pointer shrink-0"
         aria-label="Share on X"
       >
         <TwitterXIcon className="w-3.5 h-3.5" />
@@ -88,7 +88,7 @@ export function ShareButtons({ title }: ArticleActionsProps) {
         type="button"
         onClick={handleLinkedinShare}
         title="Share on LinkedIn"
-        className="p-2 text-zinc-600 hover:text-zinc-950 bg-white border border-zinc-200 hover:border-zinc-400 transition-colors cursor-pointer shrink-0"
+        className="p-2 rounded-full text-zinc-300 hover:text-white bg-white/5 border border-white/15 hover:border-[#024CAA] transition-colors cursor-pointer shrink-0"
         aria-label="Share on LinkedIn"
       >
         <LinkedinIcon className="w-3.5 h-3.5" />

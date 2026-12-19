@@ -2,15 +2,9 @@
 
 import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
-import { Outfit } from "next/font/google";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-});
 
 
 interface CardItem {
@@ -186,20 +180,20 @@ export default function HorizontalCards() {
     <section
       id="services"
       ref={sectionRef}
-      className="relative w-full bg-white text-zinc-900 overflow-hidden font-sans px-0 sm:px-6 lg:px-8"
+      className="relative w-full bg-[#050507] text-[#F4F4F5] overflow-hidden font-sans px-0 sm:px-6 lg:px-8"
     >
       {/* Framed Outer Container: Edge-to-edge on mobile, bordered frame on tablet/desktop */}
-      <div className="relative max-w-7xl mx-auto bg-white border-b border-zinc-200 sm:border-l sm:border-r">
+      <div className="relative max-w-7xl mx-auto bg-[#0a0a0a] border-b border-white/10 sm:border-l sm:border-r">
         
         {/* Header with Centered Top and Bottom Spacing */}
-        <div className="relative z-10 px-4 xs:px-5 sm:px-12 lg:px-20 py-8 sm:py-16 md:py-20 border-b border-zinc-200">
+        <div className="relative z-10 px-4 xs:px-5 sm:px-12 lg:px-20 py-8 sm:py-16 md:py-20 border-b border-white/10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 md:gap-8">
             <div className="flex flex-col max-w-3xl">
-              <h2 className="text-xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-950 leading-tight sm:leading-[1.15] break-words">
+              <h2 className="text-xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-[#F2F2F2] leading-tight sm:leading-[1.15] break-words">
                 Engineered for Scale, <br className="hidden sm:inline" />
-                Speed & Precision
+                Speed &amp; Precision
               </h2>
-              <p className="mt-2.5 sm:mt-4 text-xs sm:text-base md:text-lg text-zinc-600 leading-relaxed font-normal break-words max-w-2xl">
+              <p className="mt-2.5 sm:mt-4 text-xs sm:text-base md:text-lg text-zinc-400 leading-relaxed font-normal break-words max-w-2xl">
                 Explore our specialized engineering disciplines, high-performance architectures, and mission-critical software capabilities.
               </p>
             </div>
@@ -212,10 +206,10 @@ export default function HorizontalCards() {
                   onClick={() => handleScrollByButton("left")}
                   disabled={!canScrollLeft}
                   aria-label="Previous card"
-                  className={`w-9 h-9 sm:w-10 sm:h-10 border border-zinc-200 flex items-center justify-center transition-colors ${
+                  className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/15 flex items-center justify-center transition-colors ${
                     canScrollLeft
-                      ? "bg-white hover:bg-[#3A46CA] text-zinc-700 hover:text-white cursor-pointer"
-                      : "bg-zinc-50 text-zinc-300 cursor-not-allowed"
+                      ? "bg-[#141414] hover:bg-[#024CAA] hover:border-[#024CAA] text-zinc-200 hover:text-white cursor-pointer"
+                      : "bg-white/5 text-zinc-600 cursor-not-allowed"
                   }`}
                 >
                   <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -225,10 +219,10 @@ export default function HorizontalCards() {
                   onClick={() => handleScrollByButton("right")}
                   disabled={!canScrollRight}
                   aria-label="Next card"
-                  className={`w-9 h-9 sm:w-10 sm:h-10 border border-zinc-200 flex items-center justify-center transition-colors ${
+                  className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/15 flex items-center justify-center transition-colors ${
                     canScrollRight
-                      ? "bg-white hover:bg-[#3A46CA] text-zinc-700 hover:text-white cursor-pointer"
-                      : "bg-zinc-50 text-zinc-300 cursor-not-allowed"
+                      ? "bg-[#141414] hover:bg-[#024CAA] hover:border-[#024CAA] text-zinc-200 hover:text-white cursor-pointer"
+                      : "bg-white/5 text-zinc-600 cursor-not-allowed"
                   }`}
                 >
                   <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -239,7 +233,7 @@ export default function HorizontalCards() {
         </div>
 
         {/* Horizontal Cards Slider Track */}
-        <div className="relative w-full bg-white overflow-hidden">
+        <div className="relative w-full bg-[#0a0a0a] overflow-hidden">
 
           <div
             ref={trackRef}
@@ -250,42 +244,42 @@ export default function HorizontalCards() {
               return (
                 <div
                   key={card.number}
-                  className={`group relative w-[260px] sm:w-[290px] md:w-[325px] h-[245px] sm:h-[265px] md:h-[285px] p-4 sm:p-5 md:p-6 bg-white hover:bg-[#3A46CA] ${
-                    isLast ? "" : "border-r border-zinc-200"
+                  className={`group relative w-[260px] sm:w-[290px] md:w-[325px] h-[245px] sm:h-[265px] md:h-[285px] p-4 sm:p-5 md:p-6 bg-[#111111]/95 hover:bg-[#16115E]/40 ${
+                    isLast ? "" : "border-r border-white/10"
                   } flex flex-col justify-between shrink-0 transition-all duration-300 cursor-pointer`}
                 >
-                {/* Top: Large Outlined Number with Outfit Font */}
+                {/* Top: Large Number with Plus Jakarta Sans */}
                 <div>
                   <div className="flex items-start justify-between">
                     <span
-                      className={`${outfit.className} text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight select-none text-zinc-950 group-hover:text-white inline-block transition-all duration-300 group-hover:scale-105`}
+                      className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight select-none text-white group-hover:text-[#024CAA] inline-block transition-all duration-300 group-hover:scale-105"
                     >
                       {card.number}
                     </span>
                   </div>
 
                   {/* Card Title */}
-                  <h3 className="mt-2.5 sm:mt-3 text-sm sm:text-base md:text-lg font-semibold text-zinc-950 group-hover:text-white transition-colors duration-300 leading-snug tracking-tight">
+                  <h3 className="mt-2.5 sm:mt-3 text-sm sm:text-base md:text-lg font-semibold text-[#F2F2F2] group-hover:text-white transition-colors duration-300 leading-snug tracking-tight">
                     {card.title}
                   </h3>
 
                   {/* Card Description */}
-                  <p className="mt-1 sm:mt-1.5 text-xs sm:text-[13px] text-zinc-600 group-hover:text-white/90 leading-relaxed font-normal line-clamp-2 sm:line-clamp-3 transition-colors duration-300">
+                  <p className="mt-1 sm:mt-1.5 text-xs sm:text-[13px] text-zinc-400 group-hover:text-zinc-300 leading-relaxed font-normal line-clamp-2 sm:line-clamp-3 transition-colors duration-300">
                     {card.description}
                   </p>
                 </div>
 
                 {/* Bottom: "Know More" Action Link with Divider Border */}
-                <div className="pt-2.5 sm:pt-3 border-t border-zinc-100 group-hover:border-white/20 flex items-center justify-between transition-colors duration-300">
+                <div className="pt-2.5 sm:pt-3 border-t border-white/10 flex items-center justify-between transition-colors duration-300">
                   <Link
                     href={card.href}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider transition-all duration-300 cursor-pointer group/link text-zinc-950 group-hover:text-white"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider transition-all duration-300 cursor-pointer group/link text-zinc-200 group-hover:text-[#024CAA]"
                   >
                     <span>Know More</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 transition-all duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 text-zinc-400 group-hover:text-white" />
+                    <ArrowUpRight className="w-3.5 h-3.5 transition-all duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 text-zinc-400 group-hover:text-[#024CAA]" />
                   </Link>
 
-                  <span className="text-[11px] font-mono text-zinc-400 group-hover:text-white/70 transition-colors duration-300">
+                  <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-mono text-zinc-300 transition-colors duration-300">
                     {card.number} / 08
                   </span>
                 </div>

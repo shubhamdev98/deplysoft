@@ -48,25 +48,25 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
 
   return (
     <div className="w-full">
-      {/* Search Bar Bar */}
-      <div className="border-b border-zinc-200 bg-zinc-50/70 px-4 py-3.5 sm:px-6 sm:py-5 lg:px-8">
-        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row gap-4 items-stretch sm:items-center justify-between">
+      {/* Search Bar */}
+      <div className="border-b border-white/10 bg-[#0a0a0a] px-4 xs:px-5 sm:px-12 lg:px-20 py-4 sm:py-5">
+        <div className="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center justify-between">
 
           {/* Search Input */}
           <div className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search architecture, AI, cloud, tags..."
-              className="w-full pl-10 pr-9 py-2.5 bg-white border border-zinc-200 text-sm text-zinc-950 placeholder:text-zinc-400 focus:outline-none focus:border-[#3A46CA] focus:ring-1 focus:ring-[#3A46CA] transition-colors"
+              className="w-full rounded-xl pl-10 pr-9 py-2.5 bg-[#1c1c1c] border border-white/10 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#024CAA] transition-colors"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white"
                 aria-label="Clear search"
               >
                 <X className="w-4 h-4" />
@@ -78,10 +78,10 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
 
       {/* Featured Article Spotlight (Hero card) */}
       {featuredPost && (
-        <div className="border-b border-zinc-200 bg-white">
+        <div className="border-b border-white/10 bg-[#0a0a0a]">
           <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[420px]">
             {/* Visual Cover on Left */}
-            <div className="relative lg:col-span-7 aspect-[16/10] lg:aspect-auto min-h-[220px] xs:min-h-[260px] sm:min-h-[360px] bg-zinc-100 border-b lg:border-b-0 lg:border-r border-zinc-200 overflow-hidden">
+            <div className="relative lg:col-span-7 aspect-[16/10] lg:aspect-auto min-h-[220px] xs:min-h-[260px] sm:min-h-[360px] bg-[#141414] border-b lg:border-b-0 lg:border-r border-white/10 overflow-hidden">
               {featuredPost.coverImage && (
                 <Image
                   src={featuredPost.coverImage}
@@ -92,39 +92,34 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                   className="object-cover object-center"
                 />
               )}
-              <div className="absolute top-4 left-4 z-10">
-                <span className="bg-zinc-950 text-white text-[10px] xs:text-[11px] font-bold tracking-wider uppercase px-2.5 xs:px-3 py-1 shadow-sm">
-                  Featured Deep-Dive
-                </span>
-              </div>
             </div>
 
             {/* Featured Post Meta & Description on Right */}
-            <div className="lg:col-span-5 p-4 xs:p-6 sm:p-10 lg:p-12 flex flex-col justify-between bg-white">
+            <div className="lg:col-span-5 p-4 xs:p-6 sm:p-10 lg:p-12 flex flex-col justify-between bg-[#111111]/95">
               <div>
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-zinc-500 font-medium">
-                  <span className="text-[#3A46CA] font-semibold uppercase tracking-wider">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-zinc-400 font-medium">
+                  <span className="text-[#024CAA] font-semibold uppercase tracking-wider">
                     {featuredPost.category}
                   </span>
-                  <span className="text-zinc-300">•</span>
+                  <span className="text-zinc-600">•</span>
                   <span className="inline-flex items-center gap-1">
-                    <Calendar className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+                    <Calendar className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
                     {featuredPost.publishedAt}
                   </span>
-                  <span className="text-zinc-300">•</span>
+                  <span className="text-zinc-600">•</span>
                   <span className="inline-flex items-center gap-1">
-                    <Clock className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+                    <Clock className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
                     {featuredPost.readTime}
                   </span>
                 </div>
 
                 <Link href={`/blog/${featuredPost.slug}`} className="block mt-2.5 sm:mt-3">
-                  <h2 className="text-base sm:text-2xl lg:text-3xl font-bold tracking-tight text-zinc-950 leading-snug sm:leading-tight break-words hover:text-[#3A46CA] transition-colors">
+                  <h2 className="text-base sm:text-2xl lg:text-3xl font-bold tracking-[-0.02em] text-[#F2F2F2] leading-snug sm:leading-tight break-words hover:text-[#024CAA] transition-colors">
                     {featuredPost.title}
                   </h2>
                 </Link>
 
-                <p className="mt-2.5 sm:mt-3 text-xs sm:text-base text-zinc-600 font-normal leading-relaxed break-words">
+                <p className="mt-2.5 sm:mt-3 text-xs sm:text-base text-zinc-400 font-normal leading-relaxed break-words">
                   {featuredPost.excerpt}
                 </p>
 
@@ -133,7 +128,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                   {featuredPost.tags.slice(0, 3).map((tag) => (
                     <span
                       key={tag}
-                      className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-medium text-zinc-600 bg-zinc-100 px-2 py-0.5 border border-zinc-200"
+                      className="inline-flex items-center gap-1 rounded-full text-[10px] sm:text-[11px] font-medium text-zinc-300 bg-white/10 px-2.5 py-0.5"
                     >
                       <Tag className="w-2.5 h-2.5 text-zinc-400 shrink-0" />
                       {tag}
@@ -143,9 +138,9 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
               </div>
 
               {/* Author & CTA Button */}
-              <div className="mt-6 sm:mt-8 pt-4 sm:pt-5 border-t border-zinc-100 flex flex-wrap items-center justify-between gap-3">
+              <div className="mt-6 sm:mt-8 pt-4 sm:pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                  <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-zinc-200 overflow-hidden shrink-0">
+                  <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/15 overflow-hidden shrink-0">
                     <Image
                       src={featuredPost.author.avatar}
                       alt={featuredPost.author.name}
@@ -154,10 +149,10 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                     />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-xs font-bold text-zinc-950 truncate max-w-[140px] xs:max-w-[180px] sm:max-w-none">
+                    <div className="text-xs font-bold text-[#F2F2F2] truncate max-w-[140px] xs:max-w-[180px] sm:max-w-none">
                       {featuredPost.author.name}
                     </div>
-                    <div className="text-[10px] sm:text-[11px] text-zinc-500 font-normal truncate max-w-[140px] xs:max-w-[180px] sm:max-w-none">
+                    <div className="text-[10px] sm:text-[11px] text-zinc-400 font-normal truncate max-w-[140px] xs:max-w-[180px] sm:max-w-none">
                       {featuredPost.author.role}
                     </div>
                   </div>
@@ -165,7 +160,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
 
                 <Link
                   href={`/blog/${featuredPost.slug}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-zinc-950 hover:text-[#3A46CA] transition-colors shrink-0"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white hover:text-[#024CAA] transition-colors shrink-0"
                 >
                   <span>Read Article</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -177,17 +172,17 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
       )}
 
       {/* Grid of Articles */}
-      <div className="px-4 py-6 sm:p-8 lg:p-12 bg-white">
+      <div className="px-4 py-6 sm:p-8 lg:p-12 bg-[#0a0a0a]">
         {displayPosts.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8">
             {displayPosts.map((post) => (
               <article
                 key={post.slug}
-                className="relative bg-white border border-zinc-200 flex flex-col justify-between"
+                className="group relative rounded-2xl bg-[#111111]/95 border border-white/10 hover:border-[#024CAA]/60 hover:bg-[#16115E]/35 overflow-hidden flex flex-col justify-between transition-colors duration-300"
               >
                 <div>
                   {/* Article Thumbnail */}
-                  <Link href={`/blog/${post.slug}`} className="block relative w-full aspect-[16/10] bg-zinc-100 overflow-hidden border-b border-zinc-200">
+                  <Link href={`/blog/${post.slug}`} className="block relative w-full aspect-[16/10] bg-[#141414] overflow-hidden border-b border-white/10">
                     {post.coverImage ? (
                       <Image
                         src={post.coverImage}
@@ -197,47 +192,42 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                         className="object-cover object-center"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center bg-zinc-100 text-zinc-400 text-xs">
+                      <div className="w-full h-full flex items-center justify-center bg-[#141414] text-zinc-500 text-xs">
                         Deplysoft Insights
                       </div>
                     )}
-                    <div className="absolute top-3 left-3">
-                      <span className="text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 bg-white/95 text-zinc-900 border border-zinc-200 backdrop-blur-sm">
-                        {post.category}
-                      </span>
-                    </div>
                   </Link>
 
                   {/* Article Content */}
                   <div className="p-4 sm:p-6">
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-zinc-500 font-medium mb-2">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-zinc-400 font-medium mb-2">
                       <span className="inline-flex items-center gap-1">
-                        <Calendar className="w-3 h-3 text-zinc-400 shrink-0" />
+                        <Calendar className="w-3 h-3 text-zinc-500 shrink-0" />
                         {post.publishedAt}
                       </span>
-                      <span className="text-zinc-300">•</span>
+                      <span className="text-zinc-600">•</span>
                       <span className="inline-flex items-center gap-1">
-                        <Clock className="w-3 h-3 text-zinc-400 shrink-0" />
+                        <Clock className="w-3 h-3 text-zinc-500 shrink-0" />
                         {post.readTime}
                       </span>
                     </div>
 
                     <Link href={`/blog/${post.slug}`} className="block">
-                      <h3 className="text-xs sm:text-base md:text-lg font-bold text-zinc-950 leading-snug sm:leading-tight break-words line-clamp-2 hover:text-[#3A46CA] transition-colors">
+                      <h3 className="text-base sm:text-lg font-bold tracking-[-0.02em] text-[#F2F2F2] leading-snug sm:leading-tight break-words line-clamp-2 group-hover:text-[#024CAA] transition-colors">
                         {post.title}
                       </h3>
                     </Link>
 
-                    <p className="mt-2 text-xs sm:text-sm text-zinc-600 font-normal leading-relaxed break-words line-clamp-3">
+                    <p className="mt-2 text-sm text-zinc-400 font-normal leading-relaxed break-words line-clamp-3">
                       {post.excerpt}
                     </p>
 
                     {/* Tags */}
-                    <div className="mt-3 flex flex-wrap gap-1">
+                    <div className="mt-3 flex flex-wrap gap-1.5">
                       {post.tags.slice(0, 2).map((tag) => (
                         <span
                           key={tag}
-                          className="text-[10px] font-medium text-zinc-600 bg-zinc-50 px-2 py-0.5 border border-zinc-200"
+                          className="rounded-full text-[10px] font-medium text-zinc-300 bg-white/10 px-2.5 py-0.5"
                         >
                           {tag}
                         </span>
@@ -247,9 +237,9 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                 </div>
 
                 {/* Author & Footer Link */}
-                <div className="p-4 sm:p-6 pt-0 border-t border-zinc-100 mt-4 flex items-center justify-between gap-2">
+                <div className="p-4 sm:p-6 pt-4 border-t border-white/10 mt-2 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
-                    <div className="relative w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-zinc-200 overflow-hidden shrink-0">
+                    <div className="relative w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-white/15 overflow-hidden shrink-0">
                       <Image
                         src={post.author.avatar}
                         alt={post.author.name}
@@ -257,14 +247,14 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                         className="object-cover object-top"
                       />
                     </div>
-                    <div className="text-xs font-semibold text-zinc-900 truncate max-w-[110px] xs:max-w-[140px] sm:max-w-none">
+                    <div className="text-xs font-semibold text-zinc-200 truncate max-w-[110px] xs:max-w-[140px] sm:max-w-none">
                       {post.author.name}
                     </div>
                   </div>
 
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-950 hover:text-[#3A46CA] transition-colors shrink-0"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-200 hover:text-[#024CAA] transition-colors shrink-0"
                   >
                     <span>Read</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -275,18 +265,18 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
           </div>
         ) : (
           <div className="py-16 sm:py-24 text-center max-w-md mx-auto px-4">
-            <div className="w-12 h-12 rounded-full bg-zinc-100 flex items-center justify-center mx-auto text-zinc-400 mb-3">
+            <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mx-auto text-zinc-400 mb-3">
               <Search className="w-6 h-6" />
             </div>
-            <h3 className="text-lg font-bold text-zinc-950">No articles found</h3>
-            <p className="mt-1 text-sm text-zinc-500">
+            <h3 className="text-lg font-bold text-[#F2F2F2]">No articles found</h3>
+            <p className="mt-1 text-sm text-zinc-400">
               No engineering posts matched your query &ldquo;{searchQuery}&rdquo;. Try another keyword.
             </p>
             <div className="mt-6 flex justify-center">
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
-                className="px-4 py-2 text-xs font-semibold uppercase tracking-wider bg-zinc-950 text-white hover:bg-[#3A46CA] transition-colors cursor-pointer"
+                className="rounded-full px-5 py-2 text-xs font-bold uppercase tracking-wider bg-[#024CAA] text-white hover:bg-[#0360D6] transition-colors cursor-pointer"
               >
                 Clear Search
               </button>
@@ -296,10 +286,10 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
       </div>
 
       {/* Engineering Newsletter Card */}
-      <div className="border-t border-zinc-200 bg-zinc-950 text-white px-4 py-8 sm:p-10 lg:p-14">
+      <div className="border-t border-white/10 bg-[#141414] text-white px-4 py-8 sm:p-10 lg:p-14">
         <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="max-w-xl">
-            <h3 className="text-sm sm:text-xl lg:text-2xl font-bold tracking-tight text-white leading-snug break-words">
+            <h3 className="text-sm sm:text-xl lg:text-2xl font-bold tracking-[-0.02em] text-[#F2F2F2] leading-snug break-words">
               Subscribe to Deplysoft Systems Digest
             </h3>
             <p className="mt-2 text-xs sm:text-sm text-zinc-400 font-normal leading-relaxed break-words">

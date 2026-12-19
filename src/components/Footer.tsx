@@ -60,13 +60,13 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative w-full bg-[#0d0d0f] text-white font-sans overflow-hidden border-t border-zinc-800">
+    <footer className="relative w-full bg-[#050507] text-white font-sans overflow-hidden border-t border-white/10">
       
       {/* Top Newsletter & Brand Statement Bar */}
-      <div className="w-full border-b border-zinc-800 bg-[#0d0d0f] px-5 py-8 sm:px-10 sm:py-12 lg:px-14">
+      <div className="w-full border-b border-white/10 bg-[#050507] px-5 py-8 sm:px-10 sm:py-12 lg:px-14">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 max-w-7xl mx-auto">
           <div className="max-w-xl">
-            <h3 className="text-base sm:text-2xl font-bold text-white tracking-tight">
+            <h3 className="text-base sm:text-2xl font-bold text-[#F2F2F2] tracking-[-0.02em]">
               Architecting Enterprise Digital Experiences
             </h3>
             <p className="mt-1.5 text-xs sm:text-sm text-zinc-400 font-normal leading-relaxed">
@@ -75,18 +75,18 @@ export default function Footer() {
           </div>
 
           <form onSubmit={handleSubscribe} className="relative w-full lg:max-w-md">
-            <div className="relative flex items-stretch border border-zinc-700 focus-within:border-[#3A46CA] bg-zinc-900/90 transition-colors overflow-hidden">
+            <div className="relative flex items-stretch rounded-full border border-white/10 focus-within:border-[#024CAA] bg-[#1c1c1c] p-1 transition-colors overflow-hidden">
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your enterprise email..."
                 required
-                className="w-full bg-transparent text-white placeholder:text-zinc-500 text-xs sm:text-sm px-3 sm:px-4 py-2 sm:py-3.5 focus:outline-none"
+                className="w-full bg-transparent text-white placeholder:text-zinc-500 text-xs sm:text-sm px-4 py-2 sm:py-2.5 focus:outline-none"
               />
               <button
                 type="submit"
-                className="bg-[#3A46CA] hover:bg-[#323cb5] text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-6 flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 self-stretch"
+                className="rounded-full bg-[#024CAA] hover:bg-[#0360D6] text-white text-xs sm:text-sm font-bold px-4 sm:px-6 flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 self-stretch"
               >
                 <span>Subscribe</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -102,11 +102,11 @@ export default function Footer() {
       </div>
 
       {/* Main Grid: 2 Columns on Mobile with Vertical Line, 4 Columns on Desktop */}
-      <div className="w-full border-b border-zinc-800">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-zinc-800">
+      <div className="w-full border-b border-white/10">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/10">
 
           {/* Column 1: SERVICES */}
-          <div className="bg-[#0d0d0f] p-5 sm:p-7 lg:p-9 flex flex-col justify-between">
+          <div className="bg-[#050507] p-5 sm:p-7 lg:p-9 flex flex-col justify-between">
             <div>
               <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-4 sm:mb-6">
                 Services
@@ -127,7 +127,7 @@ export default function Footer() {
           </div>
 
           {/* Column 2: HIRE TALENT */}
-          <div className="bg-[#0d0d0f] p-5 sm:p-7 lg:p-9 flex flex-col justify-between">
+          <div className="bg-[#050507] p-5 sm:p-7 lg:p-9 flex flex-col justify-between">
             <div>
               <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-4 sm:mb-6">
                 Hire Talent
@@ -148,7 +148,7 @@ export default function Footer() {
           </div>
 
           {/* Column 3: COMPANY */}
-          <div className="col-span-2 lg:col-span-1 bg-[#0d0d0f] p-5 sm:p-7 lg:p-9 flex flex-col justify-between">
+          <div className="col-span-2 lg:col-span-1 bg-[#050507] p-5 sm:p-7 lg:p-9 flex flex-col justify-between">
             <div>
               <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-3.5 sm:mb-6">
                 Company
@@ -169,7 +169,7 @@ export default function Footer() {
           </div>
 
           {/* Column 4: CONTACT & LOCATIONS */}
-          <div className="col-span-2 lg:col-span-1 bg-[#0d0d0f] p-5 sm:p-7 lg:p-9 flex flex-col justify-between">
+          <div className="col-span-2 lg:col-span-1 bg-[#050507] p-5 sm:p-7 lg:p-9 flex flex-col justify-between">
             <div>
               <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-3.5 sm:mb-6">
                 Contact
@@ -187,7 +187,7 @@ export default function Footer() {
                   </a>
                   <Link
                     href="#contact"
-                    className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-white hover:text-[#3A46CA] transition-colors"
+                    className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-white hover:text-[#024CAA] transition-colors"
                   >
                     <span>Schedule Consultation</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -195,7 +195,7 @@ export default function Footer() {
                 </div>
 
                 {/* Offices */}
-                <div className="xs:mt-0 lg:mt-6 lg:pt-4 lg:border-t lg:border-zinc-800/80 space-y-1.5">
+                <div className="xs:mt-0 lg:mt-6 lg:pt-4 lg:border-t lg:border-white/10 space-y-1.5">
                   <div className="flex items-center gap-1.5 text-xs text-zinc-400">
                     <MapPin className="w-3 h-3 text-zinc-500 shrink-0" />
                     <span>San Francisco, CA (HQ)</span>
@@ -240,7 +240,7 @@ export default function Footer() {
       </div>
 
       {/* Giant Edge-to-Edge DEPLYSOFT Brand Text */}
-      <div className="w-full bg-[#0d0d0f] px-2 sm:px-4 lg:px-6 pt-4 pb-0 overflow-hidden select-none leading-none border-b border-zinc-800">
+      <div className="w-full bg-[#050507] px-2 sm:px-4 lg:px-6 pt-4 pb-0 overflow-hidden select-none leading-none border-b border-white/10">
         <svg
           viewBox="0 0 1300 172"
           className="w-full h-auto block select-none pointer-events-none"
@@ -248,8 +248,9 @@ export default function Footer() {
         >
           <defs>
             <linearGradient id="deplysoftGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#4F5CEB" />
-              <stop offset="100%" stopColor="#3A46CA" />
+              <stop offset="0%" stopColor="#3B82F6" />
+              <stop offset="45%" stopColor="#024CAA" />
+              <stop offset="100%" stopColor="#012352" />
             </linearGradient>
           </defs>
           <text
@@ -272,10 +273,10 @@ export default function Footer() {
 
       {/* Sub-Footer Bar: Placed at the end of last below "DEPLYSOFT" */}
       <div className="w-full">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-zinc-800 text-xs text-zinc-400">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-white/10 text-xs text-zinc-400">
           
           {/* Sub-Col 1: Copyright & Legal */}
-          <div className="bg-[#0d0d0f] px-5 py-4 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="bg-[#050507] px-5 py-4 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <span>© 2026 DEPLYSOFT Technologies Inc.</span>
             <div className="flex items-center gap-3 text-xs">
               <Link href="#privacy" className="hover:text-white transition-colors">Privacy</Link>
@@ -285,7 +286,7 @@ export default function Footer() {
           </div>
 
           {/* Sub-Col 2: System Status & Certifications */}
-          <div className="bg-[#0d0d0f] px-5 py-4 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="bg-[#050507] px-5 py-4 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <span className="flex items-center gap-1.5 text-zinc-400">
               <span>All Systems Operational</span>
             </span>

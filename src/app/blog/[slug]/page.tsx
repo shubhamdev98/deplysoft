@@ -13,7 +13,6 @@ import {
   Clock,
   Tag,
   ArrowRight,
-  BookOpen,
   Share2,
 } from "lucide-react";
 import { ShareButtons, CodeBlock } from "@/components/blog/ArticleActions";
@@ -109,7 +108,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   };
 
   return (
-    <main className="min-h-screen bg-white font-sans text-zinc-950">
+    <main className="min-h-screen bg-[#050507] font-sans text-[#F4F4F5]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
@@ -117,56 +116,56 @@ export default async function BlogPostPage({ params }: PageProps) {
 
       <Navbar />
 
-      <article className="relative w-full bg-white px-0 sm:px-6 lg:px-8 overflow-hidden">
+      <article className="relative w-full bg-[#050507] px-0 sm:px-6 lg:px-8 overflow-hidden">
         {/* Outer Framed Container matching site style */}
-        <div className="relative max-w-7xl mx-auto bg-white border-b border-zinc-200 sm:border-l sm:border-r">
+        <div className="relative max-w-7xl mx-auto bg-[#0a0a0a] border-b border-white/10 sm:border-l sm:border-r">
 
           {/* Top Breadcrumb & Back Link */}
-          <div className="px-4 xs:px-5 sm:px-12 lg:px-20 py-3.5 sm:py-5 border-b border-zinc-200 bg-zinc-50/50 flex flex-wrap items-center justify-between gap-3">
-            <nav className="flex flex-wrap items-center gap-1.5 text-xs text-zinc-500 font-medium">
-              <Link href="/" className="hover:text-zinc-950 transition-colors">
+          <div className="px-4 xs:px-5 sm:px-12 lg:px-20 py-3.5 sm:py-5 border-b border-white/10 bg-[#0a0a0a] flex flex-wrap items-center justify-between gap-3">
+            <nav className="flex flex-wrap items-center gap-1.5 text-xs text-zinc-400 font-medium">
+              <Link href="/" className="hover:text-white transition-colors">
                 Home
               </Link>
-              <ChevronRight className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
-              <Link href="/blog" className="hover:text-zinc-950 transition-colors">
+              <ChevronRight className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
+              <Link href="/blog" className="hover:text-white transition-colors">
                 Blog
               </Link>
-              <ChevronRight className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
-              <span className="text-[#3A46CA] font-semibold break-words">{post.category}</span>
+              <ChevronRight className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
+              <span className="text-[#024CAA] font-semibold break-words">{post.category}</span>
             </nav>
           </div>
 
           {/* Article Header */}
-          <div className="px-4 xs:px-5 sm:px-12 lg:px-20 py-8 sm:py-14 border-b border-zinc-200 bg-white">
+          <div className="px-4 xs:px-5 sm:px-12 lg:px-20 py-8 sm:py-14 border-b border-white/10 bg-[#0a0a0a]">
             <div className="max-w-4xl mx-auto">
               
               {/* Category & Meta */}
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-500 font-medium mb-3 sm:mb-4">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-400 font-medium mb-3 sm:mb-4">
                 <span className="inline-flex items-center gap-1">
-                  <Calendar className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+                  <Calendar className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
                   {post.publishedAt}
                 </span>
-                <span className="text-zinc-300">•</span>
+                <span className="text-zinc-600">•</span>
                 <span className="inline-flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+                  <Clock className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
                   {post.readTime}
                 </span>
               </div>
 
               {/* Title */}
-              <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-zinc-950 leading-snug sm:leading-tight md:leading-[1.18] break-words">
+              <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-[-0.03em] text-[#F2F2F2] leading-snug sm:leading-tight md:leading-[1.18] break-words">
                 {post.title}
               </h1>
 
               {/* Overview / Subhead */}
-              <p className="mt-4 sm:mt-5 text-xs sm:text-base md:text-lg text-zinc-600 font-normal leading-relaxed border-l-2 border-[#3A46CA] pl-3.5 sm:pl-6 my-5 sm:my-6 bg-zinc-50 py-2.5 sm:py-3 break-words">
+              <p className="mt-4 sm:mt-5 text-xs sm:text-base md:text-lg text-zinc-300 font-normal leading-relaxed border-l-2 border-[#024CAA] pl-3.5 sm:pl-6 my-5 sm:my-6 bg-[#141414] py-2.5 sm:py-3 rounded-r-xl break-words">
                 {post.overview}
               </p>
 
               {/* Author & Share Bar */}
-              <div className="pt-5 sm:pt-6 border-t border-zinc-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="pt-5 sm:pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-zinc-200 overflow-hidden shrink-0">
+                  <div className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-white/15 overflow-hidden shrink-0">
                     <Image
                       src={post.author.avatar}
                       alt={post.author.name}
@@ -175,10 +174,10 @@ export default async function BlogPostPage({ params }: PageProps) {
                     />
                   </div>
                   <div>
-                    <div className="text-xs sm:text-sm font-bold text-zinc-950">
+                    <div className="text-xs sm:text-sm font-bold text-[#F2F2F2]">
                       {post.author.name}
                     </div>
-                    <div className="text-[11px] sm:text-xs text-zinc-500 font-normal">
+                    <div className="text-[11px] sm:text-xs text-zinc-400 font-normal">
                       {post.author.role} • Deplysoft Engineering
                     </div>
                   </div>
@@ -197,7 +196,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
           {/* Article Cover Hero Image */}
           {post.coverImage && (
-            <div className="relative w-full aspect-[16/9] sm:aspect-[24/10] bg-zinc-100 border-b border-zinc-200 overflow-hidden">
+            <div className="relative w-full aspect-[16/9] sm:aspect-[24/10] bg-[#141414] border-b border-white/10 overflow-hidden">
               <Image
                 src={post.coverImage}
                 alt={post.title}
@@ -209,20 +208,17 @@ export default async function BlogPostPage({ params }: PageProps) {
             </div>
           )}
 
-          {/* Article Body + Sidebar Layout */}
+          {/* Centered Article Body */}
           <div className="px-4 xs:px-5 sm:px-12 lg:px-20 py-8 sm:py-16">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 max-w-5xl mx-auto">
-              
-              {/* Main Article Content Column */}
-              <div className="lg:col-span-8 min-w-0">
-                <div className="space-y-8 sm:space-y-12">
+            <div className="max-w-4xl mx-auto min-w-0">
+              <div className="space-y-8 sm:space-y-12">
                   {post.sections.map((section, idx) => (
                     <section key={idx} className="scroll-mt-24">
-                      <h2 className="text-sm sm:text-xl lg:text-2xl font-bold tracking-tight text-zinc-950 pb-2.5 sm:pb-3 border-b border-zinc-100 leading-snug break-words">
+                      <h2 className="text-lg sm:text-xl lg:text-2xl font-bold tracking-[-0.02em] text-[#F2F2F2] pb-2.5 sm:pb-3 border-b border-white/10 leading-snug break-words">
                         {section.heading}
                       </h2>
 
-                      <div className="mt-3 sm:mt-4 space-y-3.5 sm:space-y-4 text-xs xs:text-sm sm:text-base text-zinc-700 leading-relaxed font-normal break-words">
+                      <div className="mt-3 sm:mt-4 space-y-3.5 sm:space-y-4 text-sm sm:text-base text-zinc-300 leading-relaxed font-normal break-words">
                         {section.body.map((paragraph, pIdx) => (
                           <p key={pIdx}>{paragraph}</p>
                         ))}
@@ -239,8 +235,8 @@ export default async function BlogPostPage({ params }: PageProps) {
 
                       {/* Key Takeaway Highlight Box */}
                       {section.keyTakeaway && (
-                        <div className="mt-4 sm:mt-5 p-3.5 sm:p-5 bg-zinc-50 border-l-4 border-[#3A46CA] text-xs sm:text-sm text-zinc-800 break-words leading-relaxed">
-                          <strong className="block text-[#3A46CA] uppercase tracking-wider font-bold mb-1 text-[11px]">
+                        <div className="mt-4 sm:mt-5 p-3.5 sm:p-5 rounded-r-xl bg-[#141414] border-l-4 border-[#024CAA] text-xs sm:text-sm text-zinc-200 break-words leading-relaxed">
+                          <strong className="block text-[#024CAA] uppercase tracking-wider font-bold mb-1 text-[11px]">
                             Architectural Takeaway
                           </strong>
                           {section.keyTakeaway}
@@ -251,15 +247,15 @@ export default async function BlogPostPage({ params }: PageProps) {
                 </div>
 
                 {/* Article Tags */}
-                <div className="mt-10 sm:mt-12 pt-6 border-t border-zinc-200">
+                <div className="mt-10 sm:mt-12 pt-6 border-t border-white/10">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mr-1">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400 mr-1">
                       Topics:
                     </span>
                     {post.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-medium text-zinc-700 bg-zinc-100 px-2.5 sm:px-3 py-1 border border-zinc-200"
+                        className="inline-flex items-center gap-1 rounded-full text-[11px] sm:text-xs font-medium text-zinc-200 bg-white/10 px-3 py-1"
                       >
                         <Tag className="w-3 h-3 text-zinc-400 shrink-0" />
                         {tag}
@@ -269,8 +265,8 @@ export default async function BlogPostPage({ params }: PageProps) {
                 </div>
 
                 {/* Author Bio Box */}
-                <div className="mt-8 sm:mt-10 p-4 sm:p-8 bg-zinc-50 border border-zinc-200 flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-5">
-                  <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full border border-zinc-200 overflow-hidden shrink-0">
+                <div className="mt-8 sm:mt-10 p-4 sm:p-8 rounded-2xl bg-[#141414] border border-white/10 flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-5">
+                  <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full border border-white/15 overflow-hidden shrink-0">
                     <Image
                       src={post.author.avatar}
                       alt={post.author.name}
@@ -279,13 +275,13 @@ export default async function BlogPostPage({ params }: PageProps) {
                     />
                   </div>
                   <div>
-                    <h3 className="text-sm sm:text-base font-bold text-zinc-950 text-center sm:text-left">
+                    <h3 className="text-sm sm:text-base font-bold text-[#F2F2F2] text-center sm:text-left">
                       Written by {post.author.name}
                     </h3>
-                    <p className="text-xs text-[#3A46CA] font-semibold text-center sm:text-left mt-0.5">
+                    <p className="text-xs text-[#024CAA] font-semibold text-center sm:text-left mt-0.5">
                       {post.author.role}
                     </p>
-                    <p className="mt-2 text-xs sm:text-sm text-zinc-600 leading-relaxed text-center sm:text-left break-words">
+                    <p className="mt-2 text-xs sm:text-sm text-zinc-400 leading-relaxed text-center sm:text-left break-words">
                       Guiding engineering standards, scalable infrastructure, and battle-tested digital product architectures at Deplysoft Technologies.
                     </p>
                   </div>
@@ -296,13 +292,13 @@ export default async function BlogPostPage({ params }: PageProps) {
                   {prevPost ? (
                     <Link
                       href={`/blog/${prevPost.slug}`}
-                      className="group p-4 sm:p-5 border border-zinc-200 hover:border-zinc-400 bg-white transition-all duration-200 flex flex-col justify-between"
+                      className="group p-4 sm:p-5 rounded-2xl border border-white/10 hover:border-[#024CAA]/60 bg-[#111111]/95 hover:bg-[#16115E]/35 transition-all duration-200 flex flex-col justify-between"
                     >
-                      <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 group-hover:text-[#3A46CA] transition-colors flex items-center gap-1">
+                      <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 group-hover:text-[#024CAA] transition-colors flex items-center gap-1">
                         <ArrowLeft className="w-3 h-3 shrink-0" />
                         Previous Article
                       </div>
-                      <div className="text-xs sm:text-sm font-bold text-zinc-950 group-hover:text-[#3A46CA] transition-colors mt-2 line-clamp-2 break-words leading-snug">
+                      <div className="text-xs sm:text-sm font-bold text-[#F2F2F2] group-hover:text-white transition-colors mt-2 line-clamp-2 break-words leading-snug">
                         {prevPost.title}
                       </div>
                     </Link>
@@ -313,95 +309,37 @@ export default async function BlogPostPage({ params }: PageProps) {
                   {nextPost && (
                     <Link
                       href={`/blog/${nextPost.slug}`}
-                      className="group p-4 sm:p-5 border border-zinc-200 hover:border-zinc-400 bg-white transition-all duration-200 flex flex-col justify-between text-right"
+                      className="group p-4 sm:p-5 rounded-2xl border border-white/10 hover:border-[#024CAA]/60 bg-[#111111]/95 hover:bg-[#16115E]/35 transition-all duration-200 flex flex-col justify-between text-right"
                     >
-                      <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 group-hover:text-[#3A46CA] transition-colors flex items-center justify-end gap-1">
+                      <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 group-hover:text-[#024CAA] transition-colors flex items-center justify-end gap-1">
                         Next Article
                         <ArrowRight className="w-3 h-3 shrink-0" />
                       </div>
-                      <div className="text-xs sm:text-sm font-bold text-zinc-950 group-hover:text-[#3A46CA] transition-colors mt-2 line-clamp-2 break-words leading-snug">
+                      <div className="text-xs sm:text-sm font-bold text-[#F2F2F2] group-hover:text-white transition-colors mt-2 line-clamp-2 break-words leading-snug">
                         {nextPost.title}
                       </div>
                     </Link>
                   )}
                 </div>
               </div>
-
-              {/* Sidebar: Table of Contents & Quick CTA */}
-              <div className="lg:col-span-4 space-y-6">
-                {/* Table of Contents Box */}
-                <div className="sticky top-24 p-6 bg-zinc-50 border border-zinc-200 space-y-4">
-                  <div className="flex items-center gap-2 pb-3 border-b border-zinc-200">
-                    <BookOpen className="w-4 h-4 text-black" />
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-950">
-                      Table of Contents
-                    </h3>
-                  </div>
-
-                  <ul className="space-y-2.5 text-xs text-zinc-600">
-                    {post.sections.map((section, idx) => (
-                      <li key={idx}>
-                        <span className="hover:text-[#3A46CA] transition-colors font-medium block py-0.5">
-                          {section.heading}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* Share in sidebar */}
-                  <div className="pt-4 border-t border-zinc-200">
-                    <span className="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-2">
-                      Share this insight
-                    </span>
-                    <ShareButtons title={post.title} />
-                  </div>
-
-                  {/* Sidebar CTA Card */}
-                  <div className="pt-4 border-t border-zinc-200">
-                    <div className="bg-zinc-950 text-white p-4 sm:p-5">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#3A46CA] block mb-1">
-                        Engineering Partner
-                      </span>
-                      <h4 className="text-sm font-bold text-white leading-snug">
-                        Need help engineering your next high-scale system?
-                      </h4>
-                      <p className="mt-2 text-xs text-zinc-400 leading-relaxed">
-                        Talk directly with our core engineering leadership.
-                      </p>
-                      <div className="mt-4">
-                        <GsapButton
-                          href="#contact"
-                          variant="brand"
-                          size="sm"
-                        >
-                          <span>Start a Conversation</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </GsapButton>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-            </div>
           </div>
 
           {/* Related Articles Section */}
           {relatedPosts.length > 0 && (
-            <div className="border-t border-zinc-200 bg-zinc-50/60 px-4 xs:px-5 sm:px-12 lg:px-20 py-8 sm:py-16">
+            <div className="border-t border-white/10 bg-[#050507] px-4 xs:px-5 sm:px-12 lg:px-20 py-8 sm:py-16">
               <div className="max-w-5xl mx-auto">
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-6 sm:mb-8">
                   <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-zinc-950 block mb-1">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#024CAA] block mb-1">
                       Continue Reading
                     </span>
-                    <h3 className="text-sm sm:text-xl lg:text-2xl font-bold text-zinc-950 leading-snug break-words">
+                    <h3 className="text-sm sm:text-xl lg:text-2xl font-bold tracking-[-0.02em] text-[#F2F2F2] leading-snug break-words">
                       Related Engineering Insights
                     </h3>
                   </div>
                   <Link
                     href="/blog"
-                    className="text-xs font-semibold uppercase tracking-wider text-zinc-950 hover:text-[#3A46CA] transition-colors inline-flex items-center gap-1 shrink-0"
+                    className="text-xs font-semibold uppercase tracking-wider text-zinc-200 hover:text-[#024CAA] transition-colors inline-flex items-center gap-1 shrink-0"
                   >
                     <span>View all</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -413,22 +351,22 @@ export default async function BlogPostPage({ params }: PageProps) {
                     <Link
                       key={related.slug}
                       href={`/blog/${related.slug}`}
-                      className="group bg-white border border-zinc-200 hover:border-zinc-400 p-4 sm:p-5 transition-all duration-200 flex flex-col justify-between"
+                      className="group rounded-2xl bg-[#111111]/95 border border-white/10 hover:border-[#024CAA]/60 hover:bg-[#16115E]/35 p-4 sm:p-5 transition-all duration-200 flex flex-col justify-between"
                     >
                       <div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#3A46CA]">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#024CAA]">
                           {related.category}
                         </span>
-                        <h4 className="text-sm font-bold text-zinc-950 group-hover:text-[#3A46CA] transition-colors mt-2 leading-snug line-clamp-2 break-words">
+                        <h4 className="text-sm font-bold text-[#F2F2F2] group-hover:text-white transition-colors mt-2 leading-snug line-clamp-2 break-words">
                           {related.title}
                         </h4>
-                        <p className="mt-2 text-xs text-zinc-600 line-clamp-2 font-normal leading-relaxed break-words">
+                        <p className="mt-2 text-xs text-zinc-400 line-clamp-2 font-normal leading-relaxed break-words">
                           {related.excerpt}
                         </p>
                       </div>
-                      <div className="mt-4 pt-3 border-t border-zinc-100 flex items-center justify-between text-[11px] text-zinc-400 font-medium">
+                      <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-zinc-400 font-medium">
                         <span>{related.readTime}</span>
-                        <span className="text-zinc-950 font-semibold group-hover:text-[#3A46CA] flex items-center gap-0.5">
+                        <span className="text-zinc-200 font-semibold group-hover:text-[#024CAA] flex items-center gap-0.5">
                           Read <ArrowRight className="w-3 h-3" />
                         </span>
                       </div>

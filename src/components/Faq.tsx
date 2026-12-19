@@ -92,33 +92,33 @@ export default function Faq() {
   };
 
   return (
-    <section id="faq" className="relative w-full bg-white text-zinc-950 px-0 sm:px-6 lg:px-8 overflow-hidden font-sans">
+    <section id="faq" className="relative w-full bg-[#050507] text-[#F4F4F5] px-0 sm:px-6 lg:px-8 overflow-hidden font-sans">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
       {/* Outer Framed Container matching site structure */}
-      <div className="relative max-w-7xl mx-auto bg-white border-b border-zinc-200 sm:border-l sm:border-r">
+      <div className="relative max-w-7xl mx-auto bg-[#0a0a0a] border-b border-white/10 sm:border-l sm:border-r">
         
-        {/* Centered Section Header (No Chip, No Filters) */}
-        <div className="px-4 xs:px-5 sm:px-12 lg:px-20 py-10 sm:py-16 md:py-20 text-center border-b border-zinc-200 bg-white">
+        {/* Centered Section Header */}
+        <div className="px-4 xs:px-5 sm:px-12 lg:px-20 py-10 sm:py-16 md:py-20 text-center border-b border-white/10 bg-[#0a0a0a]">
           <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
             {/* Title */}
-            <h2 className="text-xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-950 leading-tight sm:leading-[1.15]">
+            <h2 className="text-xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-[#F2F2F2] leading-tight sm:leading-[1.15]">
               Frequently Asked Questions
             </h2>
 
             {/* Subtitle */}
-            <p className="mt-2 sm:mt-4 text-xs sm:text-base md:text-lg text-zinc-600 font-normal leading-relaxed max-w-2xl">
+            <p className="mt-2 sm:mt-4 text-xs sm:text-base md:text-lg text-zinc-400 font-normal leading-relaxed max-w-2xl">
               Direct insights on how Deplysoft partners with enterprises to build, deploy, and scale high-performance digital systems.
             </p>
           </div>
         </div>
 
-        {/* Centered Questions Accordion (No borders on questions) */}
-        <div className="px-3 xs:px-4 sm:px-8 lg:px-16 py-8 sm:py-14 md:py-16 bg-white">
-          <div className="max-w-4xl mx-auto space-y-2">
+        {/* Centered Questions Accordion */}
+        <div className="px-3 xs:px-4 sm:px-8 lg:px-16 py-8 sm:py-14 md:py-16 bg-[#0a0a0a]">
+          <div className="max-w-4xl mx-auto space-y-3">
             {FAQ_DATA.map((faq, index) => {
               const isOpen = openId === faq.id;
               const formattedIndex = String(index + 1).padStart(2, "0");
@@ -126,8 +126,10 @@ export default function Faq() {
               return (
                 <div
                   key={faq.id}
-                  className={`transition-colors duration-200 ${
-                    isOpen ? "bg-zinc-50" : "bg-white hover:bg-zinc-50/50"
+                  className={`rounded-2xl border transition-colors duration-200 ${
+                    isOpen
+                      ? "border-[#024CAA]/50 bg-[#141414]"
+                      : "border-white/10 bg-[#111111]/95 hover:border-white/25"
                   }`}
                 >
                   <button
@@ -138,26 +140,26 @@ export default function Faq() {
                   >
                     <div className="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
                       {/* Numeric Index */}
-                      <span className="font-mono text-xs font-semibold text-black shrink-0 select-none">
+                      <span className="font-mono text-xs font-semibold text-[#024CAA] shrink-0 select-none">
                         {formattedIndex}
                       </span>
 
                       {/* Question Text */}
                       <span
-                        className={`text-xs sm:text-lg font-normal tracking-tight transition-colors leading-snug ${
-                          isOpen ? "text-[#3A46CA]" : "text-zinc-950"
+                        className={`text-sm sm:text-lg font-medium tracking-tight transition-colors leading-snug ${
+                          isOpen ? "text-white" : "text-[#F2F2F2]"
                         }`}
                       >
                         {faq.question}
                       </span>
                     </div>
 
-                    {/* Toggle Icon Indicator (border-free) */}
+                    {/* Toggle Icon Indicator */}
                     <span
-                      className={`w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center shrink-0 transition-all duration-200 ml-2 ${
+                      className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-200 ml-2 ${
                         isOpen
-                          ? "bg-[#3A46CA] text-white rotate-180"
-                          : "text-zinc-500 hover:text-zinc-950"
+                          ? "bg-[#024CAA] text-white rotate-180"
+                          : "bg-white/5 text-zinc-400 hover:text-white"
                       }`}
                     >
                       {isOpen ? (
@@ -168,11 +170,11 @@ export default function Faq() {
                     </span>
                   </button>
 
-                  {/* Expandable Answer (border-free) */}
+                  {/* Expandable Answer */}
                   {isOpen && (
                     <div className="px-4 sm:px-6 pb-5 sm:pb-6 pt-0 animate-in fade-in duration-200">
                       <div className="pl-6 sm:pl-8">
-                        <p className="text-xs sm:text-base text-zinc-600 leading-relaxed font-normal">
+                        <p className="text-sm sm:text-base text-zinc-400 leading-relaxed font-normal">
                           {faq.answer}
                         </p>
                       </div>
@@ -184,12 +186,12 @@ export default function Faq() {
           </div>
 
           {/* Centered Bottom Help Card */}
-          <div className="max-w-4xl mx-auto mt-8 sm:mt-12 p-5 sm:p-8 bg-zinc-50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-5 text-left">
+          <div className="max-w-4xl mx-auto mt-8 sm:mt-12 p-5 sm:p-8 rounded-2xl border border-white/10 bg-[#141414] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-5 text-left">
             <div>
-              <h3 className="text-sm sm:text-lg font-bold text-zinc-950">
+              <h3 className="text-sm sm:text-lg font-bold text-[#F2F2F2]">
                 Still have questions about your architecture or project?
               </h3>
-              <p className="mt-1 text-xs sm:text-sm text-zinc-600 font-normal">
+              <p className="mt-1 text-xs sm:text-sm text-zinc-400 font-normal">
                 Our core engineering leadership is available to review your technical requirements.
               </p>
             </div>
