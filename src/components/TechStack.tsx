@@ -1,81 +1,219 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import {
+  ArrowUpRight,
+  Layers,
+  Terminal,
+  Cpu,
+  Network,
+  Users,
+  Workflow,
+  Boxes,
+  GitBranch,
+  Search,
+  Gauge,
+  Code2,
+  BarChart3,
+  Building2,
+  type LucideIcon,
+} from "lucide-react";
+
+type TechField =
+  | "All"
+  | "Frontend"
+  | "Backend"
+  | "Database"
+  | "CRM"
+  | "Deployment"
+  | "SEO";
+
+const TECH_FIELDS: TechField[] = [
+  "All",
+  "Frontend",
+  "Backend",
+  "Database",
+  "CRM",
+  "Deployment",
+  "SEO",
+];
 
 interface TechItem {
   name: string;
   detail: string;
-  iconSrc: string;
+  field: Exclude<TechField, "All">;
+  iconSrc?: string;
+  Icon?: LucideIcon;
 }
 
 const TECH_ITEMS: TechItem[] = [
+  // Frontend
+  {
+    name: "React & Next.js",
+    detail: "SSR & App Router",
+    field: "Frontend",
+    Icon: Layers,
+  },
   {
     name: "TypeScript",
     detail: "Typed Language",
+    field: "Frontend",
     iconSrc: "/tech_img/typescript.png",
   },
   {
     name: "JavaScript",
     detail: "Core Engine",
+    field: "Frontend",
     iconSrc: "/tech_img/javascript.png",
   },
   {
+    name: "Figma",
+    detail: "UI/UX Systems",
+    field: "Frontend",
+    iconSrc: "/tech_img/figma.png",
+  },
+
+  // Backend
+  {
     name: "Node.js",
-    detail: "Backend Runtime",
+    detail: "Event-Driven Runtime",
+    field: "Backend",
     iconSrc: "/tech_img/node-js.png",
   },
   {
-    name: "Figma",
-    detail: "UI/UX Design",
-    iconSrc: "/tech_img/figma.png",
+    name: "Python",
+    detail: "AI & Data APIs",
+    field: "Backend",
+    Icon: Terminal,
   },
+  {
+    name: "Golang",
+    detail: "High Concurrency",
+    field: "Backend",
+    Icon: Cpu,
+  },
+  {
+    name: "REST & GraphQL",
+    detail: "API Architecture",
+    field: "Backend",
+    Icon: Network,
+  },
+
+  // Database
   {
     name: "PostgreSQL",
     detail: "Relational DB",
+    field: "Database",
     iconSrc: "/tech_img/postgresql.png",
   },
   {
     name: "MongoDB",
     detail: "Document Store",
+    field: "Database",
     iconSrc: "/tech_img/mongodb.png",
   },
   {
     name: "Redis",
     detail: "In-Memory Cache",
+    field: "Database",
     iconSrc: "/tech_img/redis.png",
   },
   {
     name: "MySQL",
-    detail: "Relational DB",
+    detail: "ACID Relational DB",
+    field: "Database",
     iconSrc: "/tech_img/mysql.png",
+  },
+
+  // CRM
+  {
+    name: "Salesforce",
+    detail: "Enterprise CRM",
+    field: "CRM",
+    Icon: Building2,
+  },
+  {
+    name: "HubSpot",
+    detail: "Sales & Marketing CRM",
+    field: "CRM",
+    Icon: Users,
+  },
+  {
+    name: "WordPress",
+    detail: "Headless CMS",
+    field: "CRM",
+    iconSrc: "/tech_img/wordpress.png",
+  },
+  {
+    name: "Custom CRM",
+    detail: "Bespoke Pipelines",
+    field: "CRM",
+    Icon: Workflow,
+  },
+
+  // Deployment
+  {
+    name: "AWS",
+    detail: "Cloud Infrastructure",
+    field: "Deployment",
+    iconSrc: "/tech_img/aws.png",
   },
   {
     name: "Docker",
     detail: "Containerization",
+    field: "Deployment",
     iconSrc: "/tech_img/docker.png",
   },
   {
-    name: "AWS",
-    detail: "Cloud Infrastructure",
-    iconSrc: "/tech_img/aws.png",
+    name: "Kubernetes",
+    detail: "Orchestration",
+    field: "Deployment",
+    Icon: Boxes,
   },
   {
-    name: "WordPress",
-    detail: "CMS & Platforms",
-    iconSrc: "/tech_img/wordpress.png",
+    name: "CI/CD Pipelines",
+    detail: "Zero-Downtime Rollout",
+    field: "Deployment",
+    Icon: GitBranch,
+  },
+
+  // SEO
+  {
+    name: "Technical SEO",
+    detail: "Crawl & Indexing",
+    field: "SEO",
+    Icon: Search,
   },
   {
-    name: "Redis Stream",
-    detail: "Real-Time Data",
-    iconSrc: "/tech_img/redis (1).png",
+    name: "Core Web Vitals",
+    detail: "LCP, INP & CLS",
+    field: "SEO",
+    Icon: Gauge,
+  },
+  {
+    name: "Schema / JSON-LD",
+    detail: "Structured Data",
+    field: "SEO",
+    Icon: Code2,
+  },
+  {
+    name: "Analytics & GA4",
+    detail: "Conversion Tracking",
+    field: "SEO",
+    Icon: BarChart3,
   },
 ];
 
 export default function TechStack() {
+  const [activeField, setActiveField] = useState<TechField>("All");
   const [hoveredTech, setHoveredTech] = useState<string | null>(null);
+
+  const visibleItems = useMemo(() => {
+    if (activeField === "All") return TECH_ITEMS;
+    return TECH_ITEMS.filter((item) => item.field === activeField);
+  }, [activeField]);
 
   return (
     <section
@@ -87,14 +225,40 @@ export default function TechStack() {
         {/* Section Header */}
         <div className="relative z-10 px-5 sm:px-12 lg:px-20 py-10 sm:py-16 md:py-20 overflow-hidden border-b border-white/10">
           <div className="relative z-10 flex flex-col max-w-3xl">
-            <h2 className="text-xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-[#F2F2F2] leading-[1.15]">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-[#F2F2F2] leading-[1.15]">
               Engineered with <br className="hidden sm:inline" />
               Modern Technologies
             </h2>
 
-            <p className="mt-2.5 sm:mt-4 text-xs sm:text-lg text-zinc-400 leading-relaxed font-normal">
-              We leverage battle-tested languages, high-performance database engines, and distributed caching systems to build resilient digital infrastructure.
+            <p className="mt-2.5 sm:mt-4 text-sm sm:text-lg text-zinc-400 leading-relaxed font-normal">
+              We leverage battle-tested languages, high-performance database engines, CRM integrations, cloud deployment pipelines, and technical SEO.
             </p>
+          </div>
+        </div>
+
+        {/* Field-Wise Category Filter Tabs */}
+        <div className="border-b border-white/10 bg-[#0a0a0a] px-4 xs:px-5 sm:px-12 lg:px-20 py-4 sm:py-5">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+            {TECH_FIELDS.map((field) => {
+              const isActive = activeField === field;
+              return (
+                <button
+                  key={field}
+                  type="button"
+                  onClick={() => {
+                    setActiveField(field);
+                    setHoveredTech(null);
+                  }}
+                  className={`rounded-full px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                    isActive
+                      ? "bg-[#024CAA] text-white border border-[#024CAA]"
+                      : "bg-[#141414] text-zinc-300 border border-white/10 hover:border-[#024CAA]/60 hover:text-white"
+                  }`}
+                >
+                  {field}
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -102,8 +266,9 @@ export default function TechStack() {
         <div className="px-4 xs:px-5 sm:px-12 lg:px-20 py-10 sm:py-16 bg-[#0a0a0a]">
           <div className="mx-auto w-full max-w-[780px] overflow-hidden rounded-2xl border border-white/15 bg-white/[0.02] backdrop-blur-sm">
             <div className="grid grid-cols-2 divide-x divide-y divide-white/10 sm:grid-cols-4">
-              {TECH_ITEMS.map((item) => {
+              {visibleItems.map((item) => {
                 const isHovered = hoveredTech === item.name;
+                const IconComponent = item.Icon;
                 return (
                   <div
                     key={item.name}
@@ -118,14 +283,18 @@ export default function TechStack() {
                     }`}
                   >
                     <div className="relative flex h-6 w-6 items-center justify-center text-white/90">
-                      <Image
-                        src={item.iconSrc}
-                        alt={`${item.name} - ${item.detail}`}
-                        width={24}
-                        height={24}
-                        unoptimized
-                        className="h-6 w-6 object-contain"
-                      />
+                      {item.iconSrc ? (
+                        <Image
+                          src={item.iconSrc}
+                          alt={`${item.name} - ${item.detail}`}
+                          width={24}
+                          height={24}
+                          unoptimized
+                          className="h-6 w-6 object-contain"
+                        />
+                      ) : IconComponent ? (
+                        <IconComponent className="h-5 w-5 text-white/90" aria-hidden="true" />
+                      ) : null}
                     </div>
                     <span className="text-[14px] font-bold tracking-[-0.02em] text-white text-center">
                       {item.name}
@@ -140,7 +309,7 @@ export default function TechStack() {
           </div>
         </div>
 
-        {/* Bottom Bar: Right corner "View All Technologies" link */}
+        {/* Bottom Bar: Right corner "Explore Solutions" link */}
         <div className="px-5 sm:px-12 lg:px-20 py-4 sm:py-5 flex justify-end bg-[#0a0a0a] border-t border-white/10">
           <Link
             href="/solutions"

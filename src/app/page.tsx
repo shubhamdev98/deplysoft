@@ -16,15 +16,15 @@ export default function Home() {
     <main className="min-h-screen bg-[#050507] text-[#F4F4F5]">
       <Navbar />
       <Hero />
-      <Philosophy />
       <HorizontalCards />
       <Portfolio />
+      <Philosophy />
+      <TechStack />
       <Testimonials />
       <StoryVideo />
       <Leadership />
-      <ConnectWithUs />
-      <TechStack />
       <Faq />
+      <ConnectWithUs />
       <Footer />
     </main>
   );
