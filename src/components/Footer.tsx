@@ -175,9 +175,9 @@ export default function Footer() {
                 Contact
               </h3>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5 lg:gap-0">
+              <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-1 gap-5 lg:gap-0">
                 {/* Direct Email */}
-                <div className="flex flex-col items-start gap-2.5">
+                <div className="space-y-2">
                   <a
                     href="mailto:info@deplysoft.com"
                     className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-zinc-300 hover:text-white transition-colors break-all"
@@ -190,12 +190,12 @@ export default function Footer() {
                     className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-white hover:text-[#024CAA] transition-colors"
                   >
                     <span>Schedule Consultation</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                    <ArrowUpRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
 
                 {/* Offices */}
-                <div className="sm:mt-0 lg:mt-6 lg:pt-4 lg:border-t lg:border-white/10 space-y-1.5">
+                <div className="xs:mt-0 lg:mt-6 lg:pt-4 lg:border-t lg:border-white/10 space-y-1.5">
                   <div className="flex items-center gap-1.5 text-xs text-zinc-400">
                     <MapPin className="w-3 h-3 text-zinc-500 shrink-0" />
                     <span>San Francisco, CA (HQ)</span>

@@ -66,12 +66,12 @@ export default function Leadership() {
       <div className="relative max-w-7xl mx-auto bg-[#0a0a0a] border-b border-white/10 sm:border-l sm:border-r">
         
         {/* Section Header */}
-        <div className="relative z-10 px-4 xs:px-5 sm:px-12 lg:px-20 py-8 sm:py-16 md:py-20 border-b border-white/10">
+        <div className="relative z-10 px-5 sm:px-12 lg:px-20 py-10 sm:py-16 md:py-20 border-b border-white/10">
           <div className="flex flex-col max-w-3xl">
             <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-[#F2F2F2] leading-tight sm:leading-[1.15] break-words">
               Executive Leadership &amp; Vision
             </h2>
-            <p className="mt-2.5 sm:mt-4 text-xs sm:text-base md:text-lg text-zinc-400 leading-relaxed font-normal break-words">
+            <p className="mt-2.5 sm:mt-4 text-sm sm:text-base md:text-lg text-zinc-400 leading-relaxed font-normal break-words">
               Meet the founders driving Deplysoft&apos;s commitment to engineering craftsmanship, architectural integrity, and relentless execution.
             </p>
           </div>
@@ -83,18 +83,18 @@ export default function Leadership() {
             {LEADERS.map((leader) => (
               <div
                 key={leader.id}
-                className="group relative p-4 xs:p-5 sm:p-9 lg:p-12 bg-[#111111]/95 hover:bg-[#16115E]/35 transition-colors duration-300 flex flex-col justify-between"
+                className="group relative p-5 sm:p-9 lg:p-12 bg-[#111111]/95 hover:bg-[#16115E]/35 transition-colors duration-300 flex flex-col justify-between"
               >
                 <div>
-                  {/* Leader Header: Left Image (Square), Right Info (Name, Role, Focus) */}
-                  <div className="flex items-center gap-4 sm:gap-6">
+                  {/* Leader Header: Left Image, Right Info */}
+                  <div className="flex items-start sm:items-center gap-4 sm:gap-6">
                     {/* Leader Image */}
-                    <div className="relative w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 aspect-square rounded-2xl border border-white/10 bg-[#141414] overflow-hidden shrink-0 group-hover:border-[#024CAA]/60 transition-all duration-300">
+                    <div className="relative w-16 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 aspect-square rounded-2xl border border-white/10 bg-[#141414] overflow-hidden shrink-0 group-hover:border-[#024CAA]/60 transition-all duration-300">
                       <Image
                         src={leader.image}
                         alt={`${leader.name} - ${leader.role} at Deplysoft`}
                         fill
-                        sizes="(max-width: 768px) 112px, 112px"
+                        sizes="(max-width: 768px) 64px, 112px"
                         className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
                       />
                     </div>
@@ -114,7 +114,7 @@ export default function Leadership() {
                   </div>
 
                   {/* Bio Paragraph */}
-                  <p className="mt-5 sm:mt-6 text-xs sm:text-base text-zinc-400 leading-relaxed font-normal break-words">
+                  <p className="mt-4 sm:mt-6 text-sm sm:text-base text-zinc-400 leading-relaxed font-normal break-words">
                     {leader.bio}
                   </p>
                 </div>

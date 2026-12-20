@@ -102,22 +102,22 @@ export default function Faq() {
       <div className="relative max-w-7xl mx-auto bg-[#0a0a0a] border-b border-white/10 sm:border-l sm:border-r">
         
         {/* Centered Section Header */}
-        <div className="px-4 xs:px-5 sm:px-12 lg:px-20 py-10 sm:py-16 md:py-20 text-center border-b border-white/10 bg-[#0a0a0a]">
-          <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
+        <div className="px-5 sm:px-12 lg:px-20 py-10 sm:py-16 md:py-20 text-left sm:text-center border-b border-white/10 bg-[#0a0a0a]">
+          <div className="flex flex-col items-start sm:items-center text-left sm:text-center max-w-3xl mx-auto">
             {/* Title */}
-            <h2 className="text-xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-[#F2F2F2] leading-tight sm:leading-[1.15]">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-[#F2F2F2] leading-tight sm:leading-[1.15]">
               Frequently Asked Questions
             </h2>
 
             {/* Subtitle */}
-            <p className="mt-2 sm:mt-4 text-xs sm:text-base md:text-lg text-zinc-400 font-normal leading-relaxed max-w-2xl">
+            <p className="mt-2.5 sm:mt-4 text-sm sm:text-base md:text-lg text-zinc-400 font-normal leading-relaxed max-w-2xl">
               Direct insights on how Deplysoft partners with enterprises to build, deploy, and scale high-performance digital systems.
             </p>
           </div>
         </div>
 
         {/* Centered Questions Accordion */}
-        <div className="px-3 xs:px-4 sm:px-8 lg:px-16 py-8 sm:py-14 md:py-16 bg-[#0a0a0a]">
+        <div className="px-5 sm:px-8 lg:px-16 py-8 sm:py-14 md:py-16 bg-[#0a0a0a]">
           <div className="max-w-4xl mx-auto space-y-3">
             {FAQ_DATA.map((faq, index) => {
               const isOpen = openId === faq.id;

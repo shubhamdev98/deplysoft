@@ -186,14 +186,14 @@ export default function HorizontalCards() {
       <div className="relative max-w-7xl mx-auto bg-[#0a0a0a] border-b border-white/10 sm:border-l sm:border-r">
         
         {/* Header with Centered Top and Bottom Spacing */}
-        <div className="relative z-10 px-4 xs:px-5 sm:px-12 lg:px-20 py-8 sm:py-16 md:py-20 border-b border-white/10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 md:gap-8">
+        <div className="relative z-10 px-5 sm:px-12 lg:px-20 py-10 sm:py-16 md:py-20 border-b border-white/10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 md:gap-8">
             <div className="flex flex-col max-w-3xl">
-              <h2 className="text-xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-[#F2F2F2] leading-tight sm:leading-[1.15] break-words">
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-[#F2F2F2] leading-tight sm:leading-[1.15] break-words">
                 Engineered for Scale, <br className="hidden sm:inline" />
                 Speed &amp; Precision
               </h2>
-              <p className="mt-2.5 sm:mt-4 text-xs sm:text-base md:text-lg text-zinc-400 leading-relaxed font-normal break-words max-w-2xl">
+              <p className="mt-2.5 sm:mt-4 text-sm sm:text-base md:text-lg text-zinc-400 leading-relaxed font-normal break-words max-w-2xl">
                 Explore our specialized engineering disciplines, high-performance architectures, and mission-critical software capabilities.
               </p>
             </div>

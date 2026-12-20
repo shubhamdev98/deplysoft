@@ -107,7 +107,7 @@ export default function TechStack() {
                   key={item.name}
                   onMouseEnter={() => setHoveredTech(item.name)}
                   onMouseLeave={() => setHoveredTech(null)}
-                  className={`relative flex cursor-default flex-col items-center justify-center gap-3 px-4 py-10 sm:py-14 transition-all duration-200 ${
+                  className={`relative flex cursor-default flex-col items-center justify-center gap-2.5 px-4 py-8 sm:py-14 transition-all duration-200 ${
                     isHovered
                       ? "bg-[#1a1a1f] opacity-100"
                       : hoveredTech !== null && !isHovered

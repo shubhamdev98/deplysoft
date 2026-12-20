@@ -46,13 +46,13 @@ export default function Testimonials() {
       <div className="relative max-w-7xl mx-auto bg-[#0a0a0a] border-b border-white/10 sm:border-l sm:border-r">
 
         {/* Section Header */}
-        <div className="relative z-10 px-4 xs:px-5 sm:px-12 lg:px-20 py-9 sm:py-16 md:py-20 border-b border-white/10">
+        <div className="relative z-10 px-5 sm:px-12 lg:px-20 py-10 sm:py-16 md:py-20 border-b border-white/10">
           <div className="flex flex-col max-w-3xl">
-            <h2 className="text-xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-[#F2F2F2] leading-tight sm:leading-[1.15]">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-[#F2F2F2] leading-tight sm:leading-[1.15]">
               Trusted by Engineering <br className="hidden sm:inline" />
               Leaders at Scale
             </h2>
-            <p className="mt-2 sm:mt-4 text-xs sm:text-lg text-zinc-400 leading-relaxed font-normal">
+            <p className="mt-2.5 sm:mt-4 text-sm sm:text-lg text-zinc-400 leading-relaxed font-normal">
               What founders, CTOs, and enterprise engineering executives say about architecting mission-critical platforms with Deplysoft.
             </p>
           </div>

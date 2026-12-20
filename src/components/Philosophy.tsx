@@ -37,12 +37,12 @@ export default function Philosophy() {
       <div className="relative max-w-7xl mx-auto bg-[#0a0a0a] border-b border-white/10 sm:border-l sm:border-r">
 
         {/* Centered Heading Content with Clean Responsive Padding */}
-        <div className="relative z-10 px-4 xs:px-5 sm:px-12 lg:px-20 py-10 sm:py-16 md:py-20 font-sans">
-          <div className="flex flex-col items-center text-center max-w-4xl mx-auto">
-            <h2 className="text-xl sm:text-3xl md:text-5xl font-bold tracking-[-0.03em] text-[#F2F2F2] leading-tight mb-2.5 sm:mb-4">
+        <div className="relative z-10 px-5 sm:px-12 lg:px-20 py-10 sm:py-16 md:py-20 font-sans">
+          <div className="flex flex-col items-start sm:items-center text-left sm:text-center max-w-4xl mx-auto">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-[-0.03em] text-[#F2F2F2] leading-tight mb-2.5 sm:mb-4">
               Designed for Velocity, Reliability &amp; Precision
             </h2>
-            <p className="text-xs sm:text-base md:text-lg text-zinc-400 max-w-3xl font-normal leading-relaxed font-sans">
+            <p className="text-sm sm:text-base md:text-lg text-zinc-400 max-w-3xl font-normal leading-relaxed font-sans">
               We eliminate unnecessary bloat and technical debt. Every microservice, UI component, and database query is designed for maximum throughput and ultra-low latency.
             </p>
           </div>

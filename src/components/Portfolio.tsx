@@ -53,13 +53,13 @@ export default function Portfolio() {
       <div className="relative max-w-7xl mx-auto bg-[#0a0a0a] border-b border-white/10 sm:border-l sm:border-r">
 
         {/* Section Header */}
-        <div className="relative z-10 px-4 xs:px-5 sm:px-12 lg:px-20 py-8 sm:py-16 md:py-20 border-b border-white/10">
+        <div className="relative z-10 px-5 sm:px-12 lg:px-20 py-10 sm:py-16 md:py-20 border-b border-white/10">
           <div className="max-w-3xl">
-            <h2 className="text-xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-[#F2F2F2] leading-tight sm:leading-[1.15] break-words">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-[#F2F2F2] leading-tight sm:leading-[1.15] break-words">
               Engineered for Scale, <br className="hidden sm:inline" />
               Built for Impact
             </h2>
-            <p className="mt-2.5 sm:mt-4 text-xs sm:text-base md:text-lg text-zinc-400 leading-relaxed font-normal break-words">
+            <p className="mt-2.5 sm:mt-4 text-sm sm:text-base md:text-lg text-zinc-400 leading-relaxed font-normal break-words">
               A selection of mission-critical platforms, high-velocity financial architectures, and modern software systems engineered for ambitious enterprises.
             </p>
           </div>
@@ -71,7 +71,7 @@ export default function Portfolio() {
             {PROJECTS.map((project) => (
               <div
                 key={project.id}
-                className="group relative p-4 xs:p-5 sm:p-9 lg:p-12 bg-[#111111]/95 hover:bg-[#16115E]/35 transition-colors duration-300 flex flex-col justify-between"
+                className="group relative p-5 sm:p-9 lg:p-12 bg-[#111111]/95 hover:bg-[#16115E]/35 transition-colors duration-300 flex flex-col justify-between"
               >
                 <div>
                   {/* 1. Project Image */}
@@ -86,12 +86,12 @@ export default function Portfolio() {
                   </div>
 
                   {/* 2. Heading (H3) */}
-                  <h3 className="text-sm sm:text-lg lg:text-2xl font-bold tracking-[-0.02em] text-[#F2F2F2] group-hover:text-white mt-4 sm:mt-6 leading-snug sm:leading-tight break-words">
+                  <h3 className="text-base sm:text-lg lg:text-2xl font-bold tracking-[-0.02em] text-[#F2F2F2] group-hover:text-white mt-4 sm:mt-6 leading-snug sm:leading-tight break-words">
                     {project.title}
                   </h3>
 
                   {/* 3. Paragraph */}
-                  <p className="mt-2 text-xs sm:text-sm md:text-base text-zinc-400 leading-relaxed font-normal break-words">
+                  <p className="mt-2 text-sm md:text-base text-zinc-400 leading-relaxed font-normal break-words">
                     {project.description}
                   </p>
                 </div>
