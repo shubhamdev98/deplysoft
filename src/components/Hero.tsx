@@ -60,7 +60,6 @@ export default function Hero() {
     <section className="relative w-full bg-[#050507] px-0 sm:px-6 lg:px-8 overflow-hidden font-sans min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)] min-h-[calc(100dvh-4rem)] sm:min-h-[calc(100dvh-5rem)] flex flex-col">
       {/* Framed Container: Edge-to-edge on mobile, bordered frame on tablet/desktop */}
       <div className="relative max-w-7xl mx-auto w-full bg-[#0a0a0a] border-b border-white/10 sm:border-l sm:border-r min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)] min-h-[calc(100dvh-4rem)] sm:min-h-[calc(100dvh-5rem)] flex flex-col justify-between overflow-hidden flex-1">
-
         {/* Hero Content with Centered Flex Spacing */}
         <div className="relative z-10 px-4 xs:px-5 sm:px-12 lg:px-20 py-8 sm:py-14 md:pt-24 md:pb-24 flex-1 flex flex-col justify-center">
           <div className="flex flex-col items-center text-center max-w-4xl mx-auto py-1 sm:py-4 w-full">
@@ -76,7 +75,7 @@ export default function Hero() {
             </h1>
 
             {/* Subtitle */}
-            <p className="mt-4 sm:mt-6 text-xs sm:text-base md:text-lg text-zinc-200 max-w-2xl font-normal leading-relaxed">
+            <p className="mt-4 sm:mt-6 text-sm sm:text-base md:text-lg text-zinc-200 max-w-2xl font-normal leading-relaxed">
               We engineer high-performance web applications, modern software systems,
               and scalable cloud infrastructure designed for your growth.
             </p>

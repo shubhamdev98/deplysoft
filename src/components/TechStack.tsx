@@ -302,61 +302,59 @@ export default function TechStack() {
           </div>
         </div>
 
-        {/* 5-Column Technology Grid UI */}
-        <div className="px-4 xs:px-5 sm:px-12 lg:px-20 py-10 sm:py-16 bg-[#0a0a0a]">
-          <div className="mx-auto w-full max-w-[960px] overflow-hidden rounded-2xl border border-white/15 bg-white/[0.02] backdrop-blur-sm">
-            <div className="grid grid-cols-2 divide-x divide-y divide-white/10 sm:grid-cols-3 lg:grid-cols-5">
-              {visibleItems.map((item) => {
-                const isHovered = hoveredTech === item.name;
-                const IconComponent = item.Icon;
-                return (
-                  <div
-                    key={item.name}
-                    onMouseEnter={() => setHoveredTech(item.name)}
-                    onMouseLeave={() => setHoveredTech(null)}
-                    className={`relative flex cursor-default flex-col items-center justify-center gap-2.5 px-4 py-6 transition-all duration-200 ${
-                      isHovered
-                        ? "bg-white/[0.08] opacity-100"
-                        : hoveredTech !== null && !isHovered
-                        ? "opacity-40"
-                        : "opacity-90 hover:bg-white/[0.04]"
-                    }`}
-                  >
-                    <div className="relative flex h-6 w-6 items-center justify-center text-white/90">
-                      {item.iconSrc ? (
-                        <Image
-                          src={item.iconSrc}
-                          alt={`${item.name} - ${item.detail}`}
-                          width={24}
-                          height={24}
-                          unoptimized
-                          className="h-6 w-6 object-contain"
-                        />
-                      ) : IconComponent ? (
-                        <IconComponent className="h-5 w-5 text-white/90" aria-hidden="true" />
-                      ) : null}
-                    </div>
-                    <span className="text-[14px] font-bold tracking-[-0.02em] text-white text-center">
-                      {item.name}
-                    </span>
-                    <span className="text-[11px] font-medium text-white/55 text-center">
-                      {item.detail}
-                    </span>
+        {/* 5-Column Full-Width & Full-Height Technology Grid */}
+        <div className="relative w-full bg-[#0a0a0a]">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-px bg-white/10">
+            {visibleItems.map((item) => {
+              const isHovered = hoveredTech === item.name;
+              const IconComponent = item.Icon;
+              return (
+                <div
+                  key={item.name}
+                  onMouseEnter={() => setHoveredTech(item.name)}
+                  onMouseLeave={() => setHoveredTech(null)}
+                  className={`relative flex cursor-default flex-col items-center justify-center gap-3 px-4 py-10 sm:py-14 transition-all duration-200 ${
+                    isHovered
+                      ? "bg-[#1a1a1f] opacity-100"
+                      : hoveredTech !== null && !isHovered
+                      ? "bg-[#0d0d10] opacity-40"
+                      : "bg-[#111111]/95 opacity-95 hover:bg-[#16115E]/35"
+                  }`}
+                >
+                  <div className="relative flex h-7 w-7 items-center justify-center text-white/90">
+                    {item.iconSrc ? (
+                      <Image
+                        src={item.iconSrc}
+                        alt={`${item.name} - ${item.detail}`}
+                        width={28}
+                        height={28}
+                        unoptimized
+                        className="h-7 w-7 object-contain"
+                      />
+                    ) : IconComponent ? (
+                      <IconComponent className="h-6 w-6 text-white/90" aria-hidden="true" />
+                    ) : null}
                   </div>
-                );
-              })}
-            </div>
+                  <span className="text-[14px] sm:text-[15px] font-bold tracking-[-0.02em] text-white text-center">
+                    {item.name}
+                  </span>
+                  <span className="text-[11px] sm:text-xs font-medium text-white/55 text-center">
+                    {item.detail}
+                  </span>
+                </div>
+              );
+            })}
           </div>
         </div>
 
-        {/* Bottom Bar: Right corner "Explore Solutions" link */}
+        {/* Bottom Bar: Right corner "View All Technologies" link */}
         <div className="px-5 sm:px-12 lg:px-20 py-4 sm:py-5 flex justify-end bg-[#0a0a0a] border-t border-white/10">
           <Link
-            href="/solutions"
+            href="/technologies"
             className="group/more inline-flex items-center gap-1.5 text-sm sm:text-base font-medium text-zinc-300 hover:text-[#024CAA] transition-all duration-200 cursor-pointer"
           >
             <span className="underline-offset-4 group-hover/more:underline">
-              Explore Solutions
+              View All Technologies
             </span>
             <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover/more:text-[#024CAA] transition-transform duration-200 group-hover/more:translate-x-0.5 group-hover/more:-translate-y-0.5" />
           </Link>

@@ -175,9 +175,9 @@ export default function Footer() {
                 Contact
               </h3>
 
-              <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-1 gap-5 lg:gap-0">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5 lg:gap-0">
                 {/* Direct Email */}
-                <div className="space-y-2">
+                <div className="flex flex-col items-start gap-2.5">
                   <a
                     href="mailto:info@deplysoft.com"
                     className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-zinc-300 hover:text-white transition-colors break-all"
@@ -190,12 +190,12 @@ export default function Footer() {
                     className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-white hover:text-[#024CAA] transition-colors"
                   >
                     <span>Schedule Consultation</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
+                    <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
                   </Link>
                 </div>
 
                 {/* Offices */}
-                <div className="xs:mt-0 lg:mt-6 lg:pt-4 lg:border-t lg:border-white/10 space-y-1.5">
+                <div className="sm:mt-0 lg:mt-6 lg:pt-4 lg:border-t lg:border-white/10 space-y-1.5">
                   <div className="flex items-center gap-1.5 text-xs text-zinc-400">
                     <MapPin className="w-3 h-3 text-zinc-500 shrink-0" />
                     <span>San Francisco, CA (HQ)</span>
@@ -228,11 +228,18 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* SLA Response Badge */}
-            <div className="mt-6 pt-3 border-t border-zinc-800/60">
-              <span className="inline-flex items-center gap-1.5 text-xs text-zinc-400">
-                <span>24/7 Enterprise Response</span>
-              </span>
+            {/* Copyright & Legal */}
+            <div className="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500">
+              <span>© 2026 DEPLYSOFT Technologies Inc.</span>
+              <div className="flex items-center gap-2.5">
+                <Link href="#privacy" className="hover:text-zinc-300 transition-colors">
+                  Privacy
+                </Link>
+                <span>•</span>
+                <Link href="#terms" className="hover:text-zinc-300 transition-colors">
+                  Terms
+                </Link>
+              </div>
             </div>
           </div>
 
@@ -271,32 +278,7 @@ export default function Footer() {
         </svg>
       </div>
 
-      {/* Sub-Footer Bar: Placed at the end of last below "DEPLYSOFT" */}
-      <div className="w-full">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-white/10 text-xs text-zinc-400">
-          
-          {/* Sub-Col 1: Copyright & Legal */}
-          <div className="bg-[#050507] px-5 py-4 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <span>© 2026 DEPLYSOFT Technologies Inc.</span>
-            <div className="flex items-center gap-3 text-xs">
-              <Link href="#privacy" className="hover:text-white transition-colors">Privacy</Link>
-              <span>•</span>
-              <Link href="#terms" className="hover:text-white transition-colors">Terms</Link>
-            </div>
-          </div>
-
-          {/* Sub-Col 2: System Status & Certifications */}
-          <div className="bg-[#050507] px-5 py-4 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <span className="flex items-center gap-1.5 text-zinc-400">
-              <span>All Systems Operational</span>
-            </span>
-            <span className="text-xs text-zinc-500">
-              SOC 2 Type II • ISO 27001
-            </span>
-          </div>
-
-        </div>
-      </div>
+      
 
     </footer>
   );
