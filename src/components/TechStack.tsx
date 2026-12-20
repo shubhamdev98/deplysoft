@@ -18,11 +18,16 @@ import {
   Code2,
   BarChart3,
   Building2,
+  Server,
+  Zap,
+  ShoppingBag,
+  Globe,
+  Activity,
+  Sparkles,
   type LucideIcon,
 } from "lucide-react";
 
 type TechField =
-  | "All"
   | "Frontend"
   | "Backend"
   | "Database"
@@ -31,7 +36,6 @@ type TechField =
   | "SEO";
 
 const TECH_FIELDS: TechField[] = [
-  "All",
   "Frontend",
   "Backend",
   "Database",
@@ -43,13 +47,13 @@ const TECH_FIELDS: TechField[] = [
 interface TechItem {
   name: string;
   detail: string;
-  field: Exclude<TechField, "All">;
+  field: TechField;
   iconSrc?: string;
   Icon?: LucideIcon;
 }
 
 const TECH_ITEMS: TechItem[] = [
-  // Frontend
+  // Frontend (5)
   {
     name: "React & Next.js",
     detail: "SSR & App Router",
@@ -69,18 +73,30 @@ const TECH_ITEMS: TechItem[] = [
     iconSrc: "/tech_img/javascript.png",
   },
   {
+    name: "Tailwind CSS",
+    detail: "Design Systems",
+    field: "Frontend",
+    Icon: Sparkles,
+  },
+  {
     name: "Figma",
     detail: "UI/UX Systems",
     field: "Frontend",
     iconSrc: "/tech_img/figma.png",
   },
 
-  // Backend
+  // Backend (5)
   {
     name: "Node.js",
     detail: "Event-Driven Runtime",
     field: "Backend",
     iconSrc: "/tech_img/node-js.png",
+  },
+  {
+    name: "Express.js",
+    detail: "API Framework",
+    field: "Backend",
+    Icon: Server,
   },
   {
     name: "Python",
@@ -101,7 +117,7 @@ const TECH_ITEMS: TechItem[] = [
     Icon: Network,
   },
 
-  // Database
+  // Database (5)
   {
     name: "PostgreSQL",
     detail: "Relational DB",
@@ -126,8 +142,14 @@ const TECH_ITEMS: TechItem[] = [
     field: "Database",
     iconSrc: "/tech_img/mysql.png",
   },
+  {
+    name: "Supabase",
+    detail: "Realtime Postgres",
+    field: "Database",
+    Icon: Zap,
+  },
 
-  // CRM
+  // CRM (5)
   {
     name: "Salesforce",
     detail: "Enterprise CRM",
@@ -147,13 +169,19 @@ const TECH_ITEMS: TechItem[] = [
     iconSrc: "/tech_img/wordpress.png",
   },
   {
+    name: "Shopify Plus",
+    detail: "Commerce CRM",
+    field: "CRM",
+    Icon: ShoppingBag,
+  },
+  {
     name: "Custom CRM",
     detail: "Bespoke Pipelines",
     field: "CRM",
     Icon: Workflow,
   },
 
-  // Deployment
+  // Deployment (5)
   {
     name: "AWS",
     detail: "Cloud Infrastructure",
@@ -173,13 +201,19 @@ const TECH_ITEMS: TechItem[] = [
     Icon: Boxes,
   },
   {
+    name: "Vercel",
+    detail: "Edge Deployment",
+    field: "Deployment",
+    Icon: Globe,
+  },
+  {
     name: "CI/CD Pipelines",
     detail: "Zero-Downtime Rollout",
     field: "Deployment",
     Icon: GitBranch,
   },
 
-  // SEO
+  // SEO (5)
   {
     name: "Technical SEO",
     detail: "Crawl & Indexing",
@@ -204,16 +238,22 @@ const TECH_ITEMS: TechItem[] = [
     field: "SEO",
     Icon: BarChart3,
   },
+  {
+    name: "Search Console",
+    detail: "Index Telemetry",
+    field: "SEO",
+    Icon: Activity,
+  },
 ];
 
 export default function TechStack() {
-  const [activeField, setActiveField] = useState<TechField>("All");
+  const [activeField, setActiveField] = useState<TechField>("Frontend");
   const [hoveredTech, setHoveredTech] = useState<string | null>(null);
 
-  const visibleItems = useMemo(() => {
-    if (activeField === "All") return TECH_ITEMS;
-    return TECH_ITEMS.filter((item) => item.field === activeField);
-  }, [activeField]);
+  const visibleItems = useMemo(
+    () => TECH_ITEMS.filter((item) => item.field === activeField),
+    [activeField]
+  );
 
   return (
     <section
@@ -262,10 +302,10 @@ export default function TechStack() {
           </div>
         </div>
 
-        {/* Technology Grid UI matching shubham-pn.vercel.app/about */}
+        {/* 5-Column Technology Grid UI */}
         <div className="px-4 xs:px-5 sm:px-12 lg:px-20 py-10 sm:py-16 bg-[#0a0a0a]">
-          <div className="mx-auto w-full max-w-[780px] overflow-hidden rounded-2xl border border-white/15 bg-white/[0.02] backdrop-blur-sm">
-            <div className="grid grid-cols-2 divide-x divide-y divide-white/10 sm:grid-cols-4">
+          <div className="mx-auto w-full max-w-[960px] overflow-hidden rounded-2xl border border-white/15 bg-white/[0.02] backdrop-blur-sm">
+            <div className="grid grid-cols-2 divide-x divide-y divide-white/10 sm:grid-cols-3 lg:grid-cols-5">
               {visibleItems.map((item) => {
                 const isHovered = hoveredTech === item.name;
                 const IconComponent = item.Icon;
