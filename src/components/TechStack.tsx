@@ -1,259 +1,79 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
   Layers,
   Terminal,
-  Cpu,
-  Network,
-  Users,
-  Workflow,
-  Boxes,
-  GitBranch,
   Search,
-  Gauge,
-  Code2,
-  BarChart3,
   Building2,
-  Server,
-  Zap,
-  ShoppingBag,
-  Globe,
-  Activity,
-  Sparkles,
   type LucideIcon,
 } from "lucide-react";
-
-type TechField =
-  | "Frontend"
-  | "Backend"
-  | "Database"
-  | "CRM"
-  | "Deployment"
-  | "SEO";
-
-const TECH_FIELDS: TechField[] = [
-  "Frontend",
-  "Backend",
-  "Database",
-  "CRM",
-  "Deployment",
-  "SEO",
-];
 
 interface TechItem {
   name: string;
   detail: string;
-  field: TechField;
   iconSrc?: string;
   Icon?: LucideIcon;
 }
 
 const TECH_ITEMS: TechItem[] = [
-  // Frontend (5)
   {
     name: "React & Next.js",
     detail: "SSR & App Router",
-    field: "Frontend",
     Icon: Layers,
   },
   {
     name: "TypeScript",
     detail: "Typed Language",
-    field: "Frontend",
     iconSrc: "/tech_img/typescript.png",
   },
   {
-    name: "JavaScript",
-    detail: "Core Engine",
-    field: "Frontend",
-    iconSrc: "/tech_img/javascript.png",
-  },
-  {
-    name: "Tailwind CSS",
-    detail: "Design Systems",
-    field: "Frontend",
-    Icon: Sparkles,
-  },
-  {
-    name: "Figma",
-    detail: "UI/UX Systems",
-    field: "Frontend",
-    iconSrc: "/tech_img/figma.png",
-  },
-
-  // Backend (5)
-  {
     name: "Node.js",
-    detail: "Event-Driven Runtime",
-    field: "Backend",
+    detail: "Backend Runtime",
     iconSrc: "/tech_img/node-js.png",
-  },
-  {
-    name: "Express.js",
-    detail: "API Framework",
-    field: "Backend",
-    Icon: Server,
   },
   {
     name: "Python",
     detail: "AI & Data APIs",
-    field: "Backend",
     Icon: Terminal,
   },
   {
-    name: "Golang",
-    detail: "High Concurrency",
-    field: "Backend",
-    Icon: Cpu,
-  },
-  {
-    name: "REST & GraphQL",
-    detail: "API Architecture",
-    field: "Backend",
-    Icon: Network,
-  },
-
-  // Database (5)
-  {
     name: "PostgreSQL",
     detail: "Relational DB",
-    field: "Database",
     iconSrc: "/tech_img/postgresql.png",
-  },
-  {
-    name: "MongoDB",
-    detail: "Document Store",
-    field: "Database",
-    iconSrc: "/tech_img/mongodb.png",
   },
   {
     name: "Redis",
     detail: "In-Memory Cache",
-    field: "Database",
     iconSrc: "/tech_img/redis.png",
   },
   {
-    name: "MySQL",
-    detail: "ACID Relational DB",
-    field: "Database",
-    iconSrc: "/tech_img/mysql.png",
-  },
-  {
-    name: "Supabase",
-    detail: "Realtime Postgres",
-    field: "Database",
-    Icon: Zap,
-  },
-
-  // CRM (5)
-  {
     name: "Salesforce",
     detail: "Enterprise CRM",
-    field: "CRM",
     Icon: Building2,
   },
   {
-    name: "HubSpot",
-    detail: "Sales & Marketing CRM",
-    field: "CRM",
-    Icon: Users,
-  },
-  {
-    name: "WordPress",
-    detail: "Headless CMS",
-    field: "CRM",
-    iconSrc: "/tech_img/wordpress.png",
-  },
-  {
-    name: "Shopify Plus",
-    detail: "Commerce CRM",
-    field: "CRM",
-    Icon: ShoppingBag,
-  },
-  {
-    name: "Custom CRM",
-    detail: "Bespoke Pipelines",
-    field: "CRM",
-    Icon: Workflow,
-  },
-
-  // Deployment (5)
-  {
     name: "AWS",
     detail: "Cloud Infrastructure",
-    field: "Deployment",
     iconSrc: "/tech_img/aws.png",
   },
   {
     name: "Docker",
     detail: "Containerization",
-    field: "Deployment",
     iconSrc: "/tech_img/docker.png",
   },
   {
-    name: "Kubernetes",
-    detail: "Orchestration",
-    field: "Deployment",
-    Icon: Boxes,
-  },
-  {
-    name: "Vercel",
-    detail: "Edge Deployment",
-    field: "Deployment",
-    Icon: Globe,
-  },
-  {
-    name: "CI/CD Pipelines",
-    detail: "Zero-Downtime Rollout",
-    field: "Deployment",
-    Icon: GitBranch,
-  },
-
-  // SEO (5)
-  {
     name: "Technical SEO",
     detail: "Crawl & Indexing",
-    field: "SEO",
     Icon: Search,
-  },
-  {
-    name: "Core Web Vitals",
-    detail: "LCP, INP & CLS",
-    field: "SEO",
-    Icon: Gauge,
-  },
-  {
-    name: "Schema / JSON-LD",
-    detail: "Structured Data",
-    field: "SEO",
-    Icon: Code2,
-  },
-  {
-    name: "Analytics & GA4",
-    detail: "Conversion Tracking",
-    field: "SEO",
-    Icon: BarChart3,
-  },
-  {
-    name: "Search Console",
-    detail: "Index Telemetry",
-    field: "SEO",
-    Icon: Activity,
   },
 ];
 
 export default function TechStack() {
-  const [activeField, setActiveField] = useState<TechField>("Frontend");
   const [hoveredTech, setHoveredTech] = useState<string | null>(null);
-
-  const visibleItems = useMemo(
-    () => TECH_ITEMS.filter((item) => item.field === activeField),
-    [activeField]
-  );
 
   return (
     <section
@@ -276,36 +96,10 @@ export default function TechStack() {
           </div>
         </div>
 
-        {/* Field-Wise Category Filter Tabs */}
-        <div className="border-b border-white/10 bg-[#0a0a0a] px-4 xs:px-5 sm:px-12 lg:px-20 py-4 sm:py-5">
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-            {TECH_FIELDS.map((field) => {
-              const isActive = activeField === field;
-              return (
-                <button
-                  key={field}
-                  type="button"
-                  onClick={() => {
-                    setActiveField(field);
-                    setHoveredTech(null);
-                  }}
-                  className={`rounded-full px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                    isActive
-                      ? "bg-[#024CAA] text-white border border-[#024CAA]"
-                      : "bg-[#141414] text-zinc-300 border border-white/10 hover:border-[#024CAA]/60 hover:text-white"
-                  }`}
-                >
-                  {field}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
         {/* 5-Column Full-Width & Full-Height Technology Grid */}
         <div className="relative w-full bg-[#0a0a0a]">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-px bg-white/10">
-            {visibleItems.map((item) => {
+            {TECH_ITEMS.map((item) => {
               const isHovered = hoveredTech === item.name;
               const IconComponent = item.Icon;
               return (
