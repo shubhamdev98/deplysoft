@@ -515,7 +515,7 @@ export default function Hero() {
                 <span>into Digital Solutions.</span>
               </h1>
               <svg
-                className="mx-auto mt-1.5 w-52 sm:w-80 md:w-[420px] h-3.5 text-[#024CAA]"
+                className="mx-auto mt-1 sm:mt-1.5 w-36 xs:w-44 sm:w-80 md:w-[420px] h-2.5 sm:h-3.5 text-[#024CAA]"
                 viewBox="0 0 420 14"
                 fill="none"
               >
