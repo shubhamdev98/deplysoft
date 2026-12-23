@@ -563,7 +563,27 @@ export default function Navbar() {
   const [activeCategoryIndex, setActiveCategoryIndex] = useState<number>(0);
   const [mobileExpandedDropdown, setMobileExpandedDropdown] = useState<string | null>(null);
   const [mobileExpandedCategory, setMobileExpandedCategory] = useState<string | null>(null);
+  const [isVisible, setIsVisible] = useState(true);
+  const lastScrollY = useRef(0);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      if (currentScrollY < 20) {
+        setIsVisible(true);
+      } else if (currentScrollY > lastScrollY.current + 6) {
+        setIsVisible(false);
+        setActiveDropdown(null);
+      } else if (currentScrollY < lastScrollY.current - 6) {
+        setIsVisible(true);
+      }
+      lastScrollY.current = currentScrollY;
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const handleDropdownHover = (label: string) => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
@@ -596,7 +616,11 @@ export default function Navbar() {
       : null;
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-[#0a0a0a] border-b border-white/10">
+    <header
+      className={`sticky top-0 z-50 w-full bg-[#0a0a0a] border-b border-white/10 transition-transform duration-300 ease-out ${
+        isVisible || mobileMenuOpen ? "translate-y-0" : "-translate-y-full"
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20">
           {/* Left: Logo */}

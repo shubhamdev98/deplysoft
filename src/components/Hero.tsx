@@ -162,10 +162,10 @@ export default function Hero() {
     >
       {/* Framed Container: Edge-to-edge on mobile, bordered frame on tablet/desktop */}
       <div className="relative max-w-7xl mx-auto w-full bg-[#0a0a0a] border-b border-white/10 sm:border-l sm:border-r min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)] min-h-[calc(100dvh-4rem)] sm:min-h-[calc(100dvh-5rem)] flex flex-col justify-between overflow-hidden flex-1">
-        {/* Background Animated Sketch Layer (Absolute, zero impact on layout width/height) */}
+        {/* Background Animated Sketch Layer (Desktop only, zero impact on layout width/height) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+          className="hidden md:block pointer-events-none absolute inset-0 z-0 overflow-hidden"
         >
           {/* Subtle Top Ambient Blue Glow */}
           <div className="absolute -top-24 left-1/2 -translate-x-1/2 h-64 w-[480px] rounded-full bg-[#024CAA]/15 blur-3xl" />
