@@ -39,16 +39,64 @@ const COMPANY_LINKS = [
   { label: "Security & SOC 2", href: "/#security" },
 ];
 
+function LinkedinIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
+  return (
+    <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+    </svg>
+  );
+}
+
+function TwitterXIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
+  return (
+    <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
+
+function InstagramIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
+
 const SOCIAL_LINKS = [
-  { label: "LinkedIn", href: "https://linkedin.com" },
-  { label: "GitHub", href: "https://github.com" },
-  { label: "Twitter / X", href: "https://twitter.com" },
-  { label: "Instagram", href: "https://instagram.com" },
+  { label: "LinkedIn", href: "https://linkedin.com", Icon: LinkedinIcon },
+  { label: "Twitter / X", href: "https://twitter.com", Icon: TwitterXIcon },
+  { label: "Instagram", href: "https://instagram.com", Icon: InstagramIcon },
+];
+
+const OFFICES = [
+  {
+    id: "sf",
+    label: "San Francisco, CA (HQ)",
+    query: "San+Francisco,+CA",
+  },
+  {
+    id: "blr",
+    label: "Bengaluru, India (R&D)",
+    query: "Bengaluru,+India",
+  },
 ];
 
 export default function Footer() {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+  const [activeOffice, setActiveOffice] = useState(OFFICES[0]);
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -175,9 +223,9 @@ export default function Footer() {
                 Contact
               </h3>
 
-              <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-1 gap-5 lg:gap-0">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5 lg:gap-0">
                 {/* Direct Email */}
-                <div className="space-y-2">
+                <div className="flex flex-col items-start gap-2.5">
                   <a
                     href="mailto:info@deplysoft.com"
                     className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-zinc-300 hover:text-white transition-colors break-all"
@@ -190,21 +238,49 @@ export default function Footer() {
                     className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-white hover:text-[#024CAA] transition-colors"
                   >
                     <span>Schedule Consultation</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
+                    <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
                   </Link>
                 </div>
 
                 {/* Offices */}
-                <div className="xs:mt-0 lg:mt-6 lg:pt-4 lg:border-t lg:border-white/10 space-y-1.5">
-                  <div className="flex items-center gap-1.5 text-xs text-zinc-400">
-                    <MapPin className="w-3 h-3 text-zinc-500 shrink-0" />
-                    <span>San Francisco, CA (HQ)</span>
-                  </div>
-                  <div className="flex items-center gap-1.5 text-xs text-zinc-400">
-                    <MapPin className="w-3 h-3 text-zinc-500 shrink-0" />
-                    <span>Bengaluru, India (R&D)</span>
-                  </div>
+                <div className="sm:mt-0 lg:mt-6 lg:pt-4 lg:border-t lg:border-white/10 space-y-1.5">
+                  {OFFICES.map((office) => {
+                    const isActive = activeOffice.id === office.id;
+                    return (
+                      <button
+                        key={office.id}
+                        type="button"
+                        onClick={() => setActiveOffice(office)}
+                        className={`w-full flex items-center gap-1.5 text-xs transition-colors cursor-pointer text-left ${
+                          isActive
+                            ? "text-white font-semibold"
+                            : "text-zinc-400 hover:text-zinc-200"
+                        }`}
+                      >
+                        <MapPin
+                          className={`w-3.5 h-3.5 shrink-0 ${
+                            isActive ? "text-[#024CAA]" : "text-zinc-500"
+                          }`}
+                        />
+                        <span>{office.label}</span>
+                      </button>
+                    );
+                  })}
                 </div>
+              </div>
+
+              {/* Full-Width Dark-Themed Embedded Location Map */}
+              <div className="mt-4 relative w-full h-44 sm:h-48 rounded-xl overflow-hidden border border-white/10 bg-[#111111]">
+                <iframe
+                  title={`Map of ${activeOffice.label}`}
+                  src={`https://maps.google.com/maps?q=${activeOffice.query}&t=&z=12&ie=UTF8&iwloc=&output=embed`}
+                  width="100%"
+                  height="100%"
+                  style={{ width: "100%", height: "100%" }}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="absolute inset-0 block w-full h-full border-0 grayscale invert contrast-125 opacity-85 hover:opacity-100 transition-opacity duration-300"
+                />
               </div>
 
               {/* Social Media Links */}
@@ -213,15 +289,17 @@ export default function Footer() {
                   Connect
                 </span>
                 <div className="flex flex-wrap gap-2.5">
-                  {SOCIAL_LINKS.map((social) => (
+                  {SOCIAL_LINKS.map(({ label, href, Icon }) => (
                     <a
-                      key={social.label}
-                      href={social.href}
+                      key={label}
+                      href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs text-zinc-400 hover:text-white transition-colors"
+                      aria-label={label}
+                      title={label}
+                      className="w-8 h-8 rounded-full border border-white/15 bg-white/5 hover:border-[#024CAA] hover:bg-[#024CAA] text-zinc-300 hover:text-white flex items-center justify-center transition-colors"
                     >
-                      {social.label}
+                      <Icon className="w-3.5 h-3.5" />
                     </a>
                   ))}
                 </div>
