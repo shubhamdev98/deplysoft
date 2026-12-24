@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Menu, X, ArrowRight, ChevronDown, ArrowUpRight } from "lucide-react";
 import GsapButton from "@/components/ui/GsapButton";
-import logoImg from "../../public/logo.png";
+import navbarLogoImg from "../../public/navbar-logo.png";
 
 interface MegaDetailItem {
   name: string;
@@ -627,11 +627,11 @@ export default function Navbar() {
           <div className="flex items-center justify-start flex-1 min-w-0">
             <Link href="/" className="group inline-flex items-center">
               <Image
-                src={logoImg}
+                src={navbarLogoImg}
                 alt="Deplysoft - Enterprise Digital Product & Software Engineering Studio"
                 priority
                 unoptimized
-                className="h-6 sm:h-7 w-auto object-contain navbar-brand-logo"
+                className="h-9 sm:h-11 w-auto object-contain transition-opacity duration-200 group-hover:opacity-85"
               />
             </Link>
           </div>
