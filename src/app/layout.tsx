@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import ScrollToTop from "@/components/ui/ScrollToTop";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -208,7 +209,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} dark scroll-smooth h-full antialiased`}
+      className={`${inter.variable} ${jetbrainsMono.variable} dark antialiased`}
     >
       <head>
         <script
@@ -216,7 +217,8 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[#050507] text-[#F4F4F5] font-sans antialiased selection:bg-[#024CAA] selection:text-white overflow-x-hidden">
+      <body className="min-h-screen flex flex-col bg-[#050507] text-[#F4F4F5] font-sans antialiased selection:bg-[#024CAA] selection:text-white overflow-x-hidden">
+        <ScrollToTop />
         {children}
       </body>
     </html>

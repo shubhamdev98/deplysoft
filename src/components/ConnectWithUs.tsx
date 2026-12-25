@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { ArrowRight, CheckCircle2, Loader2, User, Mail, MessageSquare } from "lucide-react";
+import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import GsapButton from "@/components/ui/GsapButton";
 
 export default function ConnectWithUs() {

@@ -5,7 +5,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ConnectWithUs from "@/components/ConnectWithUs";
-import { BLOG_POSTS, BlogPost } from "@/data/blogData";
+import { BLOG_POSTS } from "@/data/blogData";
 import {
   ChevronRight,
   ArrowLeft,
@@ -13,10 +13,8 @@ import {
   Clock,
   Tag,
   ArrowRight,
-  Share2,
 } from "lucide-react";
 import { ShareButtons, CodeBlock } from "@/components/blog/ArticleActions";
-import GsapButton from "@/components/ui/GsapButton";
 
 interface PageProps {
   params: Promise<{ slug: string }>;

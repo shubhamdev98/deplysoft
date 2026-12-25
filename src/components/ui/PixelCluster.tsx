@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useMemo, useEffect, useRef } from "react";
 import gsap from "gsap";
 
 interface VoxelPixel {
@@ -19,10 +19,9 @@ const MATRIX_ROWS = 16;
 
 export default function PixelCluster() {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const [voxels, setVoxels] = useState<VoxelPixel[]>([]);
   const voxelRefs = useRef<Map<string, HTMLDivElement>>(new Map());
 
-  useEffect(() => {
+  const voxels = useMemo<VoxelPixel[]>(() => {
     // High quality Minecraft slate & obsidian palette
     const PALETTE = [
       { bg: "bg-zinc-950", border: "border-zinc-800" },
@@ -75,7 +74,7 @@ export default function PixelCluster() {
       }
     }
 
-    setVoxels(list);
+    return list;
   }, []);
 
   // GSAP Ambient Box Open/Close Loop
