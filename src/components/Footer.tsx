@@ -74,10 +74,28 @@ function InstagramIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
   );
 }
 
+function PinterestIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
+  return (
+    <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12.017 2C6.486 2 2 6.486 2 12.017c0 4.242 2.641 7.868 6.374 9.317-.088-.792-.167-2.008.035-2.873.182-.782 1.175-4.979 1.175-4.979s-.3-.6-.3-1.487c0-1.392.807-2.432 1.812-2.432.854 0 1.267.641 1.267 1.41 0 .859-.547 2.143-.829 3.334-.236.998.5 1.811 1.484 1.811 1.781 0 3.151-1.878 3.151-4.588 0-2.398-1.724-4.075-4.186-4.075-2.851 0-4.525 2.138-4.525 4.349 0 .861.331 1.784.745 2.286a.3.3 0 0 1 .069.288c-.076.316-.244.998-.277 1.137-.043.183-.144.222-.333.134-1.245-.579-2.023-2.398-2.023-3.86 0-3.142 2.283-6.028 6.583-6.028 3.456 0 6.141 2.463 6.141 5.754 0 3.433-2.164 6.197-5.169 6.197-1.01 0-1.959-.525-2.284-1.145l-.621 2.369c-.225.866-.833 1.952-1.24 2.615.934.289 1.926.445 2.953.445 5.531 0 10.017-4.486 10.017-10.017C22.034 6.486 17.548 2 12.017 2z" />
+    </svg>
+  );
+}
+
+function FacebookIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
+  return (
+    <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M13.5 21v-8.1h2.7l.4-3.15h-3.1V7.74c0-.91.25-1.53 1.56-1.53h1.66V3.4A22.5 22.5 0 0 0 14.3 3.28c-2.4 0-4.05 1.47-4.05 4.16v2.31H7.53v3.15h2.72V21h3.25z" />
+    </svg>
+  );
+}
+
 const SOCIAL_LINKS = [
   { label: "LinkedIn", href: "https://linkedin.com", Icon: LinkedinIcon },
   { label: "Twitter / X", href: "https://twitter.com", Icon: TwitterXIcon },
   { label: "Instagram", href: "https://instagram.com", Icon: InstagramIcon },
+  { label: "Pinterest", href: "https://pinterest.com", Icon: PinterestIcon },
+  { label: "Facebook", href: "https://facebook.com", Icon: FacebookIcon },
 ];
 
 const OFFICES = [
@@ -283,8 +301,8 @@ export default function Footer() {
                 />
               </div>
 
-              {/* Social Media Links */}
-              <div className="mt-5 pt-4 border-t border-zinc-800/80">
+              {/* Social Media Links (Mobile/Tablet only inside Col 4) */}
+              <div className="mt-5 pt-4 border-t border-zinc-800/80 lg:hidden">
                 <span className="text-xs font-medium uppercase tracking-wider text-zinc-500 block mb-2">
                   Connect
                 </span>
@@ -306,8 +324,8 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Copyright & Legal */}
-            <div className="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500">
+            {/* Copyright & Legal (Mobile/Tablet only inside Col 4) */}
+            <div className="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500 lg:hidden">
               <span>© 2026 DEPLYSOFT Technologies Inc.</span>
               <div className="flex items-center gap-2.5">
                 <Link href="#privacy" className="hover:text-zinc-300 transition-colors">
@@ -321,6 +339,42 @@ export default function Footer() {
             </div>
           </div>
 
+        </div>
+      </div>
+
+      {/* Desktop-Only Full-Width Connect & Copyright Bar directly above DEPLYSOFT */}
+      <div className="hidden lg:flex w-full bg-[#050507] border-b border-white/10 px-9 py-5 items-center justify-between gap-6">
+        <div className="flex items-center gap-4">
+          <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+            Connect
+          </span>
+          <div className="flex items-center gap-2.5">
+            {SOCIAL_LINKS.map(({ label, href, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                title={label}
+                className="w-8 h-8 rounded-full border border-white/15 bg-white/5 hover:border-[#024CAA] hover:bg-[#024CAA] text-zinc-300 hover:text-white flex items-center justify-center transition-colors"
+              >
+                <Icon className="w-3.5 h-3.5" />
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex items-center gap-3 text-xs text-zinc-400">
+          <span>© 2026 DEPLYSOFT Technologies Inc.</span>
+          <span className="text-zinc-600">•</span>
+          <Link href="#privacy" className="hover:text-white transition-colors">
+            Privacy
+          </Link>
+          <span className="text-zinc-600">•</span>
+          <Link href="#terms" className="hover:text-white transition-colors">
+            Terms
+          </Link>
         </div>
       </div>
 

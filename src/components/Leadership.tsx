@@ -2,18 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mail, ArrowUpRight } from "lucide-react";
 
-function GithubIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
-  return (
-    <svg className={className} fill="currentColor" viewBox="0 0 24 24">
-      <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
-      />
-    </svg>
-  );
-}
-
 function LinkedinIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
   return (
     <svg className={className} fill="currentColor" viewBox="0 0 24 24">
@@ -86,8 +74,8 @@ export default function Leadership() {
                 className="group relative p-5 sm:p-9 lg:p-12 bg-[#111111]/95 hover:bg-[#16115E]/35 transition-colors duration-300 flex flex-col justify-between"
               >
                 <div>
-                  {/* Leader Header: Left Image, Right Info */}
-                  <div className="flex items-start sm:items-center gap-4 sm:gap-6">
+                  {/* Leader Header: Left Image, Middle Name/Role/Focus, Top-Right GitHub Link */}
+                  <div className="flex items-start gap-4 sm:gap-5">
                     {/* Leader Image */}
                     <div className="relative w-16 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 aspect-square rounded-2xl border border-white/10 bg-[#141414] overflow-hidden shrink-0 group-hover:border-[#024CAA]/60 transition-all duration-300">
                       <Image
@@ -99,14 +87,14 @@ export default function Leadership() {
                       />
                     </div>
 
-                    {/* Name, Role & Focus on Right Side */}
+                    {/* Name First, Then Role & Focus */}
                     <div className="flex-1 min-w-0">
-                      <span className="text-[11px] sm:text-xs font-semibold text-[#024CAA] uppercase tracking-wider block">
-                        {leader.role}
-                      </span>
-                      <h3 className="text-base sm:text-xl lg:text-2xl font-bold tracking-[-0.02em] text-[#F2F2F2] mt-0.5 sm:mt-1 leading-snug break-words">
+                      <h3 className="text-base sm:text-xl lg:text-2xl font-bold tracking-[-0.02em] text-[#F2F2F2] leading-snug break-words">
                         {leader.name}
                       </h3>
+                      <span className="mt-1 text-[11px] sm:text-xs font-semibold text-[#024CAA] uppercase tracking-wider block">
+                        {leader.role}
+                      </span>
                       <p className="mt-1 text-xs text-zinc-400 font-medium tracking-wide break-words">
                         {leader.focus}
                       </p>
@@ -138,17 +126,6 @@ export default function Leadership() {
                     >
                       <Mail className="w-3.5 h-3.5" />
                     </a>
-                    {leader.github && (
-                      <Link
-                        href={leader.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${leader.name} on GitHub`}
-                        className="w-8 h-8 rounded-full border border-white/15 hover:border-[#024CAA] bg-white/5 hover:bg-[#024CAA] flex items-center justify-center text-zinc-300 hover:text-white transition-colors"
-                      >
-                        <GithubIcon className="w-3.5 h-3.5" />
-                      </Link>
-                    )}
                   </div>
 
                   <Link

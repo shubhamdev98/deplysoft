@@ -263,14 +263,14 @@ export default function AboutPage() {
                         />
                       </div>
 
-                      {/* Info on Right */}
+                      {/* Info on Right: Name First */}
                       <div className="flex-1 min-w-0">
-                        <span className="text-[11px] sm:text-xs font-semibold text-[#024CAA] uppercase tracking-wider block">
-                          {leader.role}
-                        </span>
-                        <h3 className="text-base sm:text-xl lg:text-2xl font-bold tracking-[-0.02em] text-[#F2F2F2] mt-0.5 sm:mt-1 leading-snug break-words">
+                        <h3 className="text-base sm:text-xl lg:text-2xl font-bold tracking-[-0.02em] text-[#F2F2F2] leading-snug break-words">
                           {leader.name}
                         </h3>
+                        <span className="mt-1 text-[11px] sm:text-xs font-semibold text-[#024CAA] uppercase tracking-wider block">
+                          {leader.role}
+                        </span>
                         <p className="mt-1 text-xs text-zinc-400 font-medium tracking-wide break-words">
                           {leader.focus}
                         </p>
@@ -300,19 +300,6 @@ export default function AboutPage() {
                       >
                         Email
                       </a>
-                      {leader.github && (
-                        <>
-                          <span>•</span>
-                          <Link
-                            href={leader.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="hover:text-white font-medium transition-colors"
-                          >
-                            GitHub
-                          </Link>
-                        </>
-                      )}
                     </div>
 
                     <Link
