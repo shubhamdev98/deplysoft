@@ -406,6 +406,7 @@ export default function Footer() {
       <div className="w-full bg-[#050507] px-2 sm:px-4 lg:px-6 pt-4 pb-0 overflow-hidden select-none leading-none border-b border-white/10">
         <svg
           viewBox="0 0 1300 172"
+          aria-hidden="true"
           className="w-full h-auto block select-none pointer-events-none"
           xmlns="http://www.w3.org/2000/svg"
         >

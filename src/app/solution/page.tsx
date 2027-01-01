@@ -1,4 +1,5 @@
-import SolutionsPage, { metadata } from "@/app/solutions/page";
+import { permanentRedirect } from "next/navigation";
 
-export { metadata };
-export default SolutionsPage;
+export default function SolutionRedirectPage() {
+  permanentRedirect("/solutions");
+}

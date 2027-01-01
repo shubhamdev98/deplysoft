@@ -44,6 +44,7 @@ export default function StoryVideo() {
           <video
             ref={videoRef}
             src="/story_video/story_video.mp4"
+            preload="metadata"
             autoPlay
             loop
             muted
