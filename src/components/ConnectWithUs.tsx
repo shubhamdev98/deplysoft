@@ -5,6 +5,14 @@ import Image from "next/image";
 import { ArrowRight, CheckCircle2, Loader2, Mail, Phone } from "lucide-react";
 import GsapButton from "@/components/ui/GsapButton";
 
+function WhatsAppIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12.04 2C6.51 2 2.02 6.49 2.02 12.02c0 1.77.46 3.5 1.34 5.02L2 22l5.09-1.33a9.96 9.96 0 0 0 4.95 1.31h.01c5.53 0 10.02-4.49 10.02-10.02C22.07 6.49 17.57 2 12.04 2zm5.83 14.23c-.25.7-1.45 1.34-2.01 1.42-.51.08-1.17.11-1.88-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.95-4.31-5.1-4.51-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.19 1.04-2.49.27-.3.6-.38.8-.38h.58c.19 0 .44-.07.69.53.25.61.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.07.13.07.73-.18 1.43z" />
+    </svg>
+  );
+}
+
 export default function ConnectWithUs() {
   const [formData, setFormData] = useState({
     name: "",
@@ -64,11 +72,20 @@ export default function ConnectWithUs() {
                     <span>hello.deplysoft@gmail.com</span>
                   </a>
                   <a
-                    href="tel:+918488006587"
+                    href="https://wa.me/918488006587"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-zinc-300 hover:text-white transition-colors"
+                  >
+                    <WhatsAppIcon className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span>+91 8488006587</span>
+                  </a>
+                  <a
+                    href="tel:+917621006587"
                     className="inline-flex items-center gap-2 text-zinc-300 hover:text-white transition-colors"
                   >
                     <Phone className="w-4 h-4 text-[#024CAA] shrink-0" />
-                    <span>+91 8488006587</span>
+                    <span>+91 7621006587</span>
                   </a>
                 </div>
               </div>
