@@ -116,7 +116,8 @@ const jsonLd = {
       logo: "https://deplysoft.com/logo.png",
       description:
         "Enterprise software development, digital product engineering, distributed cloud systems, and generative AI solutions studio.",
-      email: "info@deplysoft.com",
+      email: "hello.deplysoft@gmail.com",
+      telephone: "+91 8488006587",
       sameAs: [
         "https://github.com/shubhamdev98/deplysoft",
         "https://twitter.com/deplysoft",
@@ -125,7 +126,8 @@ const jsonLd = {
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer service",
-        email: "info@deplysoft.com",
+        email: "hello.deplysoft@gmail.com",
+        telephone: "+91 8488006587",
         availableLanguage: ["English"],
       },
     },

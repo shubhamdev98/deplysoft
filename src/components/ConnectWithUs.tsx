@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, Loader2, Mail, Phone } from "lucide-react";
 import GsapButton from "@/components/ui/GsapButton";
 
 export default function ConnectWithUs() {
@@ -55,6 +55,22 @@ export default function ConnectWithUs() {
                 <p className="mt-2.5 sm:mt-3 text-sm sm:text-base md:text-lg text-zinc-400 leading-relaxed font-normal break-words">
                   Send us a message and our team will get back to you shortly.
                 </p>
+                <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm">
+                  <a
+                    href="mailto:hello.deplysoft@gmail.com"
+                    className="inline-flex items-center gap-2 text-zinc-300 hover:text-white transition-colors break-all"
+                  >
+                    <Mail className="w-4 h-4 text-[#024CAA] shrink-0" />
+                    <span>hello.deplysoft@gmail.com</span>
+                  </a>
+                  <a
+                    href="tel:+918488006587"
+                    className="inline-flex items-center gap-2 text-zinc-300 hover:text-white transition-colors"
+                  >
+                    <Phone className="w-4 h-4 text-[#024CAA] shrink-0" />
+                    <span>+91 8488006587</span>
+                  </a>
+                </div>
               </div>
 
               {formState === "success" ? (

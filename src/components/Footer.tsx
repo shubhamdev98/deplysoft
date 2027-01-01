@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 
 const SERVICES_LINKS = [
   { label: "Generative AI & LLMs", href: "#ai-llms" },
@@ -242,14 +242,21 @@ export default function Footer() {
               </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5 lg:gap-0">
-                {/* Direct Email */}
+                {/* Direct Email & Phone */}
                 <div className="flex flex-col items-start gap-2.5">
                   <a
-                    href="mailto:info@deplysoft.com"
+                    href="mailto:hello.deplysoft@gmail.com"
                     className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-zinc-300 hover:text-white transition-colors break-all"
                   >
                     <Mail className="w-3.5 h-3.5 shrink-0" />
-                    <span>info@deplysoft.com</span>
+                    <span>hello.deplysoft@gmail.com</span>
+                  </a>
+                  <a
+                    href="tel:+918488006587"
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-zinc-300 hover:text-white transition-colors"
+                  >
+                    <Phone className="w-3.5 h-3.5 shrink-0" />
+                    <span>+91 8488006587</span>
                   </a>
                   <Link
                     href="#contact"

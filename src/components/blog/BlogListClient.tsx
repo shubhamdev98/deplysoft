@@ -78,7 +78,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
 
       {/* Featured Article Spotlight (Hero card) */}
       {featuredPost && (
-        <div className="border-b border-white/10 bg-[#0a0a0a]">
+        <div className="group border-b border-white/10 bg-[#0a0a0a]">
           <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[420px]">
             {/* Visual Cover on Left */}
             <div className="relative lg:col-span-7 aspect-[16/10] lg:aspect-auto min-h-[220px] xs:min-h-[260px] sm:min-h-[360px] bg-[#141414] border-b lg:border-b-0 lg:border-r border-white/10 overflow-hidden">
@@ -114,7 +114,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                 </div>
 
                 <Link href={`/blog/${featuredPost.slug}`} className="block mt-2.5 sm:mt-3">
-                  <h2 className="text-base sm:text-2xl lg:text-3xl font-bold tracking-[-0.02em] text-[#F2F2F2] leading-snug sm:leading-tight break-words hover:text-[#024CAA] transition-colors">
+                  <h2 className="text-base sm:text-2xl lg:text-3xl font-bold tracking-[-0.02em] text-[#F2F2F2] leading-snug sm:leading-tight break-words">
                     {featuredPost.title}
                   </h2>
                 </Link>
@@ -160,7 +160,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
 
                 <Link
                   href={`/blog/${featuredPost.slug}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white hover:text-[#024CAA] transition-colors shrink-0"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white group-hover:text-[#024CAA] transition-colors shrink-0"
                 >
                   <span>Read Article</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -178,7 +178,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
             {displayPosts.map((post) => (
               <article
                 key={post.slug}
-                className="group relative rounded-2xl bg-[#111111]/95 border border-white/10 hover:border-[#024CAA]/60 hover:bg-[#16115E]/35 overflow-hidden flex flex-col justify-between transition-colors duration-300"
+                className="group relative rounded-2xl bg-[#111111]/95 border border-white/10 overflow-hidden flex flex-col justify-between"
               >
                 <div>
                   {/* Article Thumbnail */}
@@ -213,7 +213,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                     </div>
 
                     <Link href={`/blog/${post.slug}`} className="block">
-                      <h3 className="text-base sm:text-lg font-bold tracking-[-0.02em] text-[#F2F2F2] leading-snug sm:leading-tight break-words line-clamp-2 group-hover:text-[#024CAA] transition-colors">
+                      <h3 className="text-base sm:text-lg font-bold tracking-[-0.02em] text-[#F2F2F2] leading-snug sm:leading-tight break-words line-clamp-2">
                         {post.title}
                       </h3>
                     </Link>
@@ -254,7 +254,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
 
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-200 hover:text-[#024CAA] transition-colors shrink-0"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-white group-hover:text-[#024CAA] transition-colors shrink-0"
                   >
                     <span>Read</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
